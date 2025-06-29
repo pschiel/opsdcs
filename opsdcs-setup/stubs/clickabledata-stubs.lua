@@ -19,8 +19,8 @@
 --- @field gain number[]|nil @unsure what this does but I suspect it's to do with class_type.LEV sensitivity
 --- @field use_release_message boolean[]|nil @unsure what this does
 --- @field sound table|nil @Game sounds to play when interacting, exact formatting unknown
---- @field updatable boolean|nil @Should this element's position be updated, ie is it animated? Use sparingly
---- @field use_OBB boolean|nil @Use Oriented Bounding Box
+--- @field updatable boolean|nil @Should this element's position be updated? Use sparingly
+--- @field use_OBB boolean|nil @Use Oriented Bounding Box (cheaper check, e.g. for rotating knobs where a box is enough)
 --- @field animated boolean[]|nil @Animated yes/no
 --- @field animation_speed number[]|nil @Animation speeds
 
