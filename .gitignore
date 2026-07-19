@@ -1,3 +1,17 @@
 /.vscode/*
 !.vscode/launch.json
 !.vscode/tasks.json
+!.vscode/c_cpp_properties.json
+**/opsdcs-crew/sounds
+**/EFM/build
+**/EFM/demangled
+**/EFM/headers
+**/EFM/dumps
+**/EFM/*.txt
+**/goldeneye/_old/*
+__pycache__
+*.sqlite
+/references/*
+/skills/*
+/stubs/runtime-dumps
+/*.md
