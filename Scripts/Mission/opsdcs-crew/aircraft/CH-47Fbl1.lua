@@ -1,7 +1,8 @@
 OpsdcsCrew["CH-47Fbl1"] = {
     options = {
-        showHighlights = false,
-        playSounds = false,
+        showHighlights = true,
+        playSounds = true,
+        chatterDelay = 30,
     },
     soundpack = {
         plt = "default",
@@ -10,12 +11,12 @@ OpsdcsCrew["CH-47Fbl1"] = {
     },
     procedures = {
         {
-            name = "Cold Start",
-            start_state = "coldstart-apu-start",
-        },
-        {
             name = "Cold Start (Full)",
             start_state = "coldstart-before-apu-start",
+        },
+        {
+            name = "Cold Start",
+            start_state = "coldstart-apu-start",
         },
         {
             name = "Taxi",
@@ -111,23 +112,23 @@ OpsdcsCrew["CH-47Fbl1"] = {
                 { text = "Check JUMP LT RED", cond = { "arg_eq", "OCTW_LT", 0.2 }, onlyOnce = true, snd = 3 }, -- CP
                 { text = "Check JUMP LT GREEN", cond = { "arg_eq", "OCTW_LT", 0 }, onlyOnce = true, check = 1 }, -- CP
                 { text = "JUMP LT to OFF", cond = { "arg_eq", "OCTW_LT", 0.1 }, onlyOnce = true, snd = 2, check = 1 }, -- CP
-                { text = "Fireguard Posted", cond = { "skip" }, snd = 5, hide = true },
-                { text = "Flight Engineer confirm Posted", cond = { "skip" }, snd = 3, seat = "plt", hide = true },
+                { text = "Fireguard Posted", cond = { "skip" }, snd = 5, hide = 1 },
+                { text = "Flight Engineer confirm Posted", cond = { "skip" }, snd = 3, seat = "plt", hide = 1 },
                 { text = "Confirm Fireguard Posted", cond = { "skip" }, snd = 2, seat = "fe" },
                 { text = "Check UTIL PRES Light ON", cond = { "skip" }, snd = 2, check = 1 }, -- CP
                 { text = "APU to RUN, hold 5sec", cond = { "arg_eq", "OCEP_APU", 0.1 }, duration = 5, onlyOnce = true, snd = 3 }, -- CP
                 { text = "APU to START, hold 2sec", cond = { "arg_eq", "OCEP_APU", 0.2 } , duration = 2, onlyOnce = true, snd = 3 }, -- CP
                 { text = "Release APU to RUN", cond = { "arg_eq", "OCEP_APU", 0.1 }, snd = 2.5, check = 1 }, -- CP
                 { text = "Check APU RDY Light ON", cond = { "skip" }, snd = 2, check = 1 },
-                { text = "Check UTIL PRES Light OFF", cond = { "skip" }, snd = 2.3, check = 1 }, -- Verify off within 30 seconds after APU RDY light illuminates.
+                { text = "Check UTIL PRES Light OFF", cond = { "skip" }, snd = 2.3, check = 1 }, -- Verify off within 30 seconds after APU RDY light illuminates. -- @TODO cond
                 { text = "GEN APU to ON", cond = { "arg_eq", "OCEP_GEN_APU", 0.2 }, snd = 2, check = 1 }, -- CP
                 { text = "WCA APU ON active", cond = { "any_ind_eq", 8, "APU ON" } }, -- PLT/CP
-                { text = "WCA APU ON active", cond = { "any_ind_eq", 8, "APU ON" }, snd = 1.7, hide = true },
+                { text = "WCA APU ON active", cond = { "any_ind_eq", 8, "APU ON" }, snd = 1.7, hide = 1 },
                 { text = "WCA #1/#2 RECT OFF not active", cond = { "no_ind_eq", 8, "#1 RECT OFF", "no_ind_eq", 8, "#2 RECT OFF" } }, -- PLT/CP
-                { text = "WCA #1/#2 RECT OFF not active", cond = { "no_ind_eq", 8, "#1 RECT OFF", "no_ind_eq", 8, "#2 RECT OFF" }, snd = 2.5, hide = true },
+                { text = "WCA #1/#2 RECT OFF not active", cond = { "no_ind_eq", 8, "#1 RECT OFF", "no_ind_eq", 8, "#2 RECT OFF" }, snd = 2.5, hide = 1 },
                 { text = "WCA UTIL HYD PRES LO not active", cond = { "no_ind_eq", 8, "UTIL HYD PRES LO" } }, -- PLT/CP within 30 seconds of APU RDY light illuminating
-                { text = "WCA UTIL HYD PRES LO not active", cond = { "no_ind_eq", 8, "UTIL HYD PRES LO" }, snd = 2.5, hide = true },
-                { text = "dummy", cond = { "skip" }, hide = true }
+                { text = "WCA UTIL HYD PRES LO not active", cond = { "no_ind_eq", 8, "UTIL HYD PRES LO" }, snd = 2.5, hide = 1 },
+                { text = "dummy", cond = { "skip" }, hide = 1 }
             },
             next_state = "coldstart-after-apu-start",
         },
@@ -137,7 +138,7 @@ OpsdcsCrew["CH-47Fbl1"] = {
                 { text = "Set MFD 1 (CP) to VSD/FUEL (Half)", cond = { "ind_eq", 6, "BezKeyLabel_18_Lbl_HALF_text", "HALF", "ind_eq", 6, "fuelPageTitle", "FUEL (LBS)" }, snd = 5.5 },
                 { text = "Set MFD 2 (CP) to POWER TRAIN (Full)", cond = { "ind_eq", 7, "BezKeyLabel_18_Lbl_FULL_text", "FULL", "ind_eq", 7, "pwrTrainPageTitle", "POWER TRAIN" } },
                 { text = "Set MFD 3 (PLT) to POWER TRAIN (Full)", cond = { "ind_eq", 9, "BezKeyLabel_18_Lbl_FULL_text", "FULL", "ind_eq", 9, "pwrTrainPageTitle", "POWER TRAIN" } },
-                { text = "Set MFD 4 (PLT) to VSD/HSDH (Half)", cond = { "ind_eq", 10, "BezKeyLabel_18_Lbl_HALF_text", "HALF", "ind_eq", 10, "HSI_hdg_scale_center", "children are {" } },
+                { text = "Set MFD 4 (PLT) to VSD/HSDH (Half)", cond = { "ind_eq", 10, "BezKeyLabel_18_Lbl_HALF_text", "HALF", "ind_eq", 10, "HSI_hdg_scale_center_fixed", "children are {" } },
                 { text = "Set MFD 5 (CTR) to WCA (Full)", cond = { "ind_eq", 8, "BezKeyLabel_18_Lbl_FULL_text", "FULL", "ind_eq", 8, "ADVISORIES_title", "ADVISORY SUMMARY" }, check = 1 },
                 { text = "PWR XFER 1 and PWR XFER 2 to ON", cond = { "arg_eq", "OCHC_PTU_1", 1, "arg_eq", "OCHC_PTU_2", 1 }, snd = 3.5, check = 1 }, -- CP
                 { text = "WCA #1/#2 HYD FLT CONTR not active", cond = { "no_ind_eq", 8, "#1 HYD FLT CONTR", "no_ind_eq", 8, "#2 HYD FLT CONTR" }, snd = 3.5, check = 1 }, -- CP
@@ -148,7 +149,7 @@ OpsdcsCrew["CH-47Fbl1"] = {
                 { text = "Check Cyclic full back", cond = { "arg_lt", "PITCH", -0.95 }, onlyOnce = true },
                 { text = "Check Cyclic full right", cond = { "arg_lt", "ROLL", -0.95 }, onlyOnce = true },
                 { text = "Check Thrust Control Lever full up", cond = { "arg_gt", "COLLECTIVE", 0.95 }, onlyOnce = true },
-                { text = "Check Thrust Control Lever full down", cond = { "arg_eq", "COLLECTIVE", 0 }, needPrevious = true, onlyOnce = true },
+                { text = "Check Thrust Control Lever full down", cond = { "arg_lt", "COLLECTIVE", 0.15 }, needPrevious = true, onlyOnce = true },
                 { text = "Check Pedals full left", cond = { "arg_lt", "PEDALS", -0.95 }, onlyOnce = true },
                 { text = "Check Pedals full right", cond = { "arg_gt", "PEDALS", 0.95 }, onlyOnce = true, check = 1 },
             },

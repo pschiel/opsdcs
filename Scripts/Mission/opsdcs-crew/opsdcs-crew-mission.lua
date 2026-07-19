@@ -5,13 +5,15 @@
 OpsdcsCrew = {
     --- @type table @default options
     options = {
-        debug = false,              --- @type boolean @debug mode, set true for ingame debug messages
+        debug = true,               --- @type boolean @debug mode, set true for ingame debug messages
         timeDelta = 0.1,            --- @type number @seconds between updates
         showChecklist = true,       --- @type boolean @show interactive checklist when true
         showSingleItem = false,     --- @type boolean @show only a single item when true (declutter for VR) @todo
         showSingleItemTime = 0.5,   --- @type number @seconds to show single item before advancing (set to 0 to immediately show first unchecked)
-        showHighlights = false,     --- @type boolean @shows highlights for next check
-        playSounds = false,         --- @type boolean @play sounds
+        showHighlights = true,      --- @type boolean @shows highlights for next check
+        playSounds = true,          --- @type boolean @play sounds
+        chatterDelay = 0,           --- @type integer @play random chatter sound after X sec when waiting (only if playSounds=true), 0 = disable
+        chatterSeat = "cp",         --- @type string @seat for chatter sounds
         autoAdvance = 2,            --- @type number @auto advance to next state if all checked within this time (0 to disable)
         commandAdvance = 0,         --- @type number @advance on user command @todo
         autoStartProcedures = true, --- @type boolean @autostart procedures when condition is met @todo
@@ -25,20 +27,24 @@ OpsdcsCrew = {
         "Ka-50_3",
         "Mi-8MT",
         "Mi-24P",
-        "OH-6A",
         "OH58D",
         "SA342L",
         "SA342M",
         "SA342Minigun",
         "UH-1H",
         -- jet
+        "A-4E-C",
+        "A-10C_2",
+        "F-100D",
         "F-16C_50",
+        "MiG-29 Fulcrum",
         -- piston
         "Bf-109K-4",
         "FW-190A8",
         "MosquitoFBMkVI",
         "P-51D",
         "SpitfireLFMkIX",
+        "F-4E-45MC"
     },
 
     typeName = nil,                --- @type string? @player unit type
@@ -52,17 +58,17 @@ OpsdcsCrew = {
     numHighlights = 0,             --- @type number @current number of highlights
     zones = {},                    --- @type table @opsdcs-crew zones
     isRunning = false,             --- @type boolean @true when procedure is running
-    argsDebugMaxId = 4000,         --- @type number @maximum argument id for debug
+    argsDebugMaxId = 5000,         --- @type number @maximum argument id for debug
     sndPlayUntil = nil,            --- @type number? @sound play until time
-    sndRepeatAfter = 30,           --- @type number @repeat sound after seconds
     mainmenu = "Crew",             --- @type string @main menu name
     eventHandlerId = "OpsdcsCrew", --- @type string @event handler id
+    lastRearmEvent = 0,            --- @type number @last rearm event time
 }
 
 ------------------------------------------------------------------------------
 
 --- get option (default or from plugin)
---- @param string name @option name
+--- @param name string @option name
 --- @return any @option value
 function OpsdcsCrew:getOption(name)
     local option = self.options[name]
@@ -74,9 +80,10 @@ end
 
 --- debug log helper
 --- @param msg string @message
---- @param duration number @duration
+--- @param duration number? @duration
 function OpsdcsCrew:log(msg, duration)
     if self:getOption("debug") then
+        log.info("[opsdcs-crew] " .. msg)
         trigger.action.outText("[opsdcs-crew] " .. msg, duration or 3)
     end
 end
@@ -84,7 +91,7 @@ end
 --- load script (from inside mission or from file system)
 --- @param filename string @filename relative to basedir
 function OpsdcsCrew:loadScript(filename)
-    self:log("loading " .. filename)
+    --self:log("loading " .. filename)
     if OpsdcsCrewBasedir then
         dofile(OpsdcsCrewBasedir .. filename)
     else
@@ -116,14 +123,14 @@ end
 --- init player
 function OpsdcsCrew:initPlayer(unit)
     self.groupId = unit:getGroup():getID()
-    self:log("group id: " .. self.groupId)
     self.typeName = unit:getTypeName()
+    self:log("group id: " .. self.groupId .. " type: " .. self.typeName)
     local isSupported = false
     for _, typeName in ipairs(self.aircraftTypes) do
         isSupported = isSupported or self.typeName == typeName
     end
     if not isSupported then return end
-    self:log("start: " .. self.typeName .. " (" .. (OpsdcsCrewInject and "hook" or "mission") .. ")")
+    self:log("start: " .. self.typeName .. " (" .. (OpsdcsCrewBasedir and "hook" or "mission") .. ")")
     self:setupWaitForUserFlags()
     self:refreshMenu()
 end
@@ -150,6 +157,11 @@ function OpsdcsCrew:onEvent(event)
         self.isRunning = false
         self:clearMenu()
         trigger.action.outText("", 0, true)
+    elseif event.id == world.event.S_EVENT_WEAPON_REARM then
+        local group = event.initiator and event.initiator:getGroup()
+        if group and group:getID() == self.groupId then
+            self.lastRearmEvent = timer.getTime()
+        end
     else
         --self:genericOnEvent(event)
     end
@@ -164,15 +176,28 @@ function OpsdcsCrew:genericOnEvent(event)
             self.eventNamesById[value] = key
         end
     end
-    self:log("event: " .. self.eventNamesById[event.id])
+    if event.initiator == nil then return end
+    local eventName = self.eventNamesById[event.id] or event.id
+    local unitName = event.initiator:getName() or "n/a"
+    local group = event.initiator.getGroup and event.initiator:getGroup()
+    local groupId = group and group:getID() or nil
+    local groupName = group and group:getName() or "n/a"
+    trigger.action.outText(string.format(
+        "Event: %s, initiator: %s, group: %s (ID: %s)",
+        eventName,
+        unitName,
+        groupName,
+        tostring(groupId)
+    ), 10)
 end
 
 ------------------------------------------------------------------------------
 
 --- plays sound (from inside miz, or absolute path when using basedir)
---- @param string filename
---- @param number duration
+--- @param filename string
+--- @param duration number
 function OpsdcsCrew:playSound(filename, duration)
+    self:log("playing sound: " .. filename)
     if OpsdcsCrewBasedir then
         local code = "require('sound').playSound('" .. OpsdcsCrewBasedir .. filename .. "')"
         net.dostring_in("gui", code)
@@ -185,6 +210,7 @@ end
 
 -- plays sound from text/seat/soundpack (sounds/typename/seat/soundpack/state/text.ogg)
 function OpsdcsCrew:playSoundFromText(text, duration, seat)
+    self:log("playing sound from text: " .. text)
     seat = seat or "cp"
     local filename = "sounds/" .. self.typeName .. "/" .. seat .. "/" .. self[self.typeName].soundpack[seat] .. "/" .. self.state .. "/"
     filename = filename .. text:gsub("[/>:]", "-") .. ".ogg"
@@ -204,7 +230,7 @@ function OpsdcsCrew:getCockpitParams()
     local list = net.dostring_in("export", "return list_cockpit_params()")
     local params = {}
     for line in list:gmatch("[^\n]+") do
-        local key, value = line:match("([^:]+):(.+)")
+        local key, value = line:match("^(.*):([^:]*)$")
         if key and value then
             value = value:match("^%s*(.-)%s*$")
             if tonumber(value) then
@@ -218,13 +244,21 @@ function OpsdcsCrew:getCockpitParams()
 end
 
 --- returns cockpit args
---- @param number maxId @maximum argument id (if nil, get named arguments from aircraft definition)
---- @param table idList @optional list of argument ids to get
+--- @param maxId number @maximum argument id (if nil, get named arguments from aircraft definition)
+--- @param idList table @optional list of argument ids to get
 function OpsdcsCrew:getCockpitArgs(maxId, idList)
     if self[self.typeName].argsById == nil then
         self[self.typeName].argsById = {}
+        self[self.typeName].argsByIdAll = {}
         for k, v in pairs(self[self.typeName].args) do
-            self[self.typeName].argsById[v] = k
+            if self[self.typeName].argsById[v] == nil then
+                self[self.typeName].argsById[v] = k
+            end
+            self[self.typeName].argsByIdAll[v] = self[self.typeName].argsByIdAll[v] or {}
+            table.insert(self[self.typeName].argsByIdAll[v], k)
+        end
+        for _, names in pairs(self[self.typeName].argsByIdAll) do
+            table.sort(names)
         end
     end
     local code
@@ -256,7 +290,7 @@ function OpsdcsCrew:getCockpitArgs(maxId, idList)
 end
 
 --- returns indications from specified devices
---- @param number maxId @maximum device id (if nil, get only devices from aircraft definition)
+--- @param maxId number @maximum device id (if nil, get only devices from aircraft definition)
 function OpsdcsCrew:getIndications(maxId)
     local code = "return ''"
     if maxId == nil then
@@ -297,7 +331,7 @@ end
 ------------------------------------------------------------------------------
 
 --- converts ranges string to list
---- @param string str @ranges string (e.g. "1-3 5 7-12 18 33")
+--- @param str string @ranges string (e.g. "1-3 5 7-12 18 33")
 function OpsdcsCrew:rangesToList(str)
     local ids = {}
     for range in str:gmatch("%S+") do
@@ -314,7 +348,7 @@ function OpsdcsCrew:rangesToList(str)
 end
 
 --- diy condition construct
---- @param table cond
+--- @param cond table
 --- @return boolean @condition true/false
 --- @return table @args for highlights
 function OpsdcsCrew:evaluateCond(cond)
@@ -468,13 +502,33 @@ function OpsdcsCrew:update()
             end
 
             -- long pause, repeat
-            if not condIsTrue and condition.snd and self.sndLastPlayed and timer.getTime() - self.sndLastPlayed > self.sndRepeatAfter then
+            local chatterDelay = self:getOption("chatterDelay")
+            if not condIsTrue and condition.snd and self.sndLastPlayed and chatterDelay > 0 and timer.getTime() > chatterDelay + self.sndLastPlayed then
                 condition.sndPlayed, condition.sndPlayUntil = nil, nil
                 -- play random chatter sound before repeating
                 local n = math.random(1, 5)
-                self:playSound("sounds/" .. self.typeName .. "/cp/" .. self[self.typeName].soundpack.cp .. "/wait" .. n .. ".ogg", 2)
+                local seat = self:getOption("chatterSeat")
+                self:playSound("sounds/" .. self.typeName .. "/" .. seat .. "/" .. self[self.typeName].soundpack[seat] .. "/wait" .. n .. ".ogg", 2)
             end
 
+        end
+
+        -- action: run once when condition becomes true
+        if condIsTrue and condition.action and not condition.actionDone then
+            if condition.action == "placeWheelChocks" then
+                self:setWheelChocks(true)
+            elseif condition.action == "removeWheelChocks" then
+                self:setWheelChocks(false)
+            elseif condition.action == "connectGroundPower" then
+                self:setGroundPower(true)
+            elseif condition.action == "disconnectGroundPower" then
+                self:setGroundPower(false)
+            elseif condition.action == "rearmRefuel" then
+                self:rearmRefuel()
+            else
+                self:log("unknown action: " .. condition.action)
+            end
+            condition.actionDone = true
         end
 
         -- condition true: create checked item, clear highlights
@@ -541,7 +595,7 @@ function OpsdcsCrew:update()
 end
 
 --- transition to state
---- @param string state
+--- @param state string
 function OpsdcsCrew:transition(state)
     self.state = state.next_state
     self.firstUnchecked = nil
@@ -552,7 +606,7 @@ function OpsdcsCrew:transition(state)
 end
 
 --- shows highlights for next check
---- @param table highlights
+--- @param highlights table
 function OpsdcsCrew:showHighlights(highlights)
     local code, id = "", 1
     for _, arg in ipairs(highlights) do
@@ -595,7 +649,9 @@ function OpsdcsCrew:argsDebugLoop()
         self.argsDebugLastArgs[i] = current
         if math.abs(tonumber(last) - tonumber(current)) > maxDelta and self[self.typeName].excludeDebugArgs[i] == nil then
             local argName = i
-            if self[self.typeName].argsById[i] then
+            if self[self.typeName].argsByIdAll and self[self.typeName].argsByIdAll[i] then
+                argName = table.concat(self[self.typeName].argsByIdAll[i], " | ")
+            elseif self[self.typeName].argsById and self[self.typeName].argsById[i] then
                 argName = self[self.typeName].argsById[i]
             end
             trigger.action.outText("arg " .. argName .. " changed: " .. last .. " -> " .. current, 10)
@@ -655,8 +711,7 @@ function OpsdcsCrew:clearMenu()
 end
 
 --- f10 menu procedure
---- @param string name
---- @param table procedure
+--- @param procedure table
 function OpsdcsCrew:onProcedure(procedure)
     self:clearHighlights()
     self:clearMenu()
@@ -674,6 +729,72 @@ function OpsdcsCrew:onAbort()
     self:clearHighlights()
     self:refreshMenu()
     trigger.action.outText("", 0, true)
+end
+
+--- set ALARM STATE for unit's group
+--- @param unitName string @mission unit name (example: "Ground-2-1")
+--- @param state number|string @1/"green" or 2/"red" (0/"auto" also supported)
+function OpsdcsCrew:setAlarmStateByUnitName(unitName, state)
+    local value = state
+    if type(state) == "string" then
+        local s = state:lower()
+        if s == "green" then value = 1
+        elseif s == "red" then value = 2
+        elseif s == "auto" then value = 0
+        end
+    end
+
+    Unit.getByName(unitName):getGroup():getController():setTask({
+        id = "WrappedAction",
+        params = {
+            action = {
+                id = "Option",
+                params = {
+                    name = 9, -- ALARM_STATE
+                    value = value,
+                },
+            },
+        },
+    })
+end
+
+--- Sends commands via mission a_set_command
+--- Usable for e.g. radio menus (F1 = 966 .. F12 = 977)
+function OpsdcsCrew:sendCommands(commands)
+    local code = ""
+    for _, cmd in ipairs(commands) do
+        code = code .. "a_set_command(" .. cmd .. ");"
+    end
+    net.dostring_in("mission", code)
+end
+
+--- Sets or removes wheel chocks
+--- F8 F4 F1/F2
+--- @param placed boolean @true to place chocks, false to remove
+function OpsdcsCrew:setWheelChocks(placed)
+    local wheelChockMenu = self.typeName == "MiG-29 Fulcrum" and 970 or 969
+    if placed then
+        self:sendCommands({ 179, 976, 976, 976, 973, wheelChockMenu, 966 })
+    else
+        self:sendCommands({ 179, 976, 976, 976, 973, wheelChockMenu, 967 })
+    end
+end
+
+--- Connect or disconnect ground power
+--- F8 F2 F1/F2
+--- @param connected boolean @true to connect power, false to disconnect
+function OpsdcsCrew:setGroundPower(connected)
+    if connected then
+        self:sendCommands({ 179, 976, 976, 976, 973, 967, 966 })
+    else
+        self:sendCommands({ 179, 976, 976, 976, 973, 967, 967 })
+    end
+end
+
+--- Opens Rearm & Refuel window
+--- F8 F1
+function OpsdcsCrew:rearmRefuel()
+    self:sendCommands({ 179, 976, 976, 976, 973, 966 })
 end
 
 OpsdcsCrew:start()
