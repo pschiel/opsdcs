@@ -2,12 +2,14 @@
 --- DEVICE ENV
 --- used by device_init/sounds_init/clickabledata, mainpanel_init, devices
 ---
---- also available:
----  io, lfs, log, LockOn_Options, math, os
+--- Available:
+--- - io, lfs, log, LockOn_Options, math, os
+--- - net: nil
 ---------------------------------------------------------------------------
 
---- when set to true in device init, close lua state after initialization in post_initialize
---- set to false for scripts that keep running (e.g. with update)
+--- Controls lifetime of this script's Lua VM (lua_State) after initialization.
+--- true  = init/config style script; DCS may close the Lua state after init/post_initialize.
+--- false = keep Lua state alive for runtime callbacks (e.g. update/SetCommand/CockpitEvent/release)
 need_to_be_closed = true
 
 --- parameter for power bus (without use of avSimpleElectricSystem, set to 1 to power)
@@ -34,8 +36,10 @@ function create_sound(sdef) end
 function create_sound_host(name, type, x, y, z) end
 
 --- Returns a device
+--- Returns the device handle for a cockpit device id in this runtime context.
+--- Returns nil when no handle is exposed for that id in this context.
 --- @param id number
---- @return avDevice
+--- @return avDevice|nil
 function GetDevice(id) end
 
 --- Returns the current device
@@ -169,6 +173,10 @@ function dbg_print() end
 --- @param command number
 --- @param value number
 function dispatch_action(device_id, command, value) end
+
+-- Practical command path note:
+-- `performClickableAction()` simulates clickable interaction.
+-- Calling device `SetCommand(command, value)` directly is possible and does not require a clickable.
 
 --- Loads mission file
 --- @param file string
@@ -383,11 +391,11 @@ function UTF8_substring() end
 ------------------------------------------------------------------------------
 
 --- @class avDevice
---- @field SetCommand fun()
+--- @field SetCommand fun(self:avDevice, command:number, value:number) @handles incoming command/value pair
 --- @field link any @userdata
 --- @field listen_command fun(self:avDevice, command) @listens to command
 --- @field listen_event fun(self:avDevice, event) @"setup_HMS", "setup_NVG", "DisableTurboGear", "EnableTurboGear", "GroundPowerOn", "GroundPowerOff", "repair", "WeaponRearmFirstStep", "WeaponRearmComplete", "OnNewNetHelicopter", "initChaffFlarePayload", "switch_datalink", "OnNewNetPlane", "LinkNOPtoNet"
---- @field performClickableAction fun(self:avDevice, command:number, value:number, echo:boolean) @used to perform clickable actions (echo=true to ignore the connected SetCommand)
+--- @field performClickableAction fun(self:avDevice, command:number, value:number, echo:boolean) @simulate clickable actions (echo=true to ignore connected SetCommand); use SetCommand for direct command injection
 
 --- @class avLuaDevice:avDevice
 --- @field SetDamage fun()
@@ -556,6 +564,8 @@ function UTF8_substring() end
 function CockpitEvent(command, value) end
 
 --- function called by DCS when a command is triggered
+--- @param command number
+--- @param value number
 function SetCommand(command, value) end
 
 --- function called by DCS when damage is triggered (not working)

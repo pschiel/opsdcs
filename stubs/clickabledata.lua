@@ -1,8 +1,11 @@
 ---------------------------------------------------------------------------
 --- clickabledata.lua element definitions
 ---
---- runs in device env (see device-stubs.lua)
+--- runs in device env (see device.lua)
 --- see also: Scripts\Aircrafts\_Common\Cockpit\clickable_common.lua
+--- Available:
+--- - inherits device env globals from stubs/device.lua
+--- - net: nil
 ---------------------------------------------------------------------------
 
 --- @class ClickableElement

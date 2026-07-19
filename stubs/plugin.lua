@@ -2,8 +2,9 @@
 --- PLUGIN ENV
 --- used by entry.lua in plugins
 ---
---- also available:
----  dofile, loadfile
+--- Available:
+--- - dofile, loadfile, math, table, string
+--- - net: nil
 ---------------------------------------------------------------------------
 
 ---------------------------------------------------------------------------
@@ -21,12 +22,18 @@ function plugin_done() return end
 --- Absolute path to current plugin
 current_mod_path = ""
 
+--- Localization helper used in module files.
+--- @param text string
+--- @return string
+function _(text) return text end
+
 ---------------------------------------------------------------------------
 --- Add stuff
 ---------------------------------------------------------------------------
 
 --- Adds an NPC aircraft
 --- @param data AircraftData @aircraft data
+--- @note Aircraft typename is `data.Name`.
 function add_aircraft(data) return end
 
 --- Adds a launcher
@@ -40,10 +47,10 @@ function add_navpoint() return end
 
 --- Adds a plugin system
 --- @param plugin_id string @plugin system name
---- @param match string @unsure if it's a match, "*" can be used
+--- @param unknown string @unknown "*" observed in every plugin system so far
 --- @param cockpit_path string @path to cockpit scripts dir
 --- @param aircraft_options table @key: typename, value: options
-function add_plugin_systems(plugin_id, match, cockpit_path, aircraft_options) return end
+function add_plugin_systems(plugin_id, unknown, cockpit_path, aircraft_options) return end
 
 --- Adds a surface unit
 --- @param gt_data GTData
@@ -55,7 +62,7 @@ function add_unit_to_country() return end
 --- ??
 function declare_callbackME() return end
 
---- Declares a gun mount. Looks like obsolete and use declare_weapon instead?
+--- Declares a gun mount. Looks like obsolete and use declare_weapon coninstead?
 --- @param name string
 --- @param gun_data table
 function declare_gun_mount(name, gun_data) return end
@@ -80,7 +87,7 @@ function declare_service_life(obj_name, country_name, from_year, to_year) return
 function declare_weapon(weapon_data) return end
 
 --- Makes an object flyable
---- @param obj_name string @name of the object created by add_aircraft
+--- @param obj_name string @aircraft typename (must match AircraftData.Name used in add_aircraft)
 --- @param cockpit_path string @path to the cockpit scripts (optional)
 --- @param fm FM @optional flight model. if nil, then SFM is used
 --- @param comm_path string @path to the comm.lua script (radio menu)
@@ -99,7 +106,7 @@ function MAC_flyable(obj_name, cockpit_path, fm, comm_path) return end
 function make_payload_rules_list(stations, clsids) return end
 
 --- Makes view settings for an aircraft
---- @param obj_name string @name of the object created by add_aircraft
+--- @param obj_name string @aircraft typename (must match AircraftData.Name used in add_aircraft)
 --- @param viewSettings table @view settings table
 --- @param snapViews table @snap views table
 function make_view_settings(obj_name, viewSettings, snapViews) return end
@@ -109,13 +116,13 @@ function make_view_settings(obj_name, viewSettings, snapViews) return end
 ---------------------------------------------------------------------------
 
 --- @class FM
---- @description [1] = plugin_id_of_fm_origin, [2] = dll_with_fm
---- @field center_of_mass table @{ x, y, z }
---- @field moment_of_inertia table @{ Ix, Iy, Iz, Ixy }
---- @field suspension table
---- @field config_path string @path to FM config file (for ed_fm_configure)
---- @field user_options string @flyable ID
---- @field old any @true (F-15C), 3 (Su-27), 4 (Su-33), 6 (F-15 SFM), 54 (Su-25T)
+--- @description [1] = plugin id that provides the FM (`declare_plugin` name); [2] = FM DLL/module selector passed to `make_flyable` (`"F15"` form is used by many modules and equals a `binaries` entry; `"F22.dll"` filename form is also used by some mods)
+--- @field center_of_mass? table @{ x, y, z }
+--- @field moment_of_inertia? table @{ Ix, Iy, Iz, Ixy }
+--- @field suspension? table
+--- @field config_path? string @path to FM config file (for ed_fm_configure)
+--- @field user_options? string @flyable ID
+--- @field old? any @true (F-15C), 3 (Su-27), 4 (Su-33), 6 (F-15 SFM), 54 (Su-25T)
 
 ---------------------------------------------------------------------------
 --- Resource paths
@@ -212,12 +219,15 @@ function simple_warhead(power, caliber) return end
 --- Fuze parameters
 ---------------------------------------------------------------------------
 
---- Returns predefined fuze parameters
+--- Returns predefined fuze parameters.
+--- Preset names are sourced from `_G.SchemeFuzeParameters[name]` in the runtime fuze registry.
+--- opsdcs-api: http://localhost:31481/db-fuzes
 --- @param name string @name of the fuze
 --- @return table @fuze parameters.
 function predefined_fuze(name) return end
 
---- Returns specialized fuze parameters
+--- Returns specialized fuze parameters.
+--- Usage: see stock bomb fuze overrides in `CoreMods/aircraft/AircraftWeaponPack/`, `common_bombs.lua`, `JDAM.lua`, `MOAB.lua`.
 --- @param base_params table @base fuze parameters
 --- @param params table @modified parameters
 --- @return table @specialized fuze parameters
@@ -372,53 +382,62 @@ function Get_RFGU_GUISettings_Preset(name) return end
 
 --- @class PluginProperties
 --- @description plugin properties, many of these fields are optional.
---- @field binaries table<string> @strings representing names of binary executable files (.dll) to inject
---- @field developerName string @name of developer
---- @field developerLink string @link to developer
---- @field dirName string @name of the directory containing the plugin
---- @field displayName string @localized name of the plugin shown within UI elements. (exc. module viewer)
---- @field encyclopedia_path string @file path pointing towards an Encyclopedia folder containing Plane/plugin_name.txt
---- @field fileMenuName string @localized name of the file containing the flyable declaration
---- @field info string @localized description of the plugin, shown in the main menu
---- @field installed boolean @can the player can interact with the plugin? (e.g. settings, mission editor)
---- @field load_immediately boolean
---- @field registryPath string @e.g. "Eagle Dynamics\\NS430"
---- @field rules table @e.g. { ["jsAvionics"] = {required = true} }
---- @field shortName string @short name
---- @field state string @string representing plugin accessibility state. (“installed” or “uninstalled”)
---- @field update_id string @id to check for in DCS updates
---- @field version string @__DCS_VERSION__
---- @field InputProfiles table<string,string> @array with input profiles (["input_id"] = "path/to/inputdir")
---- @field LogBook PluginLogBookTable @defines the path and UI representation for the pilot logbook
---- @field MAC_ignore boolean
---- @field Missions PluginMissionsTable @defines the path and UI representation for flyable missions
---- @field Options PluginOptionsTable @option properties
---- @field Skins PluginSkinsTable @defines the path and representation of UI elements
+--- @field binaries? string[] @strings representing names of binary executable files (.dll) to inject
+--- @field developerName? string @name of developer
+--- @field developerLink? string @link to developer
+--- @field dirName? string @name of the directory containing the plugin
+--- @field displayName? string @localized name of the plugin shown within UI elements. (exc. module viewer)
+--- @field encyclopedia_path? string @file path pointing towards an Encyclopedia folder containing Plane/plugin_name.txt
+--- @field fileMenuName? string @localized name of the file containing the flyable declaration
+--- @field info? string @localized description of the plugin, shown in the main menu
+--- @field installed? boolean @can the player can interact with the plugin? (e.g. settings, mission editor)
+--- @field load_immediately? boolean
+--- @field registryPath? string @e.g. "Eagle Dynamics\\NS430"
+--- @field rules? table @e.g. { ["jsAvionics"] = {required = true} }
+--- @field shortName? string @short name
+--- @field state? string @string representing plugin accessibility state. (“installed” or “uninstalled”)
+--- @field update_id? string @id to check for in DCS updates
+--- @field version? string @__DCS_VERSION__
+--- @field InputProfiles? table<string,string> @array with input profiles (["input_id"] = "path/to/inputdir")
+--- @field LogBook? PluginLogBookTable @defines the path and UI representation for the pilot logbook
+--- @field MAC_ignore? boolean
+--- @field Missions? PluginMissionsTable @defines the path and UI representation for flyable missions
+--- @field Options? PluginOptionsTable @option properties
+--- @field Skins? PluginSkinsTable @defines the path and representation of UI elements
 
---- @class PluginSkinsTable
---- @description Skins table
+--- @class PluginSkinsItem
+--- @description Single skins entry
 --- @field name string @name of the plugin to show within most UI
 --- @field dir string @folder path of elements used
 
---- @class PluginMissionsTable
---- @description Missions table
+--- @alias PluginSkinsTable PluginSkinsItem[]
+
+--- @class PluginMissionsItem
+--- @description Single missions entry
 --- @field name string @name of the plugin to show within most UI
 --- @field dir string @folder path of mission files used
---- @field CLSID string @customisable string text
+--- @field CLSID? string @customisable string text
+--- @field training_ids? table<string, string>
 
---- @class PluginLogBookTable
---- @description LogBook table
+--- @alias PluginMissionsTable PluginMissionsItem[]
+
+--- @class PluginLogBookItem
+--- @description Single logbook entry
 --- @field name string @name of the plugin to show within most UI
 --- @field type string @plugin type
 
+--- @alias PluginLogBookTable PluginLogBookItem[]
+
 --- @class PluginInputProfilesTable
 
---- @class PluginOptionsTable
---- @description Option properties
+--- @class PluginOptionsItem
+--- @description Single option entry
 --- @field name string @name of the plugin to show within most UI
 --- @field nameId string @id of the plugin used for options
 --- @field dir string @folder path of option settings used
 --- @field CLSID string @class id (any string)
+
+--- @alias PluginOptionsTable PluginOptionsItem[]
 
 ---------------------------------------------------------------------------
 --- Aircraft data
@@ -426,7 +445,7 @@ function Get_RFGU_GUISettings_Preset(name) return end
 
 ---@class AircraftData
 ---@description Aircraft data table
----@field Name string
+---@field Name string @aircraft typename (used by make_flyable/make_view_settings; corresponds to Unit:getTypeName())
 ---@field DisplayName string
 ---@field Picture string
 ---@field Rate number @rewardpoint in mp

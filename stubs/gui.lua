@@ -2,6 +2,11 @@
 --- GUI ENV
 --- used by scripts in Scripts/Hooks and net.dostring_in("gui", ..)
 --- see also: DCS World\API\DCS_ControlAPI.md
+---
+--- Available:
+--- - package, require, io, lfs, os, math, table, string
+--- - DCS, net, Export
+--- - net: available
 ------------------------------------------------------------------------------
 
 --- @type table
@@ -9,6 +14,93 @@ package = {}
 
 --- @param module string
 function require(module) end
+
+--- Recursive template inheritance helper.
+--- `dst` falls back to `src` for missing fields.
+--- Table children that exist in `src` at wrap time are recursively wrapped into distinct local `dst` tables.
+--- In wrapped tables: reads fall through to the linked `src` table, writes stay local, and `nil` reveals the inherited value again.
+--- If `src.child` is a table but `dst.child` is a non-table at wrap time, wrapping errors.
+--- Links are fixed at wrap time; replacing `src.child` later does not relink an already wrapped `dst.child`.
+--- Replacing `dst.child` with a new plain table removes fallback for that child until explicitly wrapped.
+--- If a table child appears in `src` only later on an unwrapped path, `dst` reads that table through directly, so it is shared until explicitly wrapped.
+--- @param dst table
+--- @param src table
+--- @return table
+function set_recursive_metatable(dst, src) end
+
+--- @class Export
+--- @description Export functions exposed as `Export.*` in GUI/server-style environments.
+--- @field GetClickableElements fun():table @Gets clickablewe elements (Misc)
+--- @field GetDevice fun(id:number):table @Gets avDevice (Misc)
+--- @field GetIndicator fun(id:number):table @Gets ccIndicator (Misc)
+--- @field LoGeoCoordinatesToLoCoordinates fun(longitude_degrees:number, latitude_degrees:number):vec3 @geo to ll (Always)
+--- @field LoGetADIPitchBankYaw fun():number, number, number @Gets ADI pitch, bank and yaw (Ownship)
+--- @field LoGetAccelerationUnits fun():table @Gets acceleration units (Ownship)
+--- @field LoGetAircraftDrawArgumentValue fun()
+--- @field LoGetAltitude fun(x:number, z:number):number @Gets altitude (Always)
+--- @field LoGetAltitudeAboveGroundLevel fun():number @Gets altitude above ground level (Ownship)
+--- @field LoGetAltitudeAboveSeaLevel fun():number @Gets altitude above sea level (Ownship)
+--- @field LoGetAngleOfAttack fun():number @Gets angle of attack (Ownship)
+--- @field LoGetAngleOfSideSlip fun()
+--- @field LoGetAngularVelocity fun():vec3 @Get angular velocity (Ownship)
+--- @field LoGetBasicAtmospherePressure fun():number @Gets basic atmosphere pressure (Ownship)
+--- @field LoGetCameraPosition fun():Position3 @Gets camera position (Ownship)
+--- @field LoGetControlPanel_HSI fun():table @Gets control panel HSI (Ownship)
+--- @field LoGetEngineInfo fun():table @Gets engine info (Ownship)
+--- @field LoGetF15_TWS_Contacts fun()
+--- @field LoGetFMData fun()
+--- @field LoGetGlideDeviation fun():number @Gets glide deviation (Ownship)
+--- @field LoGetHeightWithObjects fun()
+--- @field LoGetHelicopterFMData fun():table @Heli FM data (Ownship)
+--- @field LoGetInAir fun()
+--- @field LoGetIndicatedAirSpeed fun():number @Gets indicated air speed (Ownship)
+--- @field LoGetLockedTargetInformation fun():table @Gets locked target information (Sensor)
+--- @field LoGetMCPState fun():table @Gets MCP state (Ownship)
+--- @field LoGetMachNumber fun():number @Gets Mach number (Ownship)
+--- @field LoGetMagneticYaw fun():number @Gets magnetic yaw (Ownship)
+--- @field LoGetMechInfo fun():table @Mechanization info (Ownship)
+--- @field LoGetMissionStartTime fun():number @Returns mission start time (Always)
+--- @field LoGetModelTime fun():number @Returns current model time (Always)
+--- @field LoGetNameByType fun(level1:number, level2:number, level3:number, level4:number):string @Weapon Control System (Always)
+--- @field LoGetNavigationInfo fun():table @Gets navigation info (Ownship)
+--- @field LoGetObjectById fun(id:number):table @Gets object by id (Object)
+--- @field LoGetPayloadInfo fun():table @Return weapon stations (Ownship)
+--- @field LoGetPilotName fun():string @Gets pilot name (Always)
+--- @field LoGetPlayerPlaneId fun():number @Gets player plane ID (Ownship)
+--- @field LoGetPlayerUnitId fun()
+--- @field LoGetRadarAltimeter fun()
+--- @field LoGetRadioBeaconsStatus fun():table @Beacons lock (Ownship)
+--- @field LoGetRoute fun():table @Gets route info (Ownship)
+--- @field LoGetSelfData fun():table @Gets self data (Ownship)
+--- @field LoGetShakeAmplitude fun()
+--- @field LoGetSideDeviation fun():number @Gets side deviation (Ownship)
+--- @field LoGetSightingSystemInfo fun():table @Sight system info (Sensor)
+--- @field LoGetSlipBallPosition fun():number @Gets slip ball position (Ownship)
+--- @field LoGetSnares fun():table @Get chaff/flare info (Ownship)
+--- @field LoGetTWSInfo fun():table @Get TWS info (Sensor)
+--- @field LoGetTargetInformation fun():table @Gets target information (Sensor)
+--- @field LoGetTrueAirSpeed fun():number @Gets true air speed (Ownship)
+--- @field LoGetVectorVelocity fun():vec3 @Get vector velocity (Ownship)
+--- @field LoGetVectorWindVelocity fun():vec3 @Get wind velocity (Ownship)
+--- @field LoGetVersionInfo fun():string @Gets version info (Always)
+--- @field LoGetVerticalVelocity fun():number @Gets vertical velocity (Ownship)
+--- @field LoGetWindAtPoint fun()
+--- @field LoGetWingInfo fun():table @Get wingmen info (Ownship)
+--- @field LoGetWingTargets fun():table @Get wing targets (Sensor)
+--- @field LoGetWorldObjects fun(type:string):table @Gets world objects (Object)
+--- @field LoIsObjectExportAllowed fun()
+--- @field LoIsOwnshipExportAllowed fun()
+--- @field LoIsSensorExportAllowed fun()
+--- @field LoLoCoordinatesToGeoCoordinates fun(x:number, z:number):number, number @ll to geo (Always)
+--- @field LoSetCameraPosition fun(pos:Position3|table) @Set camera position (Ownship)
+--- @field LoSetCommand fun(command:number, value:number) @Set command (Ownship)
+--- @field LoSimulationOnActivePause fun()
+--- @field LoSimulationOnPause fun()
+--- @field LuaExportActivityNextEvent fun(t:any):any @Put your event code here and increase return value for the next event. if return value == t then the activity will be terminated
+--- @field LuaExportAfterNextFrame fun() @Works just after every simulation frame.
+--- @field LuaExportBeforeNextFrame fun() @Works just before every simulation frame.
+--- @field LuaExportStart fun() @Works once just before mission start.
+--- @field LuaExportStop fun() @Works once just after mission stop.
 
 --- @type Export
 Export = {}
@@ -136,6 +228,7 @@ net = {}
 --- @field dispatchAnalogAction fun()
 --- @field dispatchDigitalAction fun()
 --- @field enter_with_dyngroup fun()
+--- @field enumMissionPersistenceData fun():table @Enumerates available mission persistence data entries. Exact return shape needs verification.
 --- @field exitProcess fun() @Commands to close the DCS application.
 --- @field exportToMiz fun(filename:string) @Exports the current mission to a .miz file.
 --- @field getATCradiosData fun()
@@ -169,6 +262,7 @@ net = {}
 --- @field getMissionLoaded fun()
 --- @field getMissionName fun():string @Returns the name of the current mission.
 --- @field getMissionOptions fun():table @Returns the table of options for the current mission.
+--- @field getMissionPersistenceData fun(key:string|nil):table|nil @Returns persisted mission data for a key. Exact keying/shape needs verification.
 --- @field getMissionResourcesDialogData fun()
 --- @field getMissionResult fun(side:string):number @Returns the current result for a given coalition as defined by mission goals.
 --- @field getMissionTheatre fun()
@@ -189,10 +283,12 @@ net = {}
 --- @field getServerStartTimeRemain fun()
 --- @field getSimulatorMode fun()
 --- @field getSunAzimuthElevation fun(lat, long, year, month, day, hour):number, number
+--- @field getSunriseSunsetSecond fun(lat:number, long:number, year:number, month:number, day:number):boolean, number, number @Returns found flag plus sunrise/sunset seconds.
 --- @field getTaintedCategories fun()
 --- @field getTaintedFiles fun()
 --- @field getTheatreID fun()
 --- @field getUnitProperty fun(unitId:number, propertyId:string):string @Returns the specified property for the given unit. (see UNIT_ properties above)
+--- @field getUnitPositionByObjectId fun(objectId:number):number, number, number @Returns object position as x, y, z.
 --- @field getUnitType fun(missionId:number):string @Returns the type of the unit identified by missionId. a shortcut for DCS.getUnitProperty(missionId, DCS.UNIT_TYPE)
 --- @field getUnitTypeAttribute fun(typeId:string, attribute:string):string, number, table Returns the attribute of the specified type for the specified unit type. Returns a value from Database: Objects[typeId][attr]. e.g: DCS.getUnitTypeAttribute("Ural", "DisplayName")
 --- @field getUserOptions fun()
@@ -243,6 +339,7 @@ net = {}
 --- @field setViewRearmAnimationTime fun()
 --- @field setViewRearmPositionType fun()
 --- @field spawnPlayer fun()
+--- @field startMission fun(filename:string) @Starts a mission by filename. Implementation/availability depends on runtime mode and build.
 --- @field stopMission fun() @Commands to stop the mission.
 --- @field takeTrackControl fun()
 --- @field toggleDTC fun(unitType:string|nil, onOff:boolean, unknown:boolean)

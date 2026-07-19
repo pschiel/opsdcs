@@ -1,0 +1,38 @@
+------------------------------------------------------------------------------
+--- db
+------------------------------------------------------------------------------
+
+--- @class db
+--- @field Callnames table
+--- @field Countermeasures table
+--- @field Countries table
+--- @field CountriesByName table
+--- @field DefaultCountry table
+--- @field FormationID table
+--- @field Formations table
+--- @field Pods table
+--- @field Seasons table
+--- @field Sensors table
+--- @field Targets table
+--- @field Units table
+--- @field Weapons table
+--- @field aircraftCallnames fun()
+--- @field callnamesRussia table
+--- @field declare_service_life_unit fun()
+--- @field doesCallsignHasNumericPart fun()
+--- @field getCallnames fun()
+--- @field getCallnamesRefPoints fun()
+--- @field getCountryOfOrigin fun()
+--- @field getHistoricalCountres fun()
+--- @field getUnitCallnames fun()
+--- @field getUnitCallnames2 fun()
+--- @field getYearsLauncher fun()
+--- @field getYearsLocal fun()
+--- @field isWesternCallnames fun()
+--- @field localization table
+--- @field objectIconByType table
+--- @field rates table
+--- @field roles table
+--- @field typesNavPoints table
+--- @type db
+db = {}

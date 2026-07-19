@@ -1,0 +1,35 @@
+------------------------------------------------------------------------------
+--- log
+------------------------------------------------------------------------------
+
+--- @class log
+--- @description log module. also available in autoexec.cfg
+--- @field alert fun(message:string) @Logs an alert message.
+--- @field debug fun(message:string) @Logs a debug message.
+--- @field error fun(message:string) @Logs an error message.
+--- @field info fun(message:string) @Logs an info message.
+--- @field set_output fun(filename, subsystem, level_mask, output_mode) @level_mask = sum of loglevels, output_mode = sum of output flags
+--- @field set_output_rules fun()
+--- @field warning fun(message:string) @Logs a warning message.
+--- @field write fun(subsystem, loglevel, message, ...) @Sends the message to the logger. If there are any arguments after _message_, the actual string is formed as _string.format(message, ...)_
+--- @field ALERT number
+--- @field ALL number
+--- @field ASYNC number
+--- @field DEBUG number
+--- @field ERROR number
+--- @field FULL number
+--- @field IMMEDIATE number
+--- @field INFO number
+--- @field LEVEL number
+--- @field MESSAGE number
+--- @field MODULE number
+--- @field RELIABLE number
+--- @field THREAD number
+--- @field TIME number
+--- @field TIME_LOCAL number
+--- @field TIME_RELATIVE number
+--- @field TIME_UTC number
+--- @field TRACE number
+--- @field WARNING number
+--- @type log
+log = {}

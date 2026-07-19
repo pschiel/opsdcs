@@ -1,0 +1,13 @@
+------------------------------------------------------------------------------
+--- Emmy core
+------------------------------------------------------------------------------
+
+--- @class emmy_core
+--- @field breakHere fun()
+--- @field pipeConnect fun()
+--- @field pipeListen fun()
+--- @field stop fun()
+--- @field tcpConnect fun()
+--- @field tcpListen fun()
+--- @field tcpSharedListen fun()
+--- @field waitIDE fun()

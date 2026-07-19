@@ -1,6 +1,11 @@
 ---------------------------------------------------------------------------
 --- MISSION ENV
 --- used by internal mission engine and net.dostring_in("mission", ..)
+---
+--- Available:
+--- - math, table, string
+--- - mission, warehouses, db, a_*, c_*
+--- - net: nil
 ---------------------------------------------------------------------------
 
 --- @type env.mission
@@ -38,7 +43,10 @@ function a_cockpit_remove_highlight(id) end
 function a_cockpit_unlock_player_seat() end
 function a_deactivate_group(group) end
 function a_dec_flag(flag, value) end
+--- return values are shifted; use: `local _, a, b, c = a_do_script([[return a, b, c, nil]])`
 function a_do_script(text) end
+
+--- no return value
 function a_do_script_file(file) end
 function a_effect_smoke(zone, preset, density, name) end
 function a_effect_smoke_stop(bane) end

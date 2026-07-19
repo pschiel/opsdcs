@@ -1,0 +1,22 @@
+------------------------------------------------------------------------------
+--- sound
+------------------------------------------------------------------------------
+
+--- @class sound
+--- @field exit fun()
+--- @field getDevices fun()
+--- @field getLayouts fun()
+--- @field getWaveInfo fun()
+--- @field init fun()
+--- @field pauseMusic fun() @pauses the current music
+--- @field playMusic fun(playlist:table<string>) @plays a playlist (table of filenames)
+--- @field playPreview fun(filename:string) @plays preview of a sound file
+--- @field playSound fun(filename:string) @plays a sound file (ogg or wav)
+--- @field resumeMusic fun() @resumes the current music
+--- @field setEffectsGain fun(gain:number) @set effects gain
+--- @field setMusicGain fun(gain:number) @set music gain
+--- @field stopMusic fun() @stops the current music
+--- @field stopPreview fun() @stops the preview
+--- @field update fun()
+--- @field updateSettings fun()
+--- @type sound

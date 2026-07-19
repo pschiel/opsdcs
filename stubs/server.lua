@@ -1,0 +1,38 @@
+---------------------------------------------------------------------------
+--- SERVER ENV
+--- used by net.dostring_in("server", ..)
+---
+--- Available in tested host/server runs:
+--- - package, require, io, lfs, os, math, table, string
+--- - DCS, Export, world, trigger, mission-side tables
+--- - net: nil
+---
+--- Runtime notes from current matrix:
+--- - SP host: callable through net.dostring_in("server", ...), executed code has net=nil
+--- - MP host: callable through net.dostring_in("server", ...), executed code has net=nil
+--- - Dedicated: callable through net.dostring_in("server", ...), executed code has net=nil
+--- - MP client: client-side GUI net.dostring_in(...) can return nil,nil for state calls
+---
+--- State surface notes:
+--- - In tested host/server runtimes, server and scripting state fingerprints matched for key globals.
+--- - Key globals seen in server/scripting host/server runs: DCS=table, Export=table, world=table, io/lfs/os/package/require available, a_do_script=nil, net=nil.
+---
+--- Available baseline in tested host/server runs:
+--- - io, lfs, log, math, os, package, require
+--- - DCS, Export, world, trigger, mission-side tables
+--- Not available in executed server-state code (tested):
+--- - net
+---------------------------------------------------------------------------
+
+--- Recursive template inheritance helper.
+--- `dst` falls back to `src` for missing fields.
+--- Table children that exist in `src` at wrap time are recursively wrapped into distinct local `dst` tables.
+--- In wrapped tables: reads fall through to the linked `src` table, writes stay local, and `nil` reveals the inherited value again.
+--- If `src.child` is a table but `dst.child` is a non-table at wrap time, wrapping errors.
+--- Links are fixed at wrap time; replacing `src.child` later does not relink an already wrapped `dst.child`.
+--- Replacing `dst.child` with a new plain table removes fallback for that child until explicitly wrapped.
+--- If a table child appears in `src` only later on an unwrapped path, `dst` reads that table through directly, so it is shared until explicitly wrapped.
+--- @param dst table
+--- @param src table
+--- @return table
+function set_recursive_metatable(dst, src) end

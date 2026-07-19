@@ -2,8 +2,9 @@
 --- INDICATOR ENV
 --- used by indicators
 ---
---- also available:
----  coroutine, io, lfs, log, LockOn_Options, math, os, require
+--- Available:
+--- - coroutine, io, lfs, log, LockOn_Options, math, os, require
+--- - net: nil
 ---------------------------------------------------------------------------
 
 ------------------------------------------------------------------------------
@@ -408,15 +409,17 @@ function UTF8_substring() end
 {"compare_parameters", param1_nr, param2_nr} -- if param1 == param2 then visible
 {"parameter_in_range", param_nr, greaterthanvalue, lessthanvalue} -- if greaterthanvalue < param < lessthanvalue then visible
 {"parameter_compare_with_number", param_nr, number} -- if param == number then visible
-{"line_object_set_point_using_parameters", point_nr, param_x, param_y, gain_x, gain_y}
-{"screenspace_position", a, b, c} -- ??? e.g.: {"screenspace_position", 2, -(aspect - 2 * size), 0}, a might be axis
+{"line_object_set_point_using_parameters", point_nr, param_x, param_y, gain_x, gain_y} -- point offset = param*gain, relative to base vertex/init transform
 {"set_origin_to_cockpit_shape"} -- sets origin to cockpit shape
 {"show"} -- unsure, mostly seen in screenspace elements (root element) 
 {"change_texture_state_using_parameter", param_nr} -- change texture state using state_tex_coords[param_value]
-{"change_color_using_parameter", ???} -- 
+{"screenspace_position", a, b, c} -- ??? e.g.: {"screenspace_position", 2, -(aspect - 2 * size), 0}, a might be axis
 {"fov_control", ???}
 {"increase_render_target_counter", ???}
 --]]
+
+-- Motion baseline (practical): controller transforms are evaluated relative to init_pos/parent transforms;
+-- they are param-driven (not per-frame incremental). Gains are scale factors in local indicator units.
 
 --- @class h_clip_relations
 --- @field NULL number @0 - No clipping
