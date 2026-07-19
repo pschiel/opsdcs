@@ -1,5 +1,0 @@
-model = {
-    lods = {
-        { "Cockpit_Spitfire_LFMkIX.edm", 20000 },
-    },
-}

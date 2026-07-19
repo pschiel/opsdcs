@@ -1,21 +1,11 @@
 # opsdcs
 
-[dcs-patches](dcs-patches) - A few useful patches for the game install dir
+[Scripts/Hooks/opsdcs-api](opsdcs-api) - JSON API hook for DCS
 
-[examples](examples) - Some example templates for various things
+[Scripts/Mission/goldeneye](goldeneye) - Reconnaissance script (WIP)
 
-[goldeneye](goldeneye) - Reconnaissance script (WIP)
+[Scripts/Mission/opsdcs-crew](opsdcs-crew) - Virtual Crew, Trainer and Interactive Checklists (WIP)
 
-[opsdcs-api](opsdcs-api) - JSON API hook for DCS (DWE compatible, no desanitizing required)
+[Scripts/snippets](snippets) - Various snippets and scripts
 
-[opsdcs-cargo](opsdcs-cargo) - Cargo statics for slingloading and spawn into units
-
-[opsdcs-crew](opsdcs-crew) - Virtual Crew, Trainer and Interactive Checklists (WIP)
-
-[opsdcs-daumenkino](opsdcs-daumenkino) - Daumenkino Video Player
-
-[opsdcs-racetimer](opsdcs-racetimer) - Race course timer and altitude scoring script (WIP)
-
-[opsdcs-setup](opsdcs-setup) - VSCode setup for LUA debugging
-
-[snippets](snippets) - Random snippets saved from the trashbin
+[stubs](stubs) - LUA stubs

@@ -1,6 +1,0 @@
-model = {
-    lods = {
-        { "OshkoshLATV_MK19.edm", 2000.0 },
-    },
-    collision_shell = "bambi_bucket_collision.edm",
-}

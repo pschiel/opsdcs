@@ -1,6 +1,0 @@
-model = {
-    lods = {
-        { "NASAMS_Command_Post.edm", 2000.0 },
-    },
-    collision_shell = "bambi_bucket_collision.edm",
-}

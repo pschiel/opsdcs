@@ -1,6 +1,0 @@
-model = {
-    lods = {
-        { "M2A1-105mm.edm", 2000.0 },
-    },
-    collision_shell = "bambi_bucket_collision.edm",
-}

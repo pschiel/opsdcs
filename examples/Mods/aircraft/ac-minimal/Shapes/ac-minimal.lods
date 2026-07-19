@@ -1,6 +1,0 @@
-model = {
-    lods = {
-        { "ac-minimal.edm", 2000 },
-    },
-    collision_shell = "ST_LightHouse_COL.edm",
-}
