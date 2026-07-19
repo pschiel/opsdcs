@@ -1,6 +1,14 @@
 -- opsdcs-api - simple and lightweight JSON API for DCS
 
-OpsdcsApi = { host = "0.0.0.0", port = DCS ~= nil and 31481 or 31482, logging = true }
+OpsdcsApi = {
+    host = "0.0.0.0",
+    port = _G.OpsdcsApiPort or (DCS ~= nil and 31481 or 31482),
+    logging = true,
+}
+
+OpsdcsCamcontrolHtmlPath = OpsdcsCamcontrolHtmlPath or "E:/src/opsdcs/Scripts/Hooks/opsdcs-camcontrol/opsdcs-camcontrol.html"
+-- OpsdcsCamcontrolHtmlPath = lfs.writedir():gsub("\\", "/") .. "Scripts/Hooks/opsdcs-camcontrol/opsdcs-camcontrol.html"
+
 
 -- log helper
 function OpsdcsApi:log(message)
@@ -82,80 +90,94 @@ function OpsdcsApi:onSimulationFrame()
             if method == "OPTIONS" then
                 client:send(self:responseOptions())
             else
-                local code, result = nil, nil
-                if method == "GET" and path == "/health" then
-                    code, result = self:getHealth()
-                elseif method == "GET" and path == "/current-mission" then
-                    code, result = self:getCurrentMission()
-                elseif method == "POST" and path == "/lua" then
-                    code, result = self:postLua(data)
-                elseif method == "GET" and path == "/static-objects" then
-                    code, result = self:getStaticObjects(slug)
-                elseif method == "POST" and path == "/static-objects" then
-                    code, result = self:postStaticObjects(data)
-                elseif method == "DELETE" and path == "/static-objects" then
-                    code, result = self:deleteStaticObjects(slug, data)
-                elseif method == "POST" and path == "/groups" then
-                    code, result = self:postGroups(data)
-                elseif method == "GET" and path == "/camera-position" then
-                    code, result = self:getCameraPosition()
-                elseif method == "POST" and path == "/camera-position" then
-                    code, result = self:postSetCameraPosition(data)
-                elseif method == "GET" and path == "/export-world-objects" then
-                    code, result = self:getExportWorldObjects()
-                elseif method == "GET" and path == "/export-self-data" then
-                    code, result = self:getExportSelfData()
-                elseif method == "GET" and path == "/player-unit" then
-                    code, result = self:getPlayerUnit()
-                elseif method == "GET" and path == "/db-countries" then
-                    code, result = self:getDbCountries()
-                elseif method == "GET" and path == "/db-countries-by-name" then
-                    code, result = self:getDbCountriesByName()
-                elseif method == "GET" and path == "/db-units" then
-                    code, result = self:getDbUnits()
-                elseif method == "GET" and path == "/db-weapons" then
-                    code, result = self:getDbWeapons()
-                elseif method == "GET" and path == "/db-callnames" then
-                    code, result = self:getDbCallnames()
-                elseif method == "GET" and path == "/db-sensors" then
-                    code, result = self:getDbSensors()
-                elseif method == "GET" and path == "/db-pods" then
-                    code, result = self:getDbPods()
-                elseif method == "GET" and path == "/db-launcher" then
-                    code, result = self:getDbLauncher()
-                elseif method == "GET" and path == "/db-bombs" then
-                    code, result = self:getDbBombs()
-                elseif method == "GET" and path == "/db-guns" then
-                    code, result = self:getDbGuns()
-                elseif method == "GET" and path == "/db-torpedoes" then
-                    code, result = self:getDbTorpedoes()
-                elseif method == "GET" and path == "/db-rockets" then
-                    code, result = self:getDbRockets()
-                elseif method == "GET" and path == "/db-pylons" then
-                    code, result = self:getDbPylons()
-                elseif method == "GET" and path == "/db-plugins" then
-                    code, result = self:getDbPlugins()
-                elseif method == "GET" and path == "/db-gtt" then
-                    code, result = self:getDbGTt()
-                elseif method == "GET" and path == "/db-years" then
-                    code, result = self:getDbYears()
-                elseif method == "GET" and path == "/db-years-launchers" then
-                    code, result = self:getDbYearsLaunchers()
-                elseif method == "GET" and path == "/db-farp-objects" then
-                    code, result = self:getDbFarpObjects()
-                elseif method == "GET" and path == "/db-objects" then
-                    code, result = self:getDbObjects()
-                elseif method == "GET" and path == "/db-theatres" then
-                    code, result = self:getDbTheatres()
-                elseif method == "GET" and path == "/db-terrains" then
-                    code, result = self:getDbTerrains()
-                elseif method == "GET" and path == "/db-warheads" then
-                    code, result = self:getDbWarheads()
-                elseif method == "GET" and path == "/coords" then
-                    code, result = self:getCoords(query)
-                end
-                if code == 200 then
+                local okRoute, code, result = pcall(function()
+                    local routeCode, routeResult = nil, nil
+                    if method == "GET" and path == "/health" then
+                        routeCode, routeResult = self:getHealth()
+                    elseif method == "GET" and path == "/current-mission" then
+                        routeCode, routeResult = self:getCurrentMission()
+                    elseif method == "POST" and path == "/lua" then
+                        routeCode, routeResult = self:postLua(data)
+                    elseif method == "GET" and path == "/static-objects" then
+                        routeCode, routeResult = self:getStaticObjects(slug)
+                    elseif method == "POST" and path == "/static-objects" then
+                        routeCode, routeResult = self:postStaticObjects(data)
+                    elseif method == "DELETE" and path == "/static-objects" then
+                        routeCode, routeResult = self:deleteStaticObjects(slug, data)
+                    elseif method == "POST" and path == "/groups" then
+                        routeCode, routeResult = self:postGroups(data)
+                    elseif method == "GET" and path == "/camcontrol" then
+                        routeCode, routeResult = self:getCamcontrol()
+                    elseif method == "GET" and path == "/camera-position" then
+                        routeCode, routeResult = self:getCameraPosition()
+                    elseif method == "POST" and path == "/camera-position" then
+                        routeCode, routeResult = self:postSetCameraPosition(data)
+                    elseif method == "GET" and path == "/export-world-objects" then
+                        routeCode, routeResult = self:getExportWorldObjects()
+                    elseif method == "GET" and path == "/export-self-data" then
+                        routeCode, routeResult = self:getExportSelfData()
+                    elseif method == "GET" and path == "/player-unit" then
+                        routeCode, routeResult = self:getPlayerUnit()
+                    elseif method == "GET" and path == "/db-countries" then
+                        routeCode, routeResult = self:getDbCountries()
+                    elseif method == "GET" and path == "/db-countries-by-name" then
+                        routeCode, routeResult = self:getDbCountriesByName()
+                    elseif method == "GET" and path == "/db-units" then
+                        routeCode, routeResult = self:getDbUnits()
+                    elseif method == "GET" and path == "/db-weapons" then
+                        routeCode, routeResult = self:getDbWeapons()
+                    elseif method == "GET" and path == "/db-callnames" then
+                        routeCode, routeResult = self:getDbCallnames()
+                    elseif method == "GET" and path == "/db-sensors" then
+                        routeCode, routeResult = self:getDbSensors()
+                    elseif method == "GET" and path == "/db-pods" then
+                        routeCode, routeResult = self:getDbPods()
+                    elseif method == "GET" and path == "/db-launcher" then
+                        routeCode, routeResult = self:getDbLauncher()
+                    elseif method == "GET" and path == "/db-bombs" then
+                        routeCode, routeResult = self:getDbBombs()
+                    elseif method == "GET" and path == "/db-guns" then
+                        routeCode, routeResult = self:getDbGuns()
+                    elseif method == "GET" and path == "/db-torpedoes" then
+                        routeCode, routeResult = self:getDbTorpedoes()
+                    elseif method == "GET" and path == "/db-rockets" then
+                        routeCode, routeResult = self:getDbRockets()
+                    elseif method == "GET" and path == "/db-pylons" then
+                        routeCode, routeResult = self:getDbPylons()
+                    elseif method == "GET" and path == "/db-plugins" then
+                        routeCode, routeResult = self:getDbPlugins()
+                    elseif method == "GET" and path == "/db-gtt" then
+                        routeCode, routeResult = self:getDbGTt()
+                    elseif method == "GET" and path == "/db-years" then
+                        routeCode, routeResult = self:getDbYears()
+                    elseif method == "GET" and path == "/db-years-launchers" then
+                        routeCode, routeResult = self:getDbYearsLaunchers()
+                    elseif method == "GET" and path == "/db-farp-objects" then
+                        routeCode, routeResult = self:getDbFarpObjects()
+                    elseif method == "GET" and path == "/db-objects" then
+                        routeCode, routeResult = self:getDbObjects()
+                    elseif method == "GET" and path == "/db-theatres" then
+                        routeCode, routeResult = self:getDbTheatres()
+                    elseif method == "GET" and path == "/db-terrains" then
+                        routeCode, routeResult = self:getDbTerrains()
+                    elseif method == "GET" and path == "/db-warheads" then
+                        routeCode, routeResult = self:getDbWarheads()
+                    elseif method == "GET" and path == "/db-fuzes" then
+                        routeCode, routeResult = self:getDbFuzes()
+                    elseif method == "GET" and path == "/coords" then
+                        routeCode, routeResult = self:getCoords(query)
+                    end
+                    return routeCode, routeResult
+                end)
+                if not okRoute then
+                    self:log("request handling failed: " .. tostring(code))
+                    client:send(self:response500(code))
+                elseif code == 200 then
                     client:send(self:response200(result))
+                elseif code == 2001 then
+                    client:send(self:responseContent(result, "text/html; charset=utf-8"))
+                elseif code == 500 then
+                    client:send(self:response500(result))
                 else
                     client:send(self:response404())
                 end
@@ -255,6 +277,11 @@ function OpsdcsApi:getFileContent(path)
     return content
 end
 
+-- returns camcontrol html path
+function OpsdcsApi:getCamcontrolHtmlPath()
+    return OpsdcsCamcontrolHtmlPath
+end
+
 -- saves file content
 function OpsdcsApi:saveFileContent(path, content)
     local file, err = io.open(path, "w+")
@@ -312,10 +339,41 @@ end
 
 -- 200 response
 function OpsdcsApi:response200(data)
+    local body = ""
+    if data ~= nil then
+        local ok, json = pcall(net.lua2json, data)
+        if ok then
+            body = json
+        else
+            self:log("json encode failed: " .. tostring(json))
+            local okFallback, fallbackJson = pcall(net.lua2json, { error = tostring(json) })
+            body = okFallback and fallbackJson or "{\"error\":\"json encode failed\"}"
+        end
+    end
     return "HTTP/1.1 200 OK\r\n"
         .. "Content-Type: application/json\r\n"
         .. self:defaultHeaders() .. "\r\n"
-        .. (data and net.lua2json(data) or "")
+        .. body
+end
+
+-- generic content response
+function OpsdcsApi:responseContent(body, contentType)
+    return "HTTP/1.1 200 OK\r\n"
+        .. "Content-Type: " .. contentType .. "\r\n"
+        .. self:defaultHeaders() .. "\r\n"
+        .. (body or "")
+end
+
+-- 500 response
+function OpsdcsApi:response500(message)
+    local ok, body = pcall(net.lua2json, { error = tostring(message) })
+    if not ok then
+        body = "{\"error\":\"internal server error\"}"
+    end
+    return "HTTP/1.1 500 Internal Server Error\r\n"
+        .. "Content-Type: application/json\r\n"
+        .. self:defaultHeaders() .. "\r\n"
+        .. body
 end
 
 -- 404 response
@@ -456,19 +514,46 @@ end
 
 -- runs lua code
 function OpsdcsApi:postLua(data)
+    if type(data) ~= "table" or type(data.code) ~= "string" then
+        return 200, { error = "invalid payload: expected { code: string, env?: string }" }
+    end
+
     local result = nil
     if data.env then
-        if data.env == "mse" then
-            -- mission scripting engine (no result)
-            local escapedCode = data.code:gsub("\\", "\\\\"):gsub("'", "\\'")
-            result = net.dostring_in("mission", "return a_do_script('" .. escapedCode .. "')")
-        elseif data.env == "mission" or data.env == "gui" or data.env == "export" then
-            -- any other env
-            result = net.dostring_in(data.env, data.code)
+        if data.env == "sse" or data.env == "mse" then
+            -- simulator scripting engine (SSE)
+            -- compile-check user chunk in GUI env first to avoid mission-side
+            -- parser popups for obviously invalid payloads.
+            local _, err = loadstring(data.code)
+            if err then
+                return 200, { error = tostring(err) }
+            end
+
+            -- a_do_script drops the final return and shifts values by one slot.
+            -- callers that need a value should return `<value>, nil` in SSE code.
+            local missionChunk = "local inner = " .. string.format("%q", data.code) .. "; local _, a = a_do_script(inner); return a"
+            local r, ok = net.dostring_in("mission", missionChunk)
+            result = { result = r, ok = ok }
+        elseif data.env == "mission" or data.env == "gui" or data.env == "export" or data.env == "server" or data.env == "config" or data.env == "scripting" then
+            -- any other net.dostring_in target env
+            local r, ok = net.dostring_in(data.env, data.code)
+            result = { result = r, ok = ok }
+        else
+            result = { error = "unsupported env: " .. tostring(data.env) }
         end
     else
         -- default (gui)
-        result = loadstring(data.code)()
+        local chunk, err = loadstring(data.code)
+        if not chunk then
+            return 200, { error = tostring(err) }
+        end
+
+        local ok, execResult = pcall(chunk)
+        if ok then
+            result = execResult
+        else
+            result = { error = tostring(execResult) }
+        end
     end
     return 200, result
 end
@@ -507,6 +592,21 @@ function OpsdcsApi:postSetCameraPosition(data)
         DCS.setCurrentFOV(tonumber(data.fov))
     end
     return 200
+end
+
+-- returns camcontrol html page
+function OpsdcsApi:getCamcontrol()
+    local path = self:getCamcontrolHtmlPath()
+    if path == nil then
+        return 500, "camcontrol html path unavailable"
+    end
+
+    local content = self:getFileContent(path)
+    if content == nil or content:match("^.+: .+") and not content:match("<!DOCTYPE html>") then
+        return 500, "failed to read camcontrol html: " .. tostring(content)
+    end
+
+    return 2001, content
 end
 
 -- returns dynamically created static objects
@@ -773,6 +873,39 @@ end
 
 function OpsdcsApi:getDbWarheads()
     local result = warheads
+    return 200, result
+end
+
+function OpsdcsApi:getDbFuzes()
+    local predefined = {}
+    local names = {}
+
+    if type(SchemeFuzeParameters) == "table" then
+        for name, _ in pairs(SchemeFuzeParameters) do
+            table.insert(names, name)
+        end
+        table.sort(names)
+    end
+
+    if type(predefined_fuze) == "function" then
+        for _, name in ipairs(names) do
+            local ok, fuze = pcall(predefined_fuze, name)
+            if ok then
+                predefined[name] = fuze
+            else
+                predefined[name] = { error = tostring(fuze) }
+            end
+        end
+    end
+
+    local result = {
+        names = names,
+        predefined = predefined,
+        descriptions = FuzeDescriptions,
+        scheme_parameters = SchemeFuzeParameters,
+        individual_gui_settings = IndividualFuzeGUISettings,
+    }
+
     return 200, result
 end
 
