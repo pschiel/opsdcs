@@ -2,7 +2,7 @@
     "completion": {
         "autoRequire": true,
         "autoRequireFunction": "require",
-        "autoRequireNamingConvention": "camelCase",
+        "autoRequireNamingConvention": "camel-case",
         "callSnippet": false,
         "postfix": "@"
     },
@@ -12,8 +12,7 @@
     "diagnostics": {
         "disable": [
             "undefined-global",
-            "missing-parameter",
-            "need-import"
+            "missing-parameter"
         ],
         "globals": [],
         "globalsRegex": [],
@@ -21,7 +20,7 @@
         "enables": []
     },
     "hint": {
-        "paramHint": true,
+        "paramHint": false,
         "indexHint": false,
         "localHint": false,
         "overrideHint": false
@@ -41,9 +40,7 @@
     "workspace": {
         "ignoreDir": [],
         "ignoreGlobs": [],
-        "library": [
-            "E:/Work/dcs/opsdcs/opsdcs-setup/stubs"
-        ],
+        "library": [],
         "workspaceRoots": [],
         "preloadFileSize": 1048576,
         "encoding": ""
