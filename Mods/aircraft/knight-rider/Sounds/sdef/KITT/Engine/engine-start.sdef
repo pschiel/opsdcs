@@ -1,0 +1,6 @@
+-- Engine start (Sounds/Sounders/Aircraft/Planes/KITT.lua); it fades out when gas ends it early
+wave = "Effects/KITT/Engine/engine-start"
+gain = 2.0
+release = 0.3
+inner_radius = 5
+outer_radius = 300

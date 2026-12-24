@@ -1,0 +1,5 @@
+-- TV checkerboard effect: a page appears (not used yet)
+wave = "Effects/KITT/tv-checker-in"
+gain = 2.0
+inner_radius = 1
+outer_radius = 15

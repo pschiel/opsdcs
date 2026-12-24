@@ -1,0 +1,5 @@
+-- Window motor running down, when the window stops (Systems/Doors.lua)
+wave = "Effects/KITT/window-stop"
+gain = 1.0
+inner_radius = 1
+outer_radius = 15

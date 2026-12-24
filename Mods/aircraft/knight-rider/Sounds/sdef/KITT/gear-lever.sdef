@@ -1,0 +1,5 @@
+-- Gear selector moved one step (Systems/Gear_Selector.lua)
+wave = "Effects/KITT/gear-lever"
+gain = 1.0
+inner_radius = 1
+outer_radius = 10

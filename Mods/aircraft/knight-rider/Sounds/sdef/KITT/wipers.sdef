@@ -1,0 +1,5 @@
+-- Wipers: one stroke up and down (Cockpit/Scripts/Systems/Wipers.lua plays it at the start of each wipe)
+wave = "Effects/KITT/wipers"
+gain = 1.0
+inner_radius = 1
+outer_radius = 15

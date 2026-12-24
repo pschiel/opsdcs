@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/nevada/echo-bay (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/nevada/echo-bay"
+gain = 2.0

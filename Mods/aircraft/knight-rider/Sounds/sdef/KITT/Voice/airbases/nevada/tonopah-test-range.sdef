@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/nevada/tonopah-test-range (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/nevada/tonopah-test-range"
+gain = 2.0

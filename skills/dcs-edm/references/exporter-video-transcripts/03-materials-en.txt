@@ -1,0 +1,258 @@
+DCS Blender Exporter Part III: Materials - ENG
+Video: https://www.youtube.com/watch?v=Z76MHTwydlo
+Playlist: https://www.youtube.com/playlist?list=PLghf-HEzcSh24-_kaBd4HL8zgdeslm7Jo
+Transcript: English (auto-generated) (en)
+Timestamps are video offsets. Subtitle text is unedited.
+
+[00:00:01] Hi there. This is part three of the EDM
+[00:00:04] export guide for Blender working with
+[00:00:06] materials.
+[00:00:10] Let's start with texture formats for
+[00:00:12] export. To optimize game engine
+[00:00:14] performance, textures should be
+[00:00:16] converted to DDS format. For that,
+[00:00:19] you'll need to install the DDS plugin
+[00:00:21] for Photoshop. Inside the DDS format,
+[00:00:25] there are three main types. First is BC1
+[00:00:29] used for textures without alpha channel
+[00:00:31] like albido and light map.
+[00:00:35] Next is BC3 for textures with alpha
+[00:00:38] channel like albido with opacity and
+[00:00:41] roughness metallic for example.
+[00:00:44] Then also BC5 a non-compressed format
+[00:00:47] used for normal maps.
+[00:00:51] Work with material happens in two
+[00:00:53] places. First, the materials tab in the
+[00:00:56] properties menu. Here you can add slots
+[00:00:59] and create or switch materials.
+[00:01:04] Second, the shader editor.
+[00:01:07] This window uses a node system which is
+[00:01:10] convenient for working with textures,
+[00:01:12] UVs, animation, and more. Reminder, for
+[00:01:17] convenience, enable the Wrangler add-on.
+[00:01:20] It's included by default. To assign a
+[00:01:23] material to geometry, select it and
+[00:01:26] create a material in either menu, giving
+[00:01:28] it a proper name.
+[00:01:31] In the shader editor, delete the default
+[00:01:34] principled node and create the needed
+[00:01:37] custom group with shift and a. In the
+[00:01:41] EDM materials tab, you'll see a list of
+[00:01:44] materials.
+[00:01:45] Choose the one you need and connect it
+[00:01:48] to the output node
+[00:01:51] with the Wrangler add-on. This is done
+[00:01:54] with control, shift, and leftclick.
+[00:01:57] Position it comfortably and simply drag
+[00:01:59] and drop the required textures into it.
+[00:02:03] Inputs and outputs are labeled so it's
+[00:02:06] easy to understand what goes where.
+[00:02:09] Let's look at a simple example.
+[00:02:12] This is how you connect basic textures.
+[00:02:15] albido, roughness, metallic, and normal.
+[00:02:18] Reminder, textures like roughness
+[00:02:21] metallic, normal, light map, and some
+[00:02:24] others except for base or albido and
+[00:02:27] emission should be set to non-color mode
+[00:02:30] for proper viewport display. Color space
+[00:02:34] settings only affect Blender's viewport
+[00:02:36] and don't influence export. To preview
+[00:02:39] in the 3D viewport, enable material
+[00:02:42] preview mode.
+[00:02:46] Multiple slots are used when an object
+[00:02:48] has several materials.
+[00:02:51] Create multiple slots, assign materials
+[00:02:54] to them,
+[00:02:56] and in edit mode, assign geometry by
+[00:02:59] selecting it and clicking assign.
+[00:03:07] Now, let's go over the default inputs
+[00:03:09] and outputs with examples. First input
+[00:03:13] base color. If exporting without
+[00:03:15] textures, this sets the object's color.
+[00:03:18] The base texture or albido must be
+[00:03:21] connected here. Next, base alpha. This
+[00:03:24] is for transparency display and doesn't
+[00:03:27] affect export.
+[00:03:29] To make transparency work correctly in
+[00:03:31] Blender's viewport, switch to EV mode.
+[00:03:35] And in the material settings tab, change
+[00:03:38] blend mode from opaque to alpha clip or
+[00:03:41] alpha blend.
+[00:03:45] Transparency mode for export is selected
+[00:03:47] in the transparency menu. Here you'll
+[00:03:50] also find shadow caster settings. The
+[00:03:53] shadow rendering mode.
+[00:03:55] Next, the inputs decal color and decal
+[00:03:58] alpha. They're used for rendering
+[00:04:00] decals. In other words, a second color
+[00:04:03] texture layer.
+[00:04:05] This allows you to add extra elements to
+[00:04:07] the texture like dirt, leaks, or some
+[00:04:10] other details. Decal alpha is also only
+[00:04:14] for Blender's viewport and doesn't
+[00:04:16] affect export.
+[00:04:18] Next is roughness metallic texture, also
+[00:04:22] known as AO RMC.
+[00:04:25] The AO value slider lets you visually
+[00:04:27] overlay ambient occlusion on the color
+[00:04:30] texture.
+[00:04:32] It's only for preview. and doesn't
+[00:04:34] affect export.
+[00:04:37] The next channel is light map. This is
+[00:04:40] used for a separate texture baked with
+[00:04:42] lighting or ambient occlusion on a
+[00:04:45] different UV map.
+[00:04:50] Light map value is also a slider for
+[00:04:52] viewport display.
+[00:04:55] Normal map an input for normal textures.
+[00:04:59] The normal encoding slider, direct X or
+[00:05:02] OpenGL, switches between the two types.
+[00:05:06] This also doesn't affect export.
+[00:05:08] Emissive input, which is for emission
+[00:05:11] textures, includes emissive mask, which
+[00:05:15] defines the emissive mask, and emissive
+[00:05:17] value, which sets intensity.
+[00:05:20] Emissive or glow will be covered in more
+[00:05:23] detail in the next part. Next input,
+[00:05:26] flur, a texture showing how the object
+[00:05:29] looks in infrared.
+[00:05:31] Then damage textures,
+[00:05:34] also covered in detail in the next part.
+[00:05:37] Decal ID, a function to fix draw order
+[00:05:40] issues.
+[00:05:42] The higher the number, the later the
+[00:05:44] object is rendered.
+[00:05:47] Opacity value, a multiplier that sets
+[00:05:50] transparency level. For example,
+[00:05:53] animating it can make objects fade in or
+[00:05:56] out.
+[00:05:59] Also, the material version number.
+[00:06:02] As the exporter evolves, materials get
+[00:06:05] new versions.
+[00:06:08] If you get an error during export, click
+[00:06:10] update EDM materials in the EDM export
+[00:06:14] tab. Now the outputs. The main BSDF
+[00:06:19] connects to the material output nodes
+[00:06:21] surface channel. It's needed for proper
+[00:06:24] viewport display.
+[00:06:26] Other outputs let you preview texture
+[00:06:28] channels separately. Useful for checking
+[00:06:31] ambient occlusion, roughness, metallic,
+[00:06:34] and so on.
+[00:06:39] At a decal texture example, in other
+[00:06:42] words, a two-layered material. First, in
+[00:06:45] the data tab, create a second UV map for
+[00:06:48] the object. Give it a name for
+[00:06:51] convenience. Edit the UV in the UV
+[00:06:54] editor.
+[00:06:55] You can open the texture there and view
+[00:06:58] its channels, including alpha.
+[00:07:04] Then, in the material editor, assign the
+[00:07:06] texture for the second layer.
+[00:07:09] It will overlay based on the alpha
+[00:07:11] channel. Use a UV map node to assign the
+[00:07:15] second UV.
+[00:07:19] If the texture node doesn't have a UV
+[00:07:21] map node, then the first UV channel will
+[00:07:24] be used by default.
+[00:07:27] That's done. The decal texture works. An
+[00:07:30] important note, if a material has a
+[00:07:33] specific UV map, but the object using it
+[00:07:36] does not have that UV, the exporter will
+[00:07:38] throw this error.
+[00:07:41] Also note the second layer can only be
+[00:07:44] the color of the decal. Roughness,
+[00:07:46] metallic, and normal are not yet
+[00:07:48] supported.
+[00:07:50] Now let's look at light map export.
+[00:07:54] Create a new UV map for the object and
+[00:07:57] bake lighting or ambient occlusion onto
+[00:07:59] it. You can bake multiple objects in one
+[00:08:02] large texture atlas.
+[00:08:05] Recommended resolution for light map is
+[00:08:07] around 64 pixels per meter.
+[00:08:11] Connect the texture to the light map
+[00:08:13] input and assign the UV.
+[00:08:16] In Blender's viewport, you can overlay
+[00:08:18] the light map on the object's color by
+[00:08:21] maxing out AO value and light map value.
+[00:08:27] Done.
+[00:08:29] In game, light map will blend with
+[00:08:31] ambient occlusion from the roughness
+[00:08:33] metallic texture using the darken
+[00:08:36] method. That is the darkest pixel.
+[00:08:39] Light map is mainly used for baking
+[00:08:41] light on large objects or ones with many
+[00:08:44] duplicates.
+[00:08:48] You can animate UV movement or offset.
+[00:08:54] Use the mapping node. Add it via search
+[00:08:58] or by selecting the texture and pressing
+[00:09:01] controll and T. Add a node specifying
+[00:09:04] the UV map and animate the offset.
+[00:09:08] A reminder to create key frames use the
+[00:09:11] I key.
+[00:09:14] Then select the mapping node. Open the N
+[00:09:16] panel by pressing N. Go to the node tab
+[00:09:20] and in the label field, enter a number
+[00:09:24] which is the argument index. The mapping
+[00:09:26] nodes name will change to that number.
+[00:09:29] Done. export and test.
+[00:09:33] The two-sided function in the EDM export
+[00:09:37] panel forces the object to render from
+[00:09:39] both sides.
+[00:09:42] Now, let's look at the deck material.
+[00:09:45] It consists of two main layers. First, a
+[00:09:48] tiled layer using base color, roughness
+[00:09:51] metallic, and normal.
+[00:09:54] This deck uses a trim texture as the
+[00:09:56] first layer tiled horizontally.
+[00:10:02] Second, a unique layer, a decal with
+[00:10:05] dirt, streaks, tire marks, and so on. It
+[00:10:09] includes base color, roughness,
+[00:10:11] metallic, damage textures, and wet map.
+[00:10:15] The second layer uses the second UV map.
+[00:10:19] Here's how it's built. At the start,
+[00:10:21] connect the first layer's textures, base
+[00:10:24] color, roughness, metallic, and normal.
+[00:10:27] Then the second layer, base color,
+[00:10:30] roughness metallic, and wet map. For
+[00:10:33] convenience, arrange them in columns as
+[00:10:35] shown here. Assign the second UV to the
+[00:10:38] second layer's textures using the UV map
+[00:10:40] node. In this example, the material has
+[00:10:43] damage. Its textures are set up the same
+[00:10:46] way. Damage will be covered in more
+[00:10:49] detail in the next section. Always check
+[00:10:51] the UV. Make sure the UV map node is
+[00:10:54] connected to the texture. Done. You'll
+[00:10:57] see the result in the viewport. You can
+[00:11:00] also preview damage visually using the
+[00:11:02] damage visibility slider.
+[00:11:05] Just like the default material, there
+[00:11:07] are outputs for checking textures,
+[00:11:10] export and test in model viewer,
+[00:11:14] glass material,
+[00:11:17] and optimize PBR material for glass.
+[00:11:20] To use it, create the EDM glass material
+[00:11:23] group
+[00:11:25] and set its parameters.
+[00:11:27] Shadow caster and transparency. Just as
+[00:11:30] before, the shadow and transparency
+[00:11:32] settings. Glass type. Choose the glass
+[00:11:35] type. Cockpit for cockpit glass or
+[00:11:39] instrumental for everything else.
+[00:11:42] Then apply the textures glass color or
+[00:11:46] color filter. This is the glass's
+[00:11:48] albido, meaning the color of the glass
+[00:11:50] itself, not dirt or leaks. Diffuse color
+[00:11:54] or dirt is the color of what covers the
+[00:11:57] glass, mainly dirt and leaks.
+[00:12:01] Don't forget to connect the alpha
+[00:12:02] channel. Roughness metallic. Use this as
+[00:12:05] usual. And normal or scratches is mainly
+[00:12:09] used to show scratches. They work in
+[00:12:11] game but won't show in Blender's viewer.
+[00:12:16] Then flur and damage textures. They work
+[00:12:19] the same way as in the default material.
+[00:12:22] Export and test in the viewer. Done.
+[00:12:25] That's the end of part three.

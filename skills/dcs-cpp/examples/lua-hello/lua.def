@@ -1,0 +1,5 @@
+LIBRARY lua.dll
+EXPORTS
+    luaL_register
+    lua_createtable
+    lua_pushstring

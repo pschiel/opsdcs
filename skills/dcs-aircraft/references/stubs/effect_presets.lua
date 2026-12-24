@@ -1,0 +1,34 @@
+---@meta
+--- effects_presets `file` contents: global `Presets = { <key> = { <preset> } }`; only the first entry is read.
+
+---APU_STARTUP_BLAST file entry
+---@class PipeJetFirePreset
+---@field Type "uh1h_pipeJetFire"
+---@field Texture string volume DDS name
+---@field Speed number particle speed along connector +X, m/s
+---@field Lifetime number particle lifetime, s
+---@field ScaleBase number particle size, m
+---@field Radius number spawn radius, m (untested)
+---@field RadiusMin number minimum spawn radius, m (untested)
+---@field DistMax number # (untested)
+---@field TrailLength number[][] # {age, value} curve (untested)
+---@field ParticlesLimit integer maximum particle count
+---@field LODdistance number draw distance, m (untested)
+
+---OVERWING_VAPOR file entry
+---@class OverwingVaporPreset
+---@field Type "overwingVapor"
+---@field ShadingFX "ParticleSystem2/overwingVapor.fx"
+---@field UpdateFX "ParticleSystem2/overwingVaporComp.fx"
+---@field Technique "techOverwingVapor"
+---@field Texture string 2D 6x6 flipbook texture name
+---@field TextureDetailNoise string noise texture name
+---@field SpawnLocationsFile string # .owv file name
+---@field ParticlesCount integer particle count
+---@field ParticleSize number blob size, m
+---@field ScaleOverAgeFactor number size growth over particle life
+---@field VaporLengthMax number vapor length, m (untested)
+---@field AlbedoSRGB number brightness (untested)
+---@field OpacityMax number maximum opacity
+---@field OpacityOverPower number[][] # {power, opacity} curve
+---@field LODdistance number draw distance, m (untested)

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="2048" viewBox="1470 180 440 225" preserveAspectRatio="none">
+  <rect x="1470" y="180" width="440" height="225" fill="#1f2328"/>
+  <g fill="#d7b480">
+    <path d="M1470 303.5 H1910 V304.5 H1470 Z M1470 308.5 H1910 V309.5 H1470 Z"/>
+  </g>
+  <path d="M1470 304 H1910 M1470 309 H1910" fill="none" stroke="#1f2328" stroke-width=".19"/>
+</svg>

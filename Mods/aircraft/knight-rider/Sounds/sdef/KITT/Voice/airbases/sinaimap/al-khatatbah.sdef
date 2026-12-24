@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/sinaimap/al-khatatbah (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/sinaimap/al-khatatbah"
+gain = 2.0

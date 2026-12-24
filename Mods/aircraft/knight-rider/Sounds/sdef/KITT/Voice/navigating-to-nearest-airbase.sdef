@@ -1,0 +1,3 @@
+-- KITT's voice: navigating-to-nearest-airbase (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/navigating-to-nearest-airbase"
+gain = 2.0

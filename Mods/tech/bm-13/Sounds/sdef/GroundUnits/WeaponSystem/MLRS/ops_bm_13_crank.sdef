@@ -1,0 +1,7 @@
+wave = "Effects/GroundUnits/WeaponSystem/MLRS/ops_bm_13_crank"
+gain = 1.0
+position = {-1.9, 1.5, 0}
+inner_radius = 4
+outer_radius = 100
+attack = 0.1
+release = 0.2

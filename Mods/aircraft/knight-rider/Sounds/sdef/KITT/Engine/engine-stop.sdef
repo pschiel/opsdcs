@@ -1,0 +1,5 @@
+-- One-shot of the engine (Sounds/Sounders/Aircraft/Planes/KITT.lua)
+wave = "Effects/KITT/Engine/engine-stop"
+gain = 2.0
+inner_radius = 5
+outer_radius = 300

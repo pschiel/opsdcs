@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "2B11.edm", 2000.0 },
+    },
+    collision_shell = "oc_mortar_2b11_120mm_collision.edm",
+}

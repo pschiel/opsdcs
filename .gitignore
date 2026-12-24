@@ -1,23 +1,7 @@
-/.vscode/*
-!.vscode/launch.json
-!.vscode/tasks.json
-!.vscode/c_cpp_properties.json
+Mods/aircraft/*/EFM/build/
 
-/Scripts/Mission/opsdcs-crew/sounds
-/Scripts/Mission/opsdcs-crew/aircraft/notes
-/Scripts/Mission/goldeneye/_old
-/Scripts/Mission/opsdcs-pmca
+skills/dcs/scripts/pdf_index.sqlite*
+skills/dcs/references/dcs_user_manual_en.txt
 
-/Mods/aircraft/ac-minimal
-**/EFM/build
-**/EFM/demangled
-**/EFM/headers
-**/EFM/dumps
-**/EFM/*.txt
-
-/references/*
-
-/skills/*
-*.sqlite
-/stubs/runtime-dumps
-/*.md
+*.pyc
+scratchpad.lua

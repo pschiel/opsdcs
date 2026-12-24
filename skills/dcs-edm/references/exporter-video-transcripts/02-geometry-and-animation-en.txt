@@ -1,0 +1,222 @@
+DCS Blender Exporter Part II: Geometry and Animation - ENG
+Video: https://www.youtube.com/watch?v=MYGZH5sG_0M
+Playlist: https://www.youtube.com/playlist?list=PLghf-HEzcSh24-_kaBd4HL8zgdeslm7Jo
+Transcript: English (auto-generated) (en)
+Timestamps are video offsets. Subtitle text is unedited.
+
+[00:00:00] Hi there. This is part two of the EDM
+[00:00:02] export guide for Blender. Working with
+[00:00:05] geometry, animation, and materials.
+[00:00:11] Let's take a look at how to work with
+[00:00:12] geometry using this model as an example.
+[00:00:15] The model is prepared for export. It's
+[00:00:18] split into separate parts and its pivots
+[00:00:21] are correctly positioned. For instance,
+[00:00:24] the wheels pivot is placed at its
+[00:00:26] rotation center.
+[00:00:29] The simplest way to set a pivot is by
+[00:00:31] using the 3D cursor.
+[00:00:34] Take this wheel for example.
+[00:00:38] Place the 3D cursor using shift S.
+[00:00:43] Then right click and choose set origin.
+[00:00:47] 3D cursor.
+[00:00:49] Done.
+[00:00:55] The model must face forward along the
+[00:00:57] X-axis.
+[00:00:59] To verify this, use the navigate
+[00:01:01] function
+[00:01:04] and enable the display of X and Y axis.
+[00:01:09] Now we can see that the model is aligned
+[00:01:10] with the X-axis.
+[00:01:16] Create the export layer in the scene.
+[00:01:18] Hotkey C.
+[00:01:20] Name it export
+[00:01:24] and place the geometry intended for
+[00:01:26] export inside it.
+[00:01:32] In our case, the exported model will
+[00:01:33] include LODs.
+[00:01:36] Inside the export folder, create
+[00:01:38] additional layers for each LOD
+[00:01:41] and name them accordingly.
+[00:01:46] Done. Place the geometry into the
+[00:01:49] appropriate layer.
+[00:01:51] For example, this is the geometry for LO
+[00:01:54] zero. In the LOD layer name, after the
+[00:01:58] number, add an underscore
+[00:02:01] and specify the distance up to which
+[00:02:03] that LOD will be rendered.
+[00:02:08] Here's an example for this model. Lod 0
+[00:02:11] up to 50 m. L one up to 150 m. L 2 up to
+[00:02:17] 500 m. three up to,500 m and so on.
+[00:02:22] Creating helper objects, empties.
+[00:02:25] Create empties for animation and assign
+[00:02:28] them to the appropriate geometry.
+[00:02:34] To assign, select the child object
+[00:02:37] first, then the parent using shift and
+[00:02:40] press CtrlP object. Empties can have
+[00:02:45] complex hierarchies and act like a
+[00:02:48] skeleton onto which geometry is
+[00:02:50] attached. Ensure the parent child
+[00:02:52] relationships are correctly set.
+[00:02:56] Transform animations, movement,
+[00:02:59] rotation, and scale are all applied to
+[00:03:02] empties.
+[00:03:04] One empty per animation.
+[00:03:07] Other types like visibility animation
+[00:03:10] can be applied directly to the geometry.
+[00:03:14] Timeline setup. Open the timeline
+[00:03:17] window.
+[00:03:20] Before starting animation, press the
+[00:03:22] reset button.
+[00:03:25] This sets the start frame to zero and
+[00:03:28] the end frame to 200.
+[00:03:31] This makes frame 100 the midpoint of the
+[00:03:34] animation.
+[00:03:36] It also resets the animation slider to
+[00:03:38] the center.
+[00:03:41] In Blender's animation settings, be sure
+[00:03:43] to set default interpolation to linear.
+[00:03:50] When the first key frame is created,
+[00:03:53] Blender generates an action
+[00:03:56] which will later become our animation
+[00:03:59] argument.
+[00:04:00] For example,
+[00:04:02] let's animate a wheel rotating 360°.
+[00:04:07] If the first and last frames are
+[00:04:09] identical, the animation will work in
+[00:04:11] Blender, but not in the engine.
+[00:04:15] So, add at least a few intermediate
+[00:04:17] frames.
+[00:04:22] Each argument must have a number.
+[00:04:26] This number is added to the action name
+[00:04:28] as a digit.
+[00:04:30] After the digit, add an underscore and a
+[00:04:33] brief description.
+[00:04:35] This is optional for user clarity only.
+[00:04:40] It's crucial to remember without a
+[00:04:43] numbered argument name the animation
+[00:04:45] won't be exported at all. To check
+[00:04:48] animation arguments, use the EDM export
+[00:04:51] window. Enter the desired number and
+[00:04:54] click set argument. This disables all
+[00:04:57] animations except the selected one. Mute
+[00:05:00] all disables all animations.
+[00:05:04] Unmute all enables them.
+[00:05:09] You can also use the check box in the
+[00:05:11] animation window.
+[00:05:16] Reset all animation positions with the
+[00:05:19] reset button.
+[00:05:22] Let's take a look at the additional
+[00:05:24] windows used for working with animation.
+[00:05:27] Timeline. Simple and convenient for
+[00:05:30] creating key frames and assigning
+[00:05:32] argument numbers.
+[00:05:34] Dope sheet in action editor mode allows
+[00:05:38] detaching or replacing actions.
+[00:05:43] Graph editor visualizes animation
+[00:05:46] curves.
+[00:05:49] The graph editor makes it very easy to
+[00:05:51] fine-tune your animations.
+[00:05:54] To animate visibility,
+[00:05:57] create an onoff animation using the EDM
+[00:06:01] export menu.
+[00:06:03] Hover the mouse cursor over the
+[00:06:05] visibility checkbox and press I to
+[00:06:09] insert a key frame. Visibility in game
+[00:06:12] will work between two on key frames.
+[00:06:17] Visibility is inherited by child
+[00:06:19] objects.
+[00:06:21] If the parent has visibility animation,
+[00:06:24] child objects will also disappear.
+[00:06:28] When animating certain properties in
+[00:06:30] Blender, no action is created. This
+[00:06:34] means you can't assign an argument
+[00:06:35] number via the action name since the
+[00:06:38] action doesn't exist. In these cases,
+[00:06:41] simply create the animation and assign
+[00:06:43] the argument number in the EDM export
+[00:06:46] menu. More on that later.
+[00:06:49] creating bounding and user boxes.
+[00:06:53] Add an empty cube in the export layer
+[00:06:56] and resize it to fit the model
+[00:07:00] ensuring it contains all animations.
+[00:07:09] Set its object type to bounding box
+[00:07:13] and give it a proper name.
+[00:07:16] The user box should only cover the model
+[00:07:18] itself.
+[00:07:20] Also specify its type and name
+[00:07:23] correctly.
+[00:07:25] Collision geometry. Collision is a
+[00:07:28] simplified model used for physics and
+[00:07:30] damage calculations.
+[00:07:33] In the export layer, create a collision
+[00:07:35] layer and add collision geometry with
+[00:07:38] its own animation empties.
+[00:07:43] There are two types. Collision shell.
+[00:07:47] This is surface collision which wraps
+[00:07:50] around the model geometry
+[00:07:52] and collision line. Vertex lines used to
+[00:07:56] define fuselage and landing gear
+[00:07:59] outlines.
+[00:08:01] Collision geometry must have a specific
+[00:08:04] name
+[00:08:07] and correct object type collision shell
+[00:08:11] or collision line.
+[00:08:15] Adding connectors with shift A. Create
+[00:08:18] an empty object. Any type works, but
+[00:08:22] arrows is most convenient.
+[00:08:26] Position it correctly and place it in
+[00:08:28] the appropriate layer. Checking
+[00:08:30] hierarchy.
+[00:08:35] Set its object type to connector
+[00:08:39] and give it a proper specific name.
+[00:08:43] There's no need to rotate it manually to
+[00:08:45] change Z to Y like there is in 3ds Max.
+[00:08:49] Blender handles this automatically.
+[00:08:52] The connector also has a connector
+[00:08:55] extensions field for specifying
+[00:08:58] properties needed for programming.
+[00:09:02] Important note, connector should only be
+[00:09:04] created for LOD zero. This is done for
+[00:09:06] models whose LODs are contained either
+[00:09:08] within a single EDM file or across
+[00:09:11] multiple files. The same applies to lamp
+[00:09:14] objects, but we'll cover that in more
+[00:09:16] detail in part four. Exporting LODs.
+[00:09:20] There are two methods. The whole method.
+[00:09:24] All LODs are exported in one file
+[00:09:27] separated by layers with distance
+[00:09:29] indicators. Lod layers must not overlap
+[00:09:32] hierarchically.
+[00:09:35] Each load must be independent
+[00:09:38] with no parent child links between them.
+[00:09:42] If overlaps occur, an export error will
+[00:09:45] appear
+[00:09:48] and the separated method. Each LO is
+[00:09:51] exported as an individual file.
+[00:09:54] Collision is also exported separately. A
+[00:09:58] dot LODs text file is used to define
+[00:10:01] interactions between these separate
+[00:10:03] files.
+[00:10:06] Bone export. Exporting bones is quite
+[00:10:09] simple. Select the object, then the
+[00:10:12] bones using shift
+[00:10:14] control and P and choose automatic or
+[00:10:17] empty group
+[00:10:20] and set up vertex weights.
+[00:10:24] Important note, no more than four bones
+[00:10:27] can influence a single vertex.
+[00:10:31] Check transforms of both the object and
+[00:10:34] armature in the item tab. Location and
+[00:10:37] scale must be reset
+[00:10:40] using control and A.
+[00:10:44] Also ensure pivots of the object and
+[00:10:47] armature are aligned.
+[00:10:50] Unreset transforms or mismatched pivots
+[00:10:53] can cause issues.
+[00:10:55] Create the animation and don't forget to
+[00:10:58] assign an argument number.
+[00:11:01] Also, a bounding box is required for
+[00:11:03] bone export.
+[00:11:06] Done.
+[00:11:09] That's the end of part two.

@@ -1,0 +1,12 @@
+# rg noise in this repository (rg also applies .gitignore and skips binary file contents).
+# Assets such as *.miz, *.edm, *.blend stay listed: `rg --files | rg -i <term>` finds them by name.
+__pycache__/
+build/
+out/
+*.blend1
+*.pdb
+*.ilk
+*.obj
+*.exp
+Mods/*/*/lib/minhook/
+Mods/*/*/include/MinHook.h

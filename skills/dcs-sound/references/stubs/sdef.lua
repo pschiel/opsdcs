@@ -1,0 +1,56 @@
+---@meta
+--- Schema: Sounds/sdef/<source_key>.sdef
+--- Source: $DCS_GAME_ROOT/Doc/Sounds/example.sdef
+--- The file sets these fields as globals (`gain = 0.8`).
+--- Gain by distance: 0 to 1.0 from silent_radius to peak_radius, 0.85 at inner_radius, then inverse distance up to
+--- outer_radius / 2, then linear to 0 at outer_radius. If only one of inner_radius and outer_radius is set:
+--- outer_radius = inner_radius / 0.001.
+--- Some stock files set looping, cone_inner_gain or no_doppler: DCS does not read them (Doppler: nodoppler).
+
+---Values of `listmode`, written without quotes.
+---@type any
+RANDOM = nil
+---@type any
+SEQUENCE = nil
+---@type any
+ASR = nil
+
+---@class SoundDefinition
+---@field inherit? string another .sdef source key to inherit settings from
+---@field wave? string|string[] sample path(s) relative to Sounds/; extension may be omitted (.wav or .ogg); 1-2 channels
+---@field gain? number linear volume multiplier
+---@field pitch? number source frequency multiplier
+---@field lowpass? number source low-pass cutoff frequency in Hz
+---@field position? number[] # {forward, up, right} offset from host, metres
+---@field silent_radius? number distance inside which the source is silent, metres
+---@field peak_radius? number distance of maximum gain, metres
+---@field inner_radius? number reference distance (0.85 of the maximum gain), metres
+---@field outer_radius? number distance beyond which the source is inaudible, metres
+---@field direction? number[] # {forward, up, right} direction relative to host
+---@field cone_inner_angle? number inner half-angle in degrees, 0..180
+---@field cone_outer_angle? number outer half-angle in degrees, 0..180; smaller than cone_inner_angle, both <= 90: inverse cone around the plane across `direction` (rotors), e.g. inner 80, outer 60
+---@field cone_outer_gain? number gain outside the outer cone
+---@field cone_outer_lowpass? number low-pass cutoff outside the outer cone, Hz
+---@field detached? boolean finish the full sample after playback starts (explosions, shots)
+---@field streaming? boolean stream from disk; implies detached=false. false (default): kept uncompressed in memory
+---@field listmode? any sample-list mode: RANDOM (one random sample), SEQUENCE (all in order) or ASR (first sample once at the start, then loops the others)
+---@field attack? number fade-in time in seconds
+---@field release? number fade-out time in seconds
+---@field auto_width? boolean allow stereo width to change with distance; false: fixed
+---@field nodoppler? boolean disable Doppler effect
+---@field distance_filter_offset? number distance where low-pass filtering begins, metres
+--- Also read by DCS, not in example.sdef; effect untested (example values, not defaults):
+---@field preload? boolean (false)
+---@field gain_random? number (0.15)
+---@field pitch_random? number (0.1)
+---@field trigger? boolean (true)
+---@field cone_exp_falloff? any
+---@field doppler_warp? any
+---@field doppler_scale? any
+---@field doppler_gain? any
+---@field doppler_highshelf? any
+---@field spatial_crosstalk? any
+---@field propagation_delay? any
+---@field phase_group? any
+---@field cockpit_gain? any
+---@field vca_group? any

@@ -1,0 +1,76 @@
+---@meta
+-------------------------------------------------------------------------------
+--- Schema: aircraft descriptor (add_aircraft), helicopter rotor, rotor sound, helicopter engine, helicopter AI limits.
+--- AircraftData fields of this topic; the other topics: aircraft.lua header.
+-------------------------------------------------------------------------------
+
+---@class AircraftData
+--- Helicopter engine
+---@field engine_data? AircraftHelicopterEngineData helicopter engine data including its sound key
+--- Helicopter rotor sound
+---@field sound_name? string helicopter rotor .sdef key; DCS plays and pitches it from rotor RPM
+--- Helicopter rotor
+---@field scheme? integer 0 main + tail rotor, 1 coaxial, 2 tandem
+---@field blades_number? integer blades of all rotors; even for scheme 2
+---@field rotor_diameter? number m; AI rotor lift; Mission Editor parking width when wing_span is nil
+---@field blade_chord? number m; AI rotor lift
+---@field blade_area? number m^2 per blade; unknown; no effect observed
+---@field rotor_height? number m; main rotor hub height above the model origin (hub y in model coordinates); a hub at or below ground level makes the rotor tips strike the ground and destroys the helicopter at spawn
+---@field fuselage_Cxa0? number fuselage drag coefficient; larger values lower AI forward speed
+---@field fuselage_Cxa90? number fuselage drag coefficient; larger values lower AI forward speed and stability
+---@field fuselage_area? number m^2; fuselage drag reference area
+---@field tail_fin_area? number m^2; vertical fin area
+---@field tail_stab_area? number m^2; larger values lower AI cruise speed and stability
+---@field lead_stock_main? number m; AI main-gear strut stroke: parked compression ~ 0.48 x |value| (the origin sinks by it), strut arg = compression / |value|
+---@field lead_stock_support? number m; same as lead_stock_main for the nose or tail gear
+---@field rotor_RPM? number main rotor RPM; positive for rotor_animation
+---@field tail_rotor_RPM? number tail or aft rotor RPM; sign opposite to rotor_RPM
+---@field centering? number tandem differential collective, degrees; negative lowers the aft rotor
+---@field thrust_correction? number rotor thrust factor
+---@field rotor_MOI? number rotor moment of inertia, kg*m^2; sets AI rotor spin-up time; far below the donor value the AI does not climb, far above it does not lift off
+---@field rotor_pos? number[] # {x, y, z} main or forward rotor hub, metres from the model origin
+---@field tail_pos? number[] # {x, y, z} tail or aft rotor hub, metres from the model origin
+---@field moment_of_inertia? number[] # {roll, yaw, pitch} kg*m^2; AI helicopter FM, scale with mass
+---@field MOI? number[] # {roll, yaw, pitch} kg*m^2; AI helicopter FM, scale with mass
+---@field apu_rpm_delay? number unknown
+---@field apu_rpm_delay_? number no effect; misspelling of apu_rpm_delay (CH packs, ChinaAssetPack, Ka-50)
+---@field sound_launcher_z_threshold? number no effect; OH-58D only
+---@field rotor_animation? AircraftRotorAnimation procedural rotor drawn by DCS
+--- Helicopter AI limits
+---@field V_max? number helicopter AI maximum speed, km/h
+---@field Vy_land_max? number maximum touchdown sink rate, m/s; faster ground contact, including the parked settle at spawn, destroys the AI helicopter
+---@field H_din_two_eng? number dynamic ceiling, m; below it the AI climbs at reduced speed, above it at waypoint speed with a shallow climb
+---@field H_stat_max? number m; OGE hover ceiling; Mission Editor default airdrop height; AI: unknown; no effect observed
+---@field H_stat_max_L? number m; unknown; no effect observed
+---@field H_din_one_eng? number m; unknown; no effect observed
+---@field V_max_cruise? number km/h; unknown; no effect observed
+---@field flight_time_typical? number minutes; unknown; no effect observed
+---@field flight_time_maximum? number minutes; unknown; no effect observed
+
+---@class AircraftHelicopterEngineData
+---@field sound_name? string|string[] helicopter engine .sdef key(s) played and pitched by DCS from engine speed
+---@field power_take_off? number takeoff power, kW
+---@field power_max? number max continuous power, kW; caps AI available power
+---@field power_WEP? number emergency power, kW
+---@field Nmg_Ready? number flight-idle gas-generator RPM, %; unknown; no effect observed
+---@field power_TH_k? number[][] 4 rows {a, b, c} for OAT 243/258/288/318 K; AI available power, kW = a*H^2 + b*H + c (H in km), capped by power_max
+---@field SFC_k? number[] # {a, b, c}; AI specific fuel consumption, kg/(kW*h) = a*p^2 + b*p + c at engine power p kW
+---@field power_RPM_k? number[] # {a, b, c}; AI relative rotor RPM n = a*x^2 + b*x + c over lever x; keep the maximum c - b^2/(4a) above 1.0, or the FM returns NaN and DCS freezes (FMBASE: invalid double)
+---@field power_RPM_min? number AI power fraction is at least n / power_RPM_min (n = relative rotor RPM); values near 1 or below multiply available power, large values slow rotor spin-up
+
+--- Helicopter procedural rotor (rotor_animation)
+---@class AircraftRotorLocation
+---@field pos AircraftVec3 hub position {forward, up, right}
+---@field pitch? number hub tilt, radians
+
+---@class AircraftRotorModel
+---@field modelRotorHub_EDM string hub EDM shape name
+---@field modelRotorHubLod_FBX string low-detail hub, "/models/<file>.fbx"
+---@field boundRotorHub_FBX string hub bounding mesh, "/models/<file>.fbx"
+---@field boundBlade_FBX string blade bounding mesh, "/models/<file>.fbx"
+---@field modelBlade_FBX string[] blade FBX files; [1] intact, further entries damage stages
+
+---@class AircraftRotorAnimation
+---@field rotor_locations AircraftRotorLocation[] one per rotor_models entry
+---@field rotor_models AircraftRotorModel[] one per rotor
+---@field tail_rotor? table # {blades_count, modelBlade_FBX, rotor_direction, rotor_locations}

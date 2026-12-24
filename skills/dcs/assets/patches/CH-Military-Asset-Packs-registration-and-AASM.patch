@@ -1,0 +1,1108 @@
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Navy/CH_F124.lua b/CH Military Asset Pack Germany 1.5.0/Database/Navy/CH_F124.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Navy/CH_F124.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Navy/CH_F124.lua
+@@ -600,5 +600,4 @@
+ 				
+ GT.Countries = {'Germany'}	
+ 				
+-add_surface_unit(GT)	
+ 			
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Boxer.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Boxer.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Boxer.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Boxer.lua
+@@ -164,5 +164,4 @@
+ 
+ GT.Countries = {"Germany","UK"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerCRV.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerCRV.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerCRV.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerCRV.lua
+@@ -260,5 +260,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerSkyranger.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerSkyranger.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerSkyranger.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_BoxerSkyranger.lua
+@@ -251,5 +251,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_EagleIV.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_EagleIV.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_EagleIV.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_EagleIV.lua
+@@ -165,5 +165,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_FlaRakRad.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_FlaRakRad.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_FlaRakRad.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_FlaRakRad.lua
+@@ -170,4 +170,3 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX60.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX60.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX60.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX60.lua
+@@ -93,4 +93,3 @@
+ 
+ GT.Countries = {"Germany","UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX77.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX77.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX77.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX77.lua
+@@ -93,4 +93,3 @@
+ 
+ GT.Countries = {"Germany","UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81.lua
+@@ -105,4 +105,3 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81_Tractor.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81_Tractor.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81_Tractor.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_HX81_Tractor.lua
+@@ -93,4 +93,3 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Leopard2A7V.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Leopard2A7V.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Leopard2A7V.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Leopard2A7V.lua
+@@ -293,4 +293,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ53_KAT1.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ53_KAT1.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ53_KAT1.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ53_KAT1.lua
+@@ -154,4 +154,3 @@
+ 
+ GT.Countries = {"Germany","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ECS_KAT1.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ECS_KAT1.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ECS_KAT1.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_ECS_KAT1.lua
+@@ -96,4 +96,3 @@
+ 
+ GT.Countries = {"Germany","Ukraine"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_EPP_KAT1.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_EPP_KAT1.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_EPP_KAT1.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_EPP_KAT1.lua
+@@ -96,4 +96,3 @@
+ 
+ GT.Countries = {"Germany","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_M901_PAC2_KAT1.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_M901_PAC2_KAT1.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_M901_PAC2_KAT1.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_MIM104_M901_PAC2_KAT1.lua
+@@ -127,4 +127,3 @@
+ 
+ GT.Countries = {"Germany","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Marder1A5.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Marder1A5.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Marder1A5.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Marder1A5.lua
+@@ -251,5 +251,4 @@
+ 
+ GT.Countries = {"Germany","Ukraine"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PumaA1.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PumaA1.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PumaA1.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PumaA1.lua
+@@ -262,5 +262,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M1711.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M1711.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M1711.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M1711.lua
+@@ -180,4 +180,3 @@
+ 
+ GT.Countries = {"Germany","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M982.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M982.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M982.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_PzH2000_M982.lua
+@@ -181,4 +181,3 @@
+ 
+ GT.Countries = {"Germany","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkynexHX.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkynexHX.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkynexHX.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkynexHX.lua
+@@ -210,5 +210,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldFCU.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldFCU.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldFCU.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldFCU.lua
+@@ -137,5 +137,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldGun.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldGun.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldGun.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_SkyshieldGun.lua
+@@ -137,5 +137,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel1A4.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel1A4.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel1A4.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel1A4.lua
+@@ -185,5 +185,4 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel2Ozelot.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel2Ozelot.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel2Ozelot.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Wiesel2Ozelot.lua
+@@ -228,4 +228,3 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Zetros6x6.lua b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Zetros6x6.lua
+--- a/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Zetros6x6.lua
++++ b/CH Military Asset Pack Germany 1.5.0/Database/Vehicles/CH_Zetros6x6.lua
+@@ -93,4 +93,3 @@
+ 
+ GT.Countries = {"Germany"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_HSwMS_Visby.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_HSwMS_Visby.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_HSwMS_Visby.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_HSwMS_Visby.lua
+@@ -615,4 +615,3 @@
+ 				
+ GT.Countries = {'Sweden'}				
+ 				
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_Strb90.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_Strb90.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_Strb90.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Navy/CH_Strb90.lua
+@@ -522,4 +522,3 @@
+ 				
+ GT.Countries = {'Sweden'}				
+ 				
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_AG-90.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_AG-90.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_AG-90.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_AG-90.lua
+@@ -144,4 +144,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_M982.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_M982.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_M982.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_M982.lua
+@@ -185,4 +185,3 @@
+ 
+ GT.Countries = {"Sweden","UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_SGR77B.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_SGR77B.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_SGR77B.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Artillerisystem08_SGR77B.lua
+@@ -185,4 +185,3 @@
+ 
+ GT.Countries = {"Sweden","UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_BVS10.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_BVS10.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_BVS10.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_BVS10.lua
+@@ -149,4 +149,3 @@
+ 
+ GT.Countries = {"Sweden","UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9040.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9040.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9040.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9040.lua
+@@ -411,4 +411,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9050.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9050.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9050.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_CV9050.lua
+@@ -294,5 +294,4 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Grkpbv90.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Grkpbv90.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Grkpbv90.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Grkpbv90.lua
+@@ -1097,4 +1097,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Ikv91.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Ikv91.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Ikv91.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Ikv91.lua
+@@ -256,4 +256,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvKv9040.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvKv9040.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvKv9040.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvKv9040.lua
+@@ -422,4 +422,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Elverk103.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Elverk103.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Elverk103.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Elverk103.lua
+@@ -125,4 +125,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103A.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103A.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103A.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103A.lua
+@@ -128,4 +128,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103B.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103B.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103B.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_HX_Rb103B.lua
+@@ -145,4 +145,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103A.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103A.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103A.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103A.lua
+@@ -95,4 +95,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103B.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103B.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103B.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_Lavett103_Rb103B.lua
+@@ -111,4 +111,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103.lua
+@@ -127,4 +127,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103_HX.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103_HX.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103_HX.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_PM103_HX.lua
+@@ -162,4 +162,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_StriE103.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_StriE103.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_StriE103.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_LvS103_StriE103.lua
+@@ -127,4 +127,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-15KA.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-15KA.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-15KA.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-15KA.lua
+@@ -119,4 +119,3 @@
+ }
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-58.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-58.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-58.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-58.lua
+@@ -79,4 +79,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-70.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-70.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-70.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-70.lua
+@@ -80,4 +80,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-90.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-90.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-90.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-90.lua
+@@ -114,4 +114,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-98.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-98.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-98.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_RBS-98.lua
+@@ -179,4 +179,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SisuGTP.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SisuGTP.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SisuGTP.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SisuGTP.lua
+@@ -161,5 +161,4 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strf9040C.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strf9040C.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strf9040C.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strf9040C.lua
+@@ -252,5 +252,4 @@
+ 
+ GT.Countries = {"Sweden","Ukraine"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv103.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv103.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv103.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv103.lua
+@@ -512,4 +512,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv122.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv122.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv122.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv122.lua
+@@ -274,4 +274,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv123.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv123.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv123.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv123.lua
+@@ -275,4 +275,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv2000.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv2000.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv2000.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Strv2000.lua
+@@ -388,4 +388,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK4.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK4.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK4.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK4.lua
+@@ -167,4 +167,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5.lua
+@@ -168,4 +168,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5GT.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5GT.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5GT.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_AK5GT.lua
+@@ -233,4 +233,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP58.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP58.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP58.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP58.lua
+@@ -172,4 +172,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP90.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP90.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP90.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_KSP90.lua
+@@ -169,4 +169,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_PSKOTT86.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_PSKOTT86.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_PSKOTT86.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_PSKOTT86.lua
+@@ -140,4 +140,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_RBS57.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_RBS57.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_RBS57.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_SwedishInfantry_RBS57.lua
+@@ -128,4 +128,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_UndE23.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_UndE23.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_UndE23.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_UndE23.lua
+@@ -166,4 +166,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Volvo740.lua b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Volvo740.lua
+--- a/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Volvo740.lua
++++ b/CH Military Asset Pack Sweden 1.5.0/Database/Vehicles/CH_Volvo740.lua
+@@ -208,4 +208,3 @@
+ 
+ GT.Countries = {"Sweden"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type26.lua b/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type26.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type26.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type26.lua
+@@ -590,5 +590,4 @@
+ 				
+ GT.Countries = {'UK'}	
+ 				
+-add_surface_unit(GT)	
+ 			
+\ No newline at end of file
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type45.lua b/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type45.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type45.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Navy/CH_Type45.lua
+@@ -724,5 +724,4 @@
+ 				
+ GT.Countries = {'UK'}	
+ 				
+-add_surface_unit(GT)	
+ 			
+\ No newline at end of file
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_AS90.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_AS90.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_AS90.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_AS90.lua
+@@ -214,4 +214,3 @@
+ 
+ GT.Countries = {"UK","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger2.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger2.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger2.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger2.lua
+@@ -243,4 +243,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger3.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger3.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger3.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Challenger3.lua
+@@ -308,4 +308,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_M2.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_M2.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_M2.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_M2.lua
+@@ -169,4 +169,3 @@
+ 
+ GT.Countries = {"UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_MK19.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_MK19.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_MK19.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWMIK_MK19.lua
+@@ -169,4 +169,3 @@
+ 
+ GT.Countries = {"UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWolf.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWolf.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWolf.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_LandRoverWolf.lua
+@@ -89,4 +89,3 @@
+ 
+ GT.Countries = {"UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabre.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabre.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabre.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabre.lua
+@@ -119,4 +119,3 @@
+ 
+ GT.Countries = {"UK","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreC2.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreC2.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreC2.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreC2.lua
+@@ -98,4 +98,3 @@
+ 
+ GT.Countries = {"UK","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreGiraffe.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreGiraffe.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreGiraffe.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_SkySabreGiraffe.lua
+@@ -171,4 +171,3 @@
+ 
+ GT.Countries = {"UK","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Warrior.lua b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Warrior.lua
+--- a/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Warrior.lua
++++ b/CH Military Asset Pack UK 1.5.0/Database/Vehicles/CH_Warrior.lua
+@@ -204,5 +204,4 @@
+ 
+ GT.Countries = {"UK"}
+ 
+-add_surface_unit(GT)
+ 	
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_IIA.lua b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_IIA.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_IIA.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_IIA.lua
+@@ -642,4 +642,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)	
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_III.lua b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_III.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_III.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Arleigh_Burke_III.lua
+@@ -828,4 +828,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)	
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Constellation.lua b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Constellation.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Constellation.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Constellation.lua
+@@ -728,5 +728,4 @@
+ 				
+ GT.Countries = {'USA'}	
+ 				
+-add_surface_unit(GT)	
+ 			
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga.lua b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga.lua
+@@ -821,4 +821,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)	
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga_CMP.lua b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga_CMP.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga_CMP.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Navy/CH_Ticonderoga_CMP.lua
+@@ -847,4 +847,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)	
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_AbramsX.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_AbramsX.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_AbramsX.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_AbramsX.lua
+@@ -339,4 +339,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_Centurion_C-RAM.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_Centurion_C-RAM.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_Centurion_C-RAM.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_Centurion_C-RAM.lua
+@@ -165,4 +165,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M977.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M977.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M977.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M977.lua
+@@ -93,4 +93,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M983.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M983.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M983.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_HEMTT_M983.lua
+@@ -91,4 +91,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_LAV-AD.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_LAV-AD.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_LAV-AD.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_LAV-AD.lua
+@@ -183,4 +183,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M10.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M10.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M10.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M10.lua
+@@ -259,4 +259,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M1A2SEPV3.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M1A2SEPV3.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M1A2SEPV3.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M1A2SEPV3.lua
+@@ -282,4 +282,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_ATACMS.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_ATACMS.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_ATACMS.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_ATACMS.lua
+@@ -120,4 +120,3 @@
+ 
+ GT.Countries = {"Ukraine", "USA", "Finland", "France", "Germany", "Italy", "South Korea"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GLSDB.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GLSDB.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GLSDB.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GLSDB.lua
+@@ -140,4 +140,3 @@
+ 
+ GT.Countries = {"Ukraine", "USA", "Finland", "France", "Germany", "Italy", "South Korea"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GMLRS.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GMLRS.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GMLRS.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M270A1_MLRS_GMLRS.lua
+@@ -140,4 +140,3 @@
+ 
+ GT.Countries = {"Ukraine", "USA", "Finland", "France", "Germany", "Italy", "South Korea", "UK"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M2A3.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M2A3.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M2A3.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M2A3.lua
+@@ -289,4 +289,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M551.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M551.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M551.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M551.lua
+@@ -245,4 +245,3 @@
+ 	"MBT",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M795.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M795.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M795.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M795.lua
+@@ -152,4 +152,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M982.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M982.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M982.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_M982.lua
+@@ -151,4 +151,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M795.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M795.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M795.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M795.lua
+@@ -144,4 +144,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M982.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M982.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M982.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_M777LTH_MTVR_M982.lua
+@@ -145,4 +145,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65.lua
+@@ -123,4 +123,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A.lua
+@@ -122,4 +122,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A_HEMTT.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A_HEMTT.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A_HEMTT.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65A_HEMTT.lua
+@@ -153,4 +153,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65_HEMTT.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65_HEMTT.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65_HEMTT.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ANMPQ65_HEMTT.lua
+@@ -154,4 +154,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ECS.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ECS.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ECS.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_ECS.lua
+@@ -96,4 +96,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_EPP.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_EPP.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_EPP.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_EPP.lua
+@@ -96,4 +96,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS.lua
+@@ -123,4 +123,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS_HEMTT.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS_HEMTT.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS_HEMTT.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_LTAMDS_HEMTT.lua
+@@ -153,4 +153,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2.lua
+@@ -95,4 +95,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2_HEMTT.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2_HEMTT.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2_HEMTT.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC2_HEMTT.lua
+@@ -127,4 +127,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3.lua
+@@ -111,4 +111,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3_HEMTT.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3_HEMTT.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3_HEMTT.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MIM104_M903_PAC3_HEMTT.lua
+@@ -143,4 +143,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MTVR.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MTVR.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MTVR.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_MTVR.lua
+@@ -95,4 +95,3 @@
+ 
+ GT.Countries = {"USA","Ukraine","UK"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_CP.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_CP.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_CP.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_CP.lua
+@@ -92,4 +92,3 @@
+ 	"Command & Control",
+ }
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AIM9X2.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AIM9X2.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AIM9X2.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AIM9X2.lua
+@@ -122,4 +122,3 @@
+ 	"Launcher",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AMRAAM_ER.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AMRAAM_ER.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AMRAAM_ER.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_LCHR_AMRAAM_ER.lua
+@@ -122,4 +122,3 @@
+ 	"Launcher",
+ }
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_SR.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_SR.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_SR.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_NASAMS_3_SR.lua
+@@ -153,4 +153,3 @@
+ 	"Search Radar",
+ }
+ 
+-add_surface_unit(GT)
+\ No newline at end of file
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_M2.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_M2.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_M2.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_M2.lua
+@@ -153,4 +153,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_MK19.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_MK19.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_MK19.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshLATV_MK19.lua
+@@ -154,4 +154,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshMATV_MK19.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshMATV_MK19.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshMATV_MK19.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_OshkoshMATV_MK19.lua
+@@ -154,4 +154,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_ANTPY2.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_ANTPY2.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_ANTPY2.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_ANTPY2.lua
+@@ -130,4 +130,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_M1120.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_M1120.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_M1120.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_M1120.lua
+@@ -115,4 +115,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_TFCC.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_TFCC.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_TFCC.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_THAAD_TFCC.lua
+@@ -87,4 +87,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FGM148.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FGM148.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FGM148.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FGM148.lua
+@@ -84,4 +84,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FIM92.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FIM92.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FIM92.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_FIM92.lua
+@@ -92,4 +92,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M120.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M120.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M120.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M120.lua
+@@ -89,4 +89,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M136.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M136.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M136.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M136.lua
+@@ -137,4 +137,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M2.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M2.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M2.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M2.lua
+@@ -82,4 +82,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M240.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M240.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M240.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M240.lua
+@@ -99,4 +99,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M249.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M249.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M249.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M249.lua
+@@ -99,4 +99,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4.lua
+@@ -100,4 +100,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4M203.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4M203.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4M203.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M4M203.lua
+@@ -116,4 +116,3 @@
+ 
+ GT.Countries = {"USA","Ukraine"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M82.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M82.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M82.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_M82.lua
+@@ -87,4 +87,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_MK19.lua b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_MK19.lua
+--- a/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_MK19.lua
++++ b/CH Military Asset Pack USA 1.5.0/Database/Vehicles/CH_USInfantry_MK19.lua
+@@ -82,4 +82,3 @@
+ 
+ GT.Countries = {"USA"}
+ 
+-add_surface_unit(GT)
+diff --git a/CH Military Asset Pack Ukraine 2.0.0/entry.lua b/CH Military Asset Pack Ukraine 2.0.0/entry.lua
+--- a/CH Military Asset Pack Ukraine 2.0.0/entry.lua
++++ b/CH Military Asset Pack Ukraine 2.0.0/entry.lua
+@@ -46,7 +46,7 @@
+ dofile(current_mod_path.."/Database/Weapons/CH_MiG-29MU2_ADM-160B.lua")
+ dofile(current_mod_path.."/Database/Weapons/CH_MiG-29MU2_JDAM-ER.lua")
+ dofile(current_mod_path..'/Database/Weapons/CH_Stugna-P_missile.lua')
+-dofile(current_mod_path..'/Database/Weapons/CH_CH_AASM250.lua')
++dofile(current_mod_path..'/Database/Weapons/CH_AASM250.lua')
+ dofile(current_mod_path..'/Database/Weapons/CH_Kozak-5_GunsAndAmmo.lua')
+ dofile(current_mod_path..'/Database/Weapons/CH_KrAZ-Spartan_GunsAndAmmo.lua')
+ dofile(current_mod_path..'/Database/Weapons/CH_BRDM-2L1_GunsAndAmmo.lua')

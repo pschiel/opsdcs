@@ -1,0 +1,5 @@
+-- Jet roar of KITT's turbine, on top of the engine (Sounds/Sounders/Aircraft/Planes/KITT.lua fades it in and out)
+wave = "Effects/KITT/Engine/jet"
+gain = 0.3
+inner_radius = 5
+outer_radius = 500

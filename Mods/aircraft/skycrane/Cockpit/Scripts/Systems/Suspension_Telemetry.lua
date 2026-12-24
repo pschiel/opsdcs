@@ -1,0 +1,116 @@
+-- Class: avLuaDevice
+-- Cockpit-local suspension telemetry: Saved Games/DCS/Logs/<type>-suspension-<time>.csv every
+-- sample_interval of model time, opened when the cockpit is created. Runs in the local player's cockpit
+-- only. Adapted from debug-mod's Systems/Suspension_Telemetry.lua (fixed gear: no extension columns).
+local sample_interval = 0.02 -- model seconds
+-- FM/config.lua contacts: strut arg (arg_amortizer), wheel spin arg, travel at strut arg 1 (m)
+local wheels = {
+    { name = "N", strut = 1, rotation = 101, travel = 0.08 },
+    { name = "L", strut = 6, rotation = 102, travel = 0.25 },
+    { name = "R", strut = 4, rotation = 103, travel = 0.25 },
+}
+local type_id = get_aircraft_type()
+
+local sensors
+local csv
+local rows = 0
+local next_sample = 0
+local failed = false
+
+local function number(value)
+    if type(value) == "number" then return string.format("%.6f", value) end
+    if type(value) == "boolean" then return value and "1" or "0" end
+    return ""
+end
+
+local columns = {
+    "model_time_s", "position_y_m", "radar_altitude_m", "pitch_rad", "roll_rad",
+    "ias_mps", "velocity_x", "velocity_y", "velocity_z",
+    "vertical_velocity", "accel_vertical", "accel_horizontal", "accel_lateral",
+    "wow_nose", "wow_left", "wow_right",
+    "stick_pitch", "stick_roll", "rudder", "throttle_left",
+    "rpm_left", "rpm_right", "fuel_weight",
+}
+for _, wheel in ipairs(wheels) do
+    columns[#columns + 1] = wheel.name .. "_strut_arg"
+    columns[#columns + 1] = wheel.name .. "_compression_m"
+    columns[#columns + 1] = wheel.name .. "_rotation_arg"
+end
+
+function post_initialize()
+    sensors = get_base_data()
+    local path = lfs.writedir() .. "Logs/" .. type_id .. "-suspension-" .. os.date("%Y%m%d-%H%M%S") .. ".csv"
+    csv = io.open(path, "w")
+    if not csv then
+        failed = true
+        log.write("skycrane", log.ERROR, "Cannot open suspension telemetry: " .. path)
+        return
+    end
+    csv:write(table.concat(columns, ","), "\n")
+    csv:flush()
+    log.write("skycrane", log.INFO, "Suspension telemetry: " .. path)
+end
+
+local function sample(time)
+    local px, py = sensors.getSelfCoordinates()
+    if type(px) == "table" then py = px.y or px[2] end
+    local vx, vy, vz = sensors.getSelfVelocity()
+    if type(vx) == "table" then vx, vy, vz = vx.x or vx[1], vx.y or vx[2], vx.z or vx[3] end
+    local row = {}
+    local function add(value) row[#row + 1] = number(value) end
+
+    add(time)
+    add(py)
+    add(sensors.getRadarAltitude())
+    add(sensors.getPitch())
+    add(sensors.getRoll())
+    add(sensors.getIndicatedAirSpeed())
+    add(vx)
+    add(vy)
+    add(vz)
+    add(sensors.getVerticalVelocity())
+    add(sensors.getVerticalAcceleration())
+    add(sensors.getHorizontalAcceleration())
+    add(sensors.getLateralAcceleration())
+    add(sensors.getWOW_NoseLandingGear())
+    add(sensors.getWOW_LeftMainLandingGear())
+    add(sensors.getWOW_RightMainLandingGear())
+    add(sensors.getStickPitchPosition())
+    add(sensors.getStickRollPosition())
+    add(sensors.getRudderPosition())
+    add(sensors.getThrottleLeftPosition())
+    add(sensors.getEngineLeftRPM())
+    add(sensors.getEngineRightRPM())
+    add(sensors.getTotalFuelWeight())
+    for _, wheel in ipairs(wheels) do
+        local arg = get_aircraft_draw_argument_value(wheel.strut)
+        add(arg)
+        add(type(arg) == "number" and arg * wheel.travel or nil)
+        add(get_aircraft_draw_argument_value(wheel.rotation))
+    end
+    csv:write(table.concat(row, ","), "\n")
+    rows = rows + 1
+    if rows % 10 == 0 then csv:flush() end
+end
+
+make_default_activity(sample_interval)
+
+function update()
+    if failed or not csv then return end
+    local time = get_model_time()
+    if time < next_sample then return end
+    next_sample = time + sample_interval
+    local ok, err = pcall(sample, time)
+    if not ok then
+        failed = true
+        csv:close()
+        csv = nil
+        log.write("skycrane", log.ERROR, "Suspension telemetry stopped: " .. tostring(err))
+    end
+end
+
+function release()
+    if csv then csv:flush(); csv:close(); csv = nil end
+end
+
+need_to_be_closed = false

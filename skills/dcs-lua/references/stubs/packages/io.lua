@@ -1,0 +1,7 @@
+---@meta
+------------------------------------------------------------------------------
+--- Global/module: `io` (standard Lua 5.1; LuaLS supplies the typed standard declarations)
+--- Availability: environment-dependent; see owning environment stub.
+--- Members in DCS: close, flush, lines, open, read, write. Absent: input, output, popen,
+--- stderr, stdin, stdout, tmpfile, type.
+------------------------------------------------------------------------------

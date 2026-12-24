@@ -1,0 +1,145 @@
+"""Build the hard-target test statics (bunker/shelter walls) and their variant table.
+
+Each VARIANTS entry builds Shapes/<shape>.edm and one line in Shapes/bunker_variants.lua,
+which bunkers.lua registers as a static. Add a variant here, rebuild, restart DCS.
+
+Run headless (official ED EDM exporter enabled in the user preferences):
+    "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe" -b --python build_bunkers.py
+Existing EDMs are kept; pass `-- --force` to rebuild all.
+
+Model coordinates are metres: +X forward (open front), +Y left, +Z up; origin on the
+floor at the centre of the inner space. Shape-name tokens select weapon behaviour:
+`skladc` / `comcenter` / `ukrytie` make hits count as concrete targets (penetrator
+bonus with delayed fuze, scaled by how deep the bomb is at detonation); `ukrytie` measures
+that depth against the roof thickness below 5 m and against a fixed 5 m from 5 m up.
+"""
+
+from pathlib import Path
+import os
+import sys
+
+import bpy
+
+
+ROOT = Path(os.environ['OPSDCS_ROOT'])
+SHAPES = ROOT / 'Mods/tech/statics-test/Shapes'
+sys.path.insert(0, str(ROOT / 'skills/dcs-edm/scripts/blender'))
+import edm_snippets  # noqa: E402
+
+# Inner space for two fighters side by side: 32 m wide, 24 m deep, 8 m clear height.
+BASE = dict(width=32.0, depth=24.0, height=8.0, wall=1.5, roof=1.5, life=8000, open_front=True)
+
+# name: ME type name (StaticsTest-...); shape: EDM name; label: ME display name after "[ops] ".
+VARIANTS = [
+    dict(name='StaticsTest-Bunker', shape='st_bunker', label='Statics Test Bunker'),
+    dict(name='StaticsTest-BunkerConcrete', shape='st_bunker_skladc', label='Statics Test Bunker Concrete'),
+    dict(name='StaticsTest-Shelter', shape='st_shelter_ukrytie', label='Statics Test Shelter'),
+    # Roof >= 5 m: shelter penetration switches from the slab-centre curve to the generic
+    # min(1, (path / 5 m)^2) curve.
+    dict(name='StaticsTest-ShelterRoof6', shape='st_shelter_ukrytie_roof6',
+         label='Statics Test Shelter (6 m roof)', roof=6.0),
+]
+
+
+def material(name, color):
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    mat.node_tree.nodes.clear()
+    shader = edm_snippets.create_material_node(mat)
+    shader.inputs['Base Color'].default_value = color
+    output = mat.node_tree.nodes.new('ShaderNodeOutputMaterial')
+    mat.node_tree.links.new(shader.outputs['BSDF'], output.inputs['Surface'])
+    mat.diffuse_color = color
+    return mat
+
+
+def box(collection, name, size, center, mat=None, special=None):
+    sx, sy, sz = (n / 2 for n in size)
+    cx, cy, cz = center
+    verts = [(cx + x * sx, cy + y * sy, cz + z * sz)
+             for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+    faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1),
+             (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+    mesh = bpy.data.meshes.new(name)
+    mesh.from_pydata(verts, [], faces)
+    if mat is not None:
+        mesh.uv_layers.new(name='UVMap')
+        mesh.materials.append(mat)
+    mesh.update()
+    obj = bpy.data.objects.new(name, mesh)
+    collection.objects.link(obj)
+    if special:
+        obj.EDMProps.SPECIAL_TYPE = special
+    return obj
+
+
+def parts(v):
+    """Wall/roof boxes as (name, size, center)."""
+    w, d, h, t, r = v['width'], v['depth'], v['height'], v['wall'], v['roof']
+    outer_w = w + 2 * t
+    result = [
+        ('Wall_back', (t, outer_w, h), (-d / 2 - t / 2, 0, h / 2)),
+        ('Wall_left', (d, t, h), (0, w / 2 + t / 2, h / 2)),
+        ('Wall_right', (d, t, h), (0, -w / 2 - t / 2, h / 2)),
+        ('Roof', (d + t, outer_w, r), (-t / 2, 0, h + r / 2)),
+    ]
+    if not v['open_front']:
+        result.append(('Wall_front', (t, outer_w, h), (d / 2 + t / 2, 0, h / 2)))
+    return result
+
+
+def build_variant(v, mats):
+    for obj in list(bpy.data.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    for action in list(bpy.data.actions):
+        bpy.data.actions.remove(action)
+    scene = bpy.context.scene
+    for child in list(scene.collection.children):
+        scene.collection.children.unlink(child)
+    c = bpy.data.collections.new('EXPORT_' + v['shape'])
+    scene.collection.children.link(c)
+
+    for name, size, center in parts(v):
+        box(c, name, size, center, mats['wall' if name.startswith('Wall') else 'roof'])
+        box(c, 'Shell_' + name, size, center, special='COLLISION_SHELL')
+    # Orange front edge on the roof marks the open side.
+    w, d, h, t, r = v['width'], v['depth'], v['height'], v['wall'], v['roof']
+    box(c, 'Front_mark', (0.4, w + 2 * t, 0.4), (d / 2 - 0.2, 0, h + r + 0.2), mats['mark'])
+
+    path = SHAPES / (v['shape'] + '.edm')
+    result = bpy.ops.edm.export(filepath=str(path), check_existing=False)
+    if 'FINISHED' not in result or not path.exists() or path.stat().st_size == 0:
+        raise RuntimeError(f'EDM export failed for {path}: {result}')
+    print('Exported', path, path.stat().st_size)
+
+
+def write_variant_table(variants):
+    lines = ['-- Generated by Shapes/Sources/build_bunkers.py; edit VARIANTS there.', 'return {']
+    for v in variants:
+        lines.append('    {name = "%s", shape = "%s", label = "%s", life = %d},'
+                     % (v['name'], v['shape'], v['label'], v['life']))
+    lines.append('}')
+    path = SHAPES / 'bunker_variants.lua'
+    path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    print('Wrote', path)
+
+
+def main():
+    if not hasattr(bpy.ops.edm, 'export'):
+        raise RuntimeError('Official ED Blender EDM exporter is not enabled')
+    force = '--force' in sys.argv
+    bpy.context.scene.unit_settings.system = 'METRIC'
+    mats = {'wall': material('st_bunker_wall', (0.45, 0.45, 0.42, 1)),
+            'roof': material('st_bunker_roof', (0.33, 0.34, 0.32, 1)),
+            'mark': material('st_bunker_mark', (0.96, 0.45, 0.05, 1))}
+    variants = [{**BASE, **v} for v in VARIANTS]
+    for v in variants:
+        if not force and (SHAPES / (v['shape'] + '.edm')).exists():
+            print('Kept', v['shape'])
+            continue
+        build_variant(v, mats)
+    write_variant_table(variants)
+
+
+if __name__ == '__main__':
+    main()

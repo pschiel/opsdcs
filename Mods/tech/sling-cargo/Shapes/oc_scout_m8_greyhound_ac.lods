@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "m8_greyhound.edm", 2000.0 },
+    },
+    collision_shell = "oc_scout_m8_greyhound_ac_collision.edm",
+}

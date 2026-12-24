@@ -1,0 +1,23 @@
+-- Cockpit light and reflections of <cockpit_name>.edm. The baked indirect light is in <cockpit_name>.edm.ilv.
+-- Save beside the EDM as <cockpit_name>.edm.lua, then restart DCS.
+-- Steps and how to compare: dcs-edm, references/cockpit-lighting-and-mirrors.md.
+-- Fields: references/stubs/cockpit-edm-sidecar.lua. The values below are the DCS defaults, except the offset
+-- and the droplet scale: replace the first two with the measured cabin.
+
+-- Half the length, height and width of the cabin in metres: forward/aft, up/down, left/right.
+CockpitElipsoid = { 2.0, 1.5, 1.0 }
+
+-- Forward, up, sideways in metres. Calculate it with the reference, which also has fixes for a wrong tint and broken reflections.
+-- The sign of the sideways value is untested.
+CockpitElipsoidOffsetPos = { 0.0, 0.0, 0.0 }
+
+-- Strength of the indirect light: diffuse from the cube map, specular, diffuse from the environment map.
+-- When each is used: stub. Change it only after the ellipsoid, the offset and the ILV are right.
+CockpitIBL = { 2.0, 2.0, 1.0 }
+
+-- Half the size of the range in which glass reflects the cockpit (not Instrumental glass). Outside, it fades to
+-- the surroundings.
+CockpitElipsoidGlassReflection = { 5.0, 5.0, 5.0 }
+
+-- Scale of the raindrops.
+CockpitDropletScale = 0.5

@@ -1,0 +1,284 @@
+DCS Blender Exporter Part IV: Lighting, Damage and More - ENG
+Video: https://www.youtube.com/watch?v=pXWVfrYSvak
+Playlist: https://www.youtube.com/playlist?list=PLghf-HEzcSh24-_kaBd4HL8zgdeslm7Jo
+Transcript: English (auto-generated) (en)
+Timestamps are video offsets. Subtitle text is unedited.
+
+[00:00:00] Hello there. This is part four of the
+[00:00:02] EDM export guide for Blender. Lighting,
+[00:00:05] damage, and additions.
+[00:00:08] Let's start with lighting. In the game,
+[00:00:11] there are three types. Lamps, which
+[00:00:14] produce actual light.
+[00:00:17] Fake lights, meaning images or glowing
+[00:00:20] points. Emission, meaning material glow.
+[00:00:24] Now, in more detail, lamps. To prepare
+[00:00:28] them for export, you must enable the EV
+[00:00:30] render engine since cycles lack some of
+[00:00:34] the settings we need. Enable material
+[00:00:37] preview mode with the scene lights
+[00:00:39] checkbox turned on or use rendered mode.
+[00:00:43] The difference is that in material
+[00:00:45] preview, the HDRI environment map is
+[00:00:49] enabled automatically and you can dim it
+[00:00:52] to the desired intensity
+[00:00:54] or turn it off completely. In rendered
+[00:00:57] mode, you will need to set the HDRI
+[00:01:00] manually. Important note, lamp objects,
+[00:01:04] meaning those that produce real light,
+[00:01:06] just like connectors, are created only
+[00:01:09] for LOD zero. The exporter tries to
+[00:01:12] transfer lamp characteristics to the
+[00:01:13] engine as accurately as possible so that
+[00:01:16] they look the same as in Blender, but
+[00:01:18] due to differences in rendering
+[00:01:20] technology, there will still be some
+[00:01:22] variation. So, first lighting is set up
+[00:01:25] in Blender and then adjusted by checking
+[00:01:27] in model viewer. Two lamp types are
+[00:01:30] supported. Point, also called omni, and
+[00:01:34] spot. Exported characteristics include
+[00:01:39] color, which is the lamp's color, power,
+[00:01:42] its intensity,
+[00:01:44] specular, its ability to cast
+[00:01:47] highlights, and custom distance, the
+[00:01:51] lamp's working range. If unchecked, the
+[00:01:54] default distance is 20 m.
+[00:01:57] Spot lamps also export size, in other
+[00:02:01] words, the angle of the light cone.
+[00:02:04] and blend the softness of the light
+[00:02:06] edge. A value of zero means hard edge
+[00:02:10] whereas one means soft. In other words,
+[00:02:13] it defines the inner angle. Animation
+[00:02:16] arguments for lamp characteristics are
+[00:02:18] set in the EDM export panel. First
+[00:02:22] create the animation and then assign its
+[00:02:24] argument in the end panel.
+[00:02:27] Second type fakes or light points. There
+[00:02:31] are two ways to use them. standard where
+[00:02:34] vertices become light points or plates
+[00:02:38] also known as surface mode enabled via
+[00:02:40] the surface mode checkbox. Now in more
+[00:02:44] detail for standard create geometry
+[00:02:46] whose vertices will become fakes.
+[00:02:50] Set its object type to fake light
+[00:02:54] and define the texture area edges for
+[00:02:56] the light point.
+[00:02:58] Since we're using a texture atlas,
+[00:03:02] text coord LB means the left bottom
+[00:03:05] corner
+[00:03:07] and text coord RT means right top.
+[00:03:13] This way we define its UV layout.
+[00:03:18] Set the size of the light plate in size
+[00:03:23] and object luminance sets the brightness
+[00:03:25] of the glow.
+[00:03:28] To create animation, specify the
+[00:03:31] argument name in the actions name. Next,
+[00:03:35] to define the fake type, directional
+[00:03:38] spot or nondirectional, omni, create the
+[00:03:42] corresponding material group, EDM, fake
+[00:03:45] omni material or spot material. Set the
+[00:03:49] material's properties luminance, which
+[00:03:52] is brightness or glow strength.
+[00:03:56] This can be set either in the material
+[00:03:58] or on the object.
+[00:04:00] If set in the material, it applies to
+[00:04:02] all objects using that material.
+[00:04:05] If set on the object, it affects only
+[00:04:08] that specific object.
+[00:04:12] Next, min size pixels. Minimum fake size
+[00:04:16] in pixels when far from the camera.
+[00:04:20] Max distance is distance after which the
+[00:04:23] light disappears. Shift to camera. This
+[00:04:26] shifts the light plate toward the camera
+[00:04:28] to avoid visible intersections with
+[00:04:30] geometry.
+[00:04:34] Spot materials have extra parameters.
+[00:04:38] Outer angle, the outer limit of
+[00:04:40] directional light beyond which it won't
+[00:04:43] appear. Inner angle, the angle of
+[00:04:46] maximum brightness.
+[00:04:49] For fake spot, you need to specify
+[00:04:52] direction where it's pointing. To do
+[00:04:55] this, assign an empty to its geometry.
+[00:04:59] It's recommended to use the arrows type
+[00:05:01] as it makes direction easier to see. So,
+[00:05:04] the fake light object will have a child
+[00:05:07] empty. The X vector is the lamps
+[00:05:09] direction. Make sure to name the empty
+[00:05:12] correctly. Light_dir.
+[00:05:15] Connect the texture to the emissive
+[00:05:17] channel of the selected group. A bit
+[00:05:19] more about surface mode. It's an
+[00:05:22] alternative way to create fake spot. It
+[00:05:26] uses square planes where the center
+[00:05:28] becomes the fake light center and the
+[00:05:30] face direction normal becomes the fake's
+[00:05:34] direction.
+[00:05:35] Only quads are used in this case.
+[00:05:39] Create geometry from plates. They can be
+[00:05:42] separate or merged into one object. In
+[00:05:45] this example, we'll make lights for
+[00:05:47] several lamps. Enable surface mode and
+[00:05:51] create the material just like for a
+[00:05:54] regular spot. Texture coordinates are
+[00:05:56] simple to set by unwrapping UV map. Size
+[00:06:00] is determined by the plate's actual
+[00:06:02] size. In this example, it's convenient
+[00:06:05] to adjust size using the individual
+[00:06:07] origins function.
+[00:06:09] You can also set a backside for the
+[00:06:11] fake.
+[00:06:13] Create a new UV map and name it back.
+[00:06:17] Then adjust its UV coordinates and done.
+[00:06:21] Export and test. Surface mode works well
+[00:06:25] for complex setups with many lamps
+[00:06:27] facing in different directions.
+[00:06:30] Next are rabbit lights. This is a
+[00:06:32] feature where the brightness of fake
+[00:06:34] lights changes along a line of lamps,
+[00:06:36] like a light running along the path.
+[00:06:39] It's used for runway lights on airfields
+[00:06:41] and aircraft carriers and works with
+[00:06:43] both omni and spotlights. To use it for
+[00:06:46] the geometry object of the fake light,
+[00:06:49] create a common for all of these lights
+[00:06:51] brightness animation by animating object
+[00:06:54] luminance. For example, set three key
+[00:06:56] frames where brightness goes from one to
+[00:06:58] five and back to one, creating a flash.
+[00:07:01] A reminder, key frames are created by
+[00:07:04] hovering the mouse and pressing the I
+[00:07:06] key. Set the argument number in the
+[00:07:08] action name and then assign delay timing
+[00:07:11] for each vertex using a vertex group.
+[00:07:16] Create a new vertex group named delay.
+[00:07:19] Assign all vertices with weight as zero.
+[00:07:24] Then adjust the weight for each vertex
+[00:07:27] individually. Set a value from 0 to one
+[00:07:30] where one is the full length of the time
+[00:07:32] duration.
+[00:07:35] For example, these lamps with delay set
+[00:07:37] to zero will activate at the start of
+[00:07:40] the animation and those with 0.5 will
+[00:07:43] light up halfway through.
+[00:07:46] It's easiest to adjust and check vertex
+[00:07:48] weights in the item menu.
+[00:07:51] As before, create and configure the
+[00:07:54] material, export it, and test. Next
+[00:07:57] topic, damage, meaning the model damage
+[00:08:00] system. There are two types,
+[00:08:02] texture-based and geometry based.
+[00:08:05] Texture damage lets you create a damage
+[00:08:07] gradient on the object's material using
+[00:08:10] special textures. These include DM base
+[00:08:14] which shows the damage pattern its
+[00:08:16] albido, DM normal, the normals of the
+[00:08:20] damage and DM map which contains
+[00:08:23] animation frames of the damage. It works
+[00:08:25] like a regular mask. Anything not black
+[00:08:28] is visible and anything brighter than
+[00:08:30] 0.85 will render as a transparent hole.
+[00:08:34] An important note, Blender doesn't
+[00:08:37] support 3D volume DDDs textures, which
+[00:08:41] were previously used to store four
+[00:08:43] damage frames. Now, BC 3DDDS is used
+[00:08:48] where frames one to three are RGB layers
+[00:08:51] and the fourth is alpha. In the objects
+[00:08:54] material, connect these textures to the
+[00:08:56] appropriate inputs. Also, for proper
+[00:08:59] preview, don't forget to connect the
+[00:09:01] alpha channel of DM map. This contains
+[00:09:04] the fourth damage layer. This is only
+[00:09:07] for Blender preview. It doesn't affect
+[00:09:08] export. Next, use the damage visibility
+[00:09:12] slider to check how damage appears in
+[00:09:14] Blender's viewport. Done. Now, assign
+[00:09:17] the damage argument. You can do this for
+[00:09:20] the whole object in the end panel,
+[00:09:22] meaning it will break entirely. Or for
+[00:09:25] specific parts using vertex groups, we
+[00:09:27] call this partial damage. Create vertex
+[00:09:30] groups with specific names. DMG number.
+[00:09:35] The number is the damage argument index.
+[00:09:38] Assign the relevant geometry to each
+[00:09:40] group. Create multiple groups, one for
+[00:09:44] each damage part or argument. This
+[00:09:47] method is convenient because you don't
+[00:09:48] need to split the object into separate
+[00:09:50] parts. Important, you can't use both
+[00:09:53] methods at the same time. If you use
+[00:09:56] vertex groups, the object must not have
+[00:09:59] a damage argument set in the end panel.
+[00:10:02] Check the result in model viewer and
+[00:10:04] done. The second damage type is geometry
+[00:10:07] based. This is when we replace the
+[00:10:09] entire geometry with a damaged version
+[00:10:11] using visibility animation. It's often
+[00:10:14] used together with texture damage and
+[00:10:15] shares the same argument. This way, the
+[00:10:18] model gets damaged gradually via
+[00:10:20] textures and then breaks completely. But
+[00:10:23] here's the catch. If we destroy part of
+[00:10:25] an aircraft or ship hole by replacing
+[00:10:28] geometry, we create visible seams and
+[00:10:32] shading gets messed up.
+[00:10:35] To fix this, there are two methods.
+[00:10:38] First is via the custom split normal
+[00:10:40] function.
+[00:10:42] This lets you save the current shading
+[00:10:45] of the geometry normals. Enable it via
+[00:10:48] the custom split normal button in the
+[00:10:50] data tab, geometry data section.
+[00:10:54] After applying add custom split normals
+[00:10:57] data to properly separate geometry,
+[00:11:01] first use split the Y key, then separate
+[00:11:05] with P. The downside is if you need to
+[00:11:08] fix seams, you'll have to merge
+[00:11:11] everything back. Reset normals with
+[00:11:13] clear custom split normals data and redo
+[00:11:16] that process. Second method, data
+[00:11:19] transfer. This modifier transfers data
+[00:11:22] from one object to another, including
+[00:11:25] geometry normals. You'll need a copy of
+[00:11:27] the separated elements stitched together
+[00:11:30] into one object with no seams. Move it
+[00:11:34] to a separate working layer. For the
+[00:11:37] split objects, add the modifier. Specify
+[00:11:40] the clean geometry as the source and
+[00:11:43] select the data type. Enable face corner
+[00:11:46] data and turn on custom normals. Then
+[00:11:50] copy the modifier to other objects.
+[00:11:52] Select all objects. The last one should
+[00:11:55] be the one with the configured modifier.
+[00:11:57] Press Ctrl and L and copy modifiers.
+[00:12:00] Check your work in model viewer. The
+[00:12:02] seams should be gone. Numbers or number
+[00:12:05] type is a tool for rendering numbers on
+[00:12:08] vehicles working via UV map offset. It's
+[00:12:12] similar to the UV map animation method
+[00:12:14] we discussed earlier, but is optimized
+[00:12:17] for this task. In this case, UV shifts
+[00:12:20] only in the decal channel. The setup is
+[00:12:23] simple. Duplicate the part of the hole
+[00:12:25] where the number will be. Adjust the
+[00:12:27] geometry and create a UV map for the
+[00:12:30] decal for the future numbers. Place the
+[00:12:34] UV island on the first symbol, in this
+[00:12:38] case zero. Duplicate the material and
+[00:12:41] then add the decal with numbers
+[00:12:43] assigning the UV. You need to duplicate
+[00:12:46] the material because the number needs a
+[00:12:48] base layer to overlay on and it will
+[00:12:51] also retain damage if present. Then in
+[00:12:54] the end panel, set the object type to
+[00:12:57] number type and assign the argument that
+[00:12:59] will shift the UV along the X or the Y
+[00:13:02] ais and set the shift value to the last
+[00:13:06] symbol in the texture. For example, for
+[00:13:09] this atlas with vertically arranged
+[00:13:11] digits from 0 to 9ine and one empty
+[00:13:14] slot, the shift value is 0.909.
+[00:13:18] If needed, add a damage argument and
+[00:13:21] export. Finished. That's the end of part
+[00:13:24] four.

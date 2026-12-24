@@ -1,0 +1,5 @@
+wave = "Effects/InfantryDog/attack"
+inner_radius = 3
+outer_radius = 80
+gain = 1
+detached = true

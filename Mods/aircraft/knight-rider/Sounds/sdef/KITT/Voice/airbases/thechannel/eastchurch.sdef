@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/thechannel/eastchurch (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/thechannel/eastchurch"
+gain = 2.0

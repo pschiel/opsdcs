@@ -1,0 +1,10 @@
+---@meta
+---------------------------------------------------------------------------
+--- Environment: server
+--- Used by: `net.dostring_in("server", ...)`
+---
+--- Globals/modules: io, lfs, log, math, os, package, require, table, string, DCS, Export, world, trigger, mission-side tables
+--- Missing globals: net, math.randomseed
+--- Notes:
+--- - One state under the names `server` and `scripting`; not SSE. It has `DCS` and `Export` but no `net`.
+---------------------------------------------------------------------------

@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/normandy/beaumont-le-roger (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/normandy/beaumont-le-roger"
+gain = 2.0

@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/germanycw/kastrup (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/germanycw/kastrup"
+gain = 2.0

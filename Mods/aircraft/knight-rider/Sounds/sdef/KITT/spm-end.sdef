@@ -1,0 +1,5 @@
+-- Wings close (SPM) (Cockpit/Scripts/Systems/Wings.lua, Sounds/Sounders/Aircraft/Planes/KITT.lua)
+wave = "Effects/KITT/spm-end"
+gain = 1.5
+inner_radius = 5
+outer_radius = 150

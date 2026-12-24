@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/syria/tiyas (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/syria/tiyas"
+gain = 2.0

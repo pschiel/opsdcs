@@ -1,0 +1,5 @@
+-- Door opening: latch and movement in one sample, as long as the door opens (Systems/Doors.lua)
+wave = "Effects/KITT/door-open"
+gain = 1.0
+inner_radius = 2
+outer_radius = 40

@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/afghanistan/bamyan (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/afghanistan/bamyan"
+gain = 2.0

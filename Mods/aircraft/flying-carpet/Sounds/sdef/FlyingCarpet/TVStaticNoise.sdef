@@ -1,0 +1,4 @@
+wave = "Effects/FlyingCarpet/tv_static_noise"
+gain = 8.4
+inner_radius = 1
+outer_radius = 12

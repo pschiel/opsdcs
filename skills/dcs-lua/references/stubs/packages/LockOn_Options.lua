@@ -1,0 +1,21 @@
+---@meta
+------------------------------------------------------------------------------
+--- Global: `LockOn_Options`
+--- Availability: cockpit/options environments; see owning environment stub.
+------------------------------------------------------------------------------
+
+---@class LockOn_Options
+---@field avionics_language string
+---@field cockpit table
+---@field cockpit_language string
+---@field common_ground_script_path string CA cockpit path
+---@field common_script_path string common cockpit path
+---@field date table day, month, year
+---@field flight table flight options
+---@field init_conditions table birth_place: "GROUND_HOT" or "AIR_HOT" for a hot start, other values cold
+---@field measurement_system string
+---@field mission table
+---@field screen table aspect, height, width
+---@field script_path string cockpit path
+---@field time table hours, minutes, seconds
+LockOn_Options = {}

@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/iraq/erbil-international-airport (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/iraq/erbil-international-airport"
+gain = 2.0

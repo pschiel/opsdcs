@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/normandy/high-halden (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/normandy/high-halden"
+gain = 2.0

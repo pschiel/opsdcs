@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4096" height="4096" viewBox="1740 0 168 270" preserveAspectRatio="none">
+  <rect x="1740" y="0" width="168" height="270" fill="#1f2328"/>
+  <!-- Side elevation: grille at right. Both rules bend down at the nose.
+       The spear points aft; its two forward corners are radiused. -->
+  <g fill="none" stroke="#d7b480" stroke-linejoin="round">
+    <g id="side">
+      <path d="M1740 22 H1886 Q1893.5 22 1893.5 30 V109"/>
+      <path d="M1740 27 H1876 Q1883 27 1883 35 V109"/>
+      <path d="M1764 42 H1857 Q1863 42 1863 48 V61 Q1863 66 1858 66 L1784 63.8 L1852 61.5 Q1857 61.4 1857 57 V50 Q1857 46 1852 46 H1764 Z"/>
+    </g>
+    <!-- Plan: two nested, forward-returning U shapes per hood half.
+         The open ends run back into the cowl, not across the center seam. -->
+    <g id="top">
+      <path d="M1740 126 H1884 Q1892 126 1892 134 V186 Q1892 192 1886 192 H1740"/>
+      <path d="M1740 131 H1875 Q1882 131 1882 138 V181 Q1882 187 1876 187 H1740"/>
+      <path d="M1740 264 H1884 Q1892 264 1892 256 V204 Q1892 198 1886 198 H1740"/>
+      <path d="M1740 259 H1875 Q1882 259 1882 252 V209 Q1882 203 1876 203 H1740"/>
+    </g>
+  </g>
+  <!-- Hairline of body colour through each gold trace. -->
+  <g xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" stroke="#1f2328" stroke-width=".19" stroke-linejoin="round">
+    <use xlink:href="#side"/><use xlink:href="#top"/>
+  </g>
+</svg>

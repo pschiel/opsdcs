@@ -1,0 +1,259 @@
+---@meta
+-------------------------------------------------------------------------------
+--- Schema: plugin-side weapon declarations and selected FM families
+--- Environment API: ../dcs-plugin/references/stubs/plugin.lua
+-------------------------------------------------------------------------------
+
+---@class WeaponData: WeaponMissileLaunchData, WeaponShellData
+---@field category? integer CAT_* constant
+---@field name string
+---@field user_name? string
+---@field model? string
+---@field class_name? string
+---@field scheme? string
+---@field mass? number kg
+---@field wsTypeOfWeapon? table
+---@field shape_table_data? WeaponShapeRecord[] shape database name/file/index records; donor families add fields
+---@field ModelData? number[] positional missile model: 58, then 58 values
+---@field fm? WeaponClassicFM|WeaponExtendedFinsFM|table scheme-specific aerodynamic model
+---@field actuator? WeaponElectromechanicalActuator|table
+---@field engine_control? table
+---@field warhead? WeaponWarhead
+---@field warhead_air? WeaponWarhead used for air detonation
+---@field sounderName? string sounder profile key, e.g. Weapons/BetAB_500ShP; used by a BR_250 copy, not by AIM-120 copies and the BM-13 rocket (dcs-sound)
+---@field SAD? table preset/selective fuze block in some bomb families
+---@field TDD? table preset/specialized fuze block in some bomb families
+---@field ED? table preset fuze block in some bomb families
+---@field fuze? table scheme-specific fuze block
+---@field add_attributes? string[] additional unit attributes, e.g. {"Cruise missiles"}
+---@field LaunchDistData? number[] maximum launch range: rows, columns, launch speeds m/s (one per column), then per row: altitude m, ranges m
+---@field MinLaunchDistData? number[] minimum launch range, same layout
+---@field MaxTOF? number[] time of flight at maximum range, s, same layout
+---@field AspectDistData? number[] same layout; values 5-45 in JDAMs, meaning unknown
+--- Bombs
+---@field type? integer unknown; 0 free-fall, 5 cluster, 6 JDAM in stock bombs
+---@field hMin? number m, minimum release altitude
+---@field hMax? number m, maximum release altitude
+---@field Cx? number drag coefficient; many stock loadouts use it for Cx_pil
+---@field VyHold? number unknown; stock -100 to -50
+---@field Ag? number unknown; stock -1.23 to -20
+---@field targeting_data? {char_time?: number} char_time: characteristic time for bomb sights, about 20-23
+--- Rockets
+---@field properties? {dist_min?: number, dist_max?: number, max_TOF?: number} launch range m, maximum time of flight s
+---@field engine? table rocket motor: fuel_mass kg, impulse (specific impulse s), work_time s, nozzle and smoke fields
+
+--- Launch data of missiles, also on top of a named fm. "AI only" and "not used" are from stock R-27 comments;
+--- for the AIM-120B, avSimpleWeaponSystem also shows D_min and Range_max (WS_DLZ_MIN/MAX).
+--- AIM-120B: a lower Range_max (x 0.3) makes the AI fire later at 1000 m, but not at 9000 m; a lower D_max changes neither.
+---@class WeaponMissileLaunchData
+---@field Escort? integer tracking needed: 0 none, 1 launch aircraft, 2 another aircraft, 3 ground
+---@field Head_Type? integer seeker: 1 IR, 2 active radar, 4 laser, 5 autonomous (INS, GPS, TV, IIR), 6 semi-active radar, 7 semi-automatic
+---@field sigma? number[] m, maximum aiming error on the target {x, y, z}
+---@field M? number kg, launch mass
+---@field Diam? number mm
+---@field Cx_pil? number missile: drag index, about 1-15 in most stock missiles
+---@field D_min? number m, minimum launch range; AI only
+---@field D_max? number m, maximum launch range at sea level; AI only
+---@field Range_max? number m, maximum launch range at maximum altitude (stock comment); AI only
+---@field H_min? number m, minimum altitude; -1 in some stock missiles
+---@field H_max? number m, maximum altitude
+---@field H_min_t? number m, minimum target height above ground
+---@field Mach_max? number maximum Mach number
+---@field v_min? number m/s, minimum speed
+---@field v_mid? number m/s, average speed
+---@field Nr_max? number maximum g; not used in the R-27
+---@field Life_Time? number s; not used in the R-27
+---@field t_b? number s, engine start delay; not used in the R-27
+---@field t_acc? number s, boost time; not used in the R-27
+---@field t_marsh? number s, sustainer time; not used in the R-27
+---@field Head_Form? integer nose shape for drag: 0 hemisphere, 1 cone
+---@field Fi_start? number rad, maximum target angle off the seeker axis at launch
+---@field Fi_rak? number rad, permitted target aspect; 3.14152 = all aspects
+---@field Fi_excort? number rad, seeker gimbal limit
+---@field Fi_search? number rad, seeker field of view; 99.9 in stock missiles without this limit
+---@field OmViz_max? number rad/s, maximum line-of-sight rate; 99.9 in stock missiles without this limit
+---@field X_back? number m, motor exhaust position, forward (negative = tail)
+---@field Y_back? number m, up
+---@field Z_back? number m, right
+---@field exhaust? number[] exhaust color {r, g, b, a}
+---@field Reflection? number m^2, radar cross section
+---@field KillDistance? number m, proximity fuze distance; 0 in stock missiles that need a direct hit
+---@field ccm_k0? number also in the seeker block of many schemes; countermeasure factor: 0 = immune, default 1, higher = easier to decoy; not linear
+---@field SeekerGen? integer seeker generation, 1-4
+---@field SeekerSensivityDistance? number m, detection range of a target with IR value 1 (one stock comment: forward hemisphere)
+---@field SeekerCooled? boolean true = cooled seeker
+---@field CLOS_guidance? integer 1 = command to line of sight; keep the donor's Head_Type (Osa/Tor 6, 57E6 8)
+---@field CLOS_noise? number stock 1e-4 to 4e-4
+---@field PN_gain? number proportional navigation gain; stock 3-8
+---@field PN_coeffs? number[] flat list {n, range1, factor1, range2, factor2, ...}: n = number of pairs, range to target m, gain factor; interpolated
+---@field rad_correction? integer 1 in stock missiles with radio correction
+---@field hoj? integer 1 = home on jam
+---@field supersonic_A_coef_skew? number slope of the supersonic polar coefficient
+---@field nozzle_exit_area? number m^2
+
+--- CAT_SHELLS
+---@class WeaponShellData
+---@field model_name? string shell or tracer model, e.g. "tracer_bullet_red", "pula"
+---@field projectile? string "Ball", "AP", "HE"
+---@field v0? number m/s, muzzle velocity
+---@field Dv0? number relative velocity spread: 50% of the rounds are within v0 +/- v0 * Dv0
+---@field Da0? number angular dispersion, lower = more accurate; stock 0.0002-0.0008
+---@field Da1? number second dispersion value, meaning unknown; stock 0-0.0004
+---@field cx? number[] five-slot drag curve; slot meaning unknown, keep the donor array
+---@field k1? number ballistic coefficient; formula unknown, lower for larger calibers in stock shells
+---@field life_time? number s until the round is removed
+---@field caliber? number shells: mm
+---@field AP_cap_caliber? number mm; penetrator diameter of subcaliber rounds
+---@field subcalibre? boolean true = mass and caliber describe the penetrator
+---@field explosive? number kg
+---@field payload? number kg, filler; some stock shells use it with payloadEffect and payloadMaterial instead of explosive
+---@field payloadEffect? string "Concussion", "Fragmentation", "Thermal", "HollowCharge", "Nil"
+---@field payloadMaterial? string "TNT", "RDX", "PETN", "Tetryl", "Amatol", "BlackPowder", "Thermite", "Phosphor"
+---@field piercing_mass? number kg
+---@field cumulative_mass? number kg, shaped charge
+---@field cumulative_thickness? number m, shaped-charge penetration
+---@field round_mass? number kg, complete round with link; aircraft ammunition mass
+---@field cartridge_mass? number kg, empty case, with link if links are kept; stock 0 when cases are ejected
+---@field cartridge? integer spent-case model: 0 none, 203 30 mm, 204 .50 cal
+---@field tracer_on? number s after firing when the tracer starts
+---@field tracer_off? number s after firing when the tracer ends; negative (-1, -100) on stock rounds without tracer
+---@field tracer_color? string "red", "yellow", "green"
+---@field scale_tracer? number tracer size
+---@field smoke_tail_life_time? number s
+---@field scale_smoke? number barrel smoke size
+---@field smoke_opacity? number barrel smoke opacity
+---@field rotation_freq? number unknown; stock 0-20
+---@field silent_self_destruction? boolean
+---@field aiming_table? table precalculateAimingTable / precalculateAirDefenceAimingTable = true, [1] = {init_vel = v0}
+---@field s? number 0 in stock shells
+---@field j? number 0 in most stock shells
+---@field l? number 0 in stock shells
+---@field charTime? number 0 in stock shells
+
+---@class WeaponWarhead
+---@field mass? number kg
+---@field expl_mass number kg explosive; base of every damage term below
+---@field piercing_mass? number kg
+---@field caliber? number mm in stock warheads
+---@field other_factors? number[] ground hit: {damage multiplier on expl_mass, explosion effect size, crater size}
+---@field concrete_factors? number[] concrete hit: {damage multiplier on expl_mass, explosion effect size, crater size}
+---@field concrete_obj_factor? number concrete hit: additional penetration damage expl_mass*value applied to the hit object
+---@field obj_factors? number[] ground object/vehicle hit: {damage multiplier on expl_mass, explosion effect size}
+---@field cumulative_factor? number additional shaped-charge damage expl_mass*value
+---@field cumulative_thickness? number m; targets with thicker armour receive no cumulative damage
+---@field is_htp? boolean set on stock penetrator, runway-penetrator, and anti-ship warheads; effect undocumented
+---@field default_fuze_delay? number s
+
+---@class WeaponShapeRecord
+---@field name? string shape database key
+---@field file? string model/EDM file key
+---@field index? integer concrete type ID or WSTYPE_PLACEHOLDER
+---@field username? string user-facing shape name in some donor records
+
+---@class WeaponLoadoutData
+---@field CLSID string aircraft payload identifier used in pylon entries
+---@field displayName? string user-facing payload text, e.g. installed AircraftWeaponPack/gunpods.lua
+---@field category? integer aircraft payload catalog category, distinct from declared projectile category/wsTypeOfWeapon; absent on some legacy built-in records
+---@field attribute? table single store: the weapon's wsTypeOfWeapon; rack or pod: wsType of the container
+---@field wsTypeOfWeapon? table racks and pods: wsTypeOfWeapon of the carried weapon
+---@field Count? integer store count
+---@field Weight? number store mass in kg
+---@field Weight_Empty? number empty container/pod mass in kg in some donor loadouts
+---@field Capacity? number fuel tanks: fuel mass in kg; Weight = Weight_Empty + Capacity (M-2000C M2KC_RP.lua RPL 541)
+---@field Cx_pil? number drag coefficient of the loadout, often drag index / 4096 (stock median about 0.0013)
+---@field Cx_item? number drag coefficient of one store on a rack
+---@field settings? table payload-panel settings, e.g. from Get_Fuze_GUISettings_Preset(...)
+---@field Required? string[] CLSIDs of stores that this store needs, e.g. a data-link pod
+---@field kind_of_shipping? integer what leaves the pylon: 0 stores only, 1 stores and rack separately, 2 everything as one piece
+---@field JettisonSubmunitionOnly? boolean true = jettison releases only the stores, not the rack
+---@field pilon_jettison_option? integer 2 rack jettison only when it is empty, 3 no jettison
+---@field ejectVelocity? number m/s; stock 1.8-15
+---@field ejectDirection? number[] # {forward, up, right}; {0, -1, 0} = down, {-1, 0, 0} = backward
+---@field ejectPitchRate? number unit unknown; stock -45 to 0
+---@field RCS? number m^2
+---@field adapter_type? table wsType of the rack
+---@field weapon_container_data? table rocket pods: nurs_args (draw args), launched_arg_state
+---@field Picture? string payload-menu picture filename
+---@field Elements? WeaponLoadoutElement[] visible store/adapter stack; nested launchers vary by family
+---@field gun_mounts? AircraftGunMount[] gunpod mounts: {gun_mount(...), ...} or get_predefined_aircraft_gunpod(...)
+---@field shape_table_data? WeaponShapeRecord[] shape records on some pods/loadouts
+---@field Sensors? table sensor names on some targeting pod loadouts; follow a matching donor
+---@field control_container_data? table gunpod/container control settings in some loadouts; not required for ordinary control pods
+
+---@class WeaponLoadoutElement
+---@field ShapeName? string visible EDM shape key
+---@field IsAdapter? boolean adapter shape marker
+---@field Position? number[] local element offset
+---@field connector_name? string attachment connector in container examples
+---@field payload_CLSID? string contained projectile/loadout CLSID in container examples
+---@field attach_point_position? number[] attachment offset in some nested payload examples
+---@field DrawArgs? table per-element model argument values
+
+---@class WeaponClassicFM
+---@field mass? number kg
+---@field caliber? number m in practical Lua definitions
+---@field L? number characteristic/reference length
+---@field I? number kg*m^2 transverse inertia approximation
+---@field I_x? number longitudinal inertia used by variants
+---@field Sw? number m^2 aerodynamic reference area
+---@field cx_coeff? number[] legacy axial-drag curve parameters; exact slot formula is unknown, so preserve a matching donor array
+---@field dCydA? number[] degree-based normal-force slopes
+---@field A? number polar/induced-drag coupling
+---@field maxAoa? number rad
+---@field finsTau? number s to full fin/rudder deflection
+---@field Ma? number moment from angle of attack; exact family-specific formula is unknown
+---@field Mw? number moment from angular rate (damping); exact family-specific formula is unknown
+---@field Ma_x? number variant roll-axis term; exact formula is unknown
+---@field Ma_z? number variant transverse term; exact formula is unknown
+---@field Mw_x? number variant roll-damping term; exact formula is unknown
+---@field lockRoll? boolean|integer
+---@field wind_sigma? number dispersion, standard deviation of the wind effect; higher = more spread (nurs-standard)
+---@field wind_time? number dispersion, time the wind effect acts; 0 = almost no spread, like wind_sigma = 0 (nurs-standard)
+---@field addDeplSw? number m^2 deployed-area increment
+---@field no_wings_A_mlt? number
+---@field wingsDeplProcTime? number s
+---@field wingsDeplDelay? number s
+
+---@class WeaponExtendedFinsFM
+---@field mass number kg
+---@field caliber number m
+---@field S number m^2 reference area
+---@field L number moment/reference length
+---@field Ix number kg*m^2 roll inertia
+---@field Iy number kg*m^2 transverse inertia
+---@field Iz number kg*m^2 transverse inertia
+---@field Mxd number roll moment per roll-fin command
+---@field Mxw number roll-rate damping derivative
+---@field Mx0? number constant roll-moment coefficient
+---@field tail_first? integer trim/control sign selector
+---@field fins_part_val? number model/fin integration field; exact role is unknown
+---@field rotated_fins_inp? integer fin-axis input sign/mixing selector
+---@field delta_max number rad aerodynamic reference/max fin deflection used to normalize actual fin angle
+---@field draw_fins_conv? number[] visual fin conversion; exact mapping is unknown
+---@field table_scale number uniform Mach spacing
+---@field table_degree_values? integer nonzero for degree-authored tables
+---@field Cx0 number[] baseline body-axis axial-force coefficient versus Mach
+---@field CxB number[] powered-flight body-axis axial-force decrement versus Mach
+---@field K1 number[] quadratic fin-deflection contribution to body-axis axial force versus Mach
+---@field K2 number[] incidence/fin cross contribution to body-axis axial force versus Mach
+---@field Cya number[] first transverse-force slope versus Mach
+---@field Cza number[] orthogonal transverse-force slope versus Mach
+---@field Mya number[] first static transverse-moment slope versus Mach
+---@field Mza number[] orthogonal static transverse-moment slope versus Mach
+---@field Myw number[] first transverse angular-rate damping derivative versus Mach
+---@field Mzw number[] orthogonal transverse angular-rate damping derivative versus Mach
+---@field A1trim number[] first body-incidence magnitude trimmed at full normalized fin command versus Mach; not a fin-angle limit
+---@field A2trim number[] orthogonal body-incidence magnitude trimmed at full normalized fin command versus Mach; not a fin-angle limit
+---@field model_roll? number model/FM roll-orientation field; exact integration behavior is unknown
+---@field fins_stall? integer fin behavior selector; exact option semantics are unknown
+---@field wing_lift_factor? number fin-command contribution to transverse force
+
+---@class WeaponElectromechanicalActuator
+---@field Tf number s lead/numerator time constant
+---@field D number forward-path gain
+---@field T1 number s first lag time constant
+---@field T2 number s second lag time constant
+---@field max_omega number rad/s rate limit
+---@field max_delta number rad position limit
+---@field fin_stall? integer disabled-state behavior selector
+---@field sim_count? integer integration substeps per update

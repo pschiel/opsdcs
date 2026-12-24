@@ -1,0 +1,23 @@
+# Missile shot: recorded flight around the F-16, the AIM-120 launch, one lap around the missile,
+# flight to the Su-25, arc around it, then looking back at the incoming missile until the hit.
+mission "Missions/Empty/Caucasus - Empty.miz" lua=fixtures/fixture-missile-shot.lua
+
+# objects
+unit   A  CAM-A
+unit   T  CAM-T
+weapon M  from A                        # first weapon A launches after the scene starts
+
+# points and key frames: NAME = OBJECT FRAME forward,up,right   (frame: body, flight, heading, world)
+point  A.pylon   = A body   -1.01,-0.48,-3.06
+key    front     = A body    3.0,-0.6,-5.0
+key    behind-T  = T flight  -35,6,8
+key    cockpit-T = T flight  1,2.5,4
+
+# timeline: TIME  STEP  arguments
+00:00       path  flight3 on A
+00:19.1     sse   CamFire()                                 # the AI launches ~10 s later
+00:25.1     pose  front look=M|A.pylon drift=6,2.5 toward=A.pylon in=3
+M.launch+1  orbit M from=-10,1.5,2 rate=-80 laps=1 delay=1.5 spinup=1 in=2.5 ease=ramp:0.2
+then        arc   T from=behind-T to=cockpit-T time=7 delay=2 turn=M@0.35 in=3 ease=ramp:0.35 turn-in=0.9 smooth=0.12
+then        pose  cockpit-T look=M zoom=M:0.3 open-up=3
+M.impact    end

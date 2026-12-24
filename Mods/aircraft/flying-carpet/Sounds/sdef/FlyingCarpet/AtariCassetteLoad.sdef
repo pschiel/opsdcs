@@ -1,0 +1,4 @@
+wave = "Effects/FlyingCarpet/cload"
+gain = 1
+inner_radius = 1
+outer_radius = 12

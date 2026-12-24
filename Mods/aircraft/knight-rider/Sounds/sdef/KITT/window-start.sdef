@@ -1,0 +1,5 @@
+-- Window motor spinning up, before the loop (Systems/Doors.lua)
+wave = "Effects/KITT/window-start"
+gain = 1.0
+inner_radius = 1
+outer_radius = 15

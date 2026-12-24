@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/marianaislands/antonio-b-won-pat-intl (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/marianaislands/antonio-b-won-pat-intl"
+gain = 2.0

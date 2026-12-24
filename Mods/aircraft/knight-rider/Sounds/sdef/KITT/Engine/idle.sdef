@@ -1,0 +1,7 @@
+-- Engine loop (Sounds/Sounders/Aircraft/Planes/KITT.lua); short fades, because the sounder starts and stops it while it crossfades
+wave = "Effects/KITT/Engine/idle"
+gain = 2.0
+attack = 0.02
+release = 0.05
+inner_radius = 5
+outer_radius = 300

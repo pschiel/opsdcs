@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/persiangulf/abu-musa-island (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/persiangulf/abu-musa-island"
+gain = 2.0

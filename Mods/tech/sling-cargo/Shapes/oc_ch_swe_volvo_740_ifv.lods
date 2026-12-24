@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "Volvo740-lod0.edm", 2000.0 },
+    },
+    collision_shell = "oc_ch_swe_volvo_740_ifv_collision.edm",
+}

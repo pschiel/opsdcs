@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/sinaimap/melez (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/sinaimap/melez"
+gain = 2.0

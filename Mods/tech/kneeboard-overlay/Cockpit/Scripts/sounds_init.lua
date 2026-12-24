@@ -1,0 +1,1 @@
+-- No sound assets are needed for the overlay example.

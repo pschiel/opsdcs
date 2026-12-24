@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/marianaislandswwii/agana (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/marianaislandswwii/agana"
+gain = 2.0

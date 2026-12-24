@@ -1,0 +1,3 @@
+-- KITT's voice: contacts/hostile-aircraft (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/contacts/hostile-aircraft"
+gain = 2.0

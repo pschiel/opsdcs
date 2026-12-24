@@ -1,0 +1,20 @@
+ECHO19 Core Ultimate sound mod: .sdef inherit path fixes. Apply from the mod root with git apply.
+
+diff --git a/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4.sdef b/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4.sdef
+--- a/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4.sdef
++++ b/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4.sdef
+@@ -1 +1 @@
+-inherit = "Effects/Aircrafts/Engines/V_1650_7/ExB"
++inherit = "Aircrafts/Engines/V_1650_7/ExB"
+diff --git "a/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4 muted.sdef" "b/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4 muted.sdef"
+--- "a/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4 muted.sdef"
++++ "b/Sounds/sdef/Aircrafts/Engines/V_1650_7/ExB4 muted.sdef"
+@@ -1 +1 @@
+-inherit = "Effects/Aircrafts/Engines/V_1650_7/ExB"
++inherit = "Aircrafts/Engines/V_1650_7/ExB"
+diff --git a/Sounds/sdef/Aircrafts/FA-18/Cockpit/CanopyOpen_In.sdef b/Sounds/sdef/Aircrafts/FA-18/Cockpit/CanopyOpen_In.sdef
+--- a/Sounds/sdef/Aircrafts/FA-18/Cockpit/CanopyOpen_In.sdef
++++ b/Sounds/sdef/Aircrafts/FA-18/Cockpit/CanopyOpen_In.sdef
+@@ -1 +1 @@
+-inherit = "Aircrafts/FA-18/CanopyClose_In"
++inherit = "Aircrafts/FA-18/Cockpit/CanopyClose_In"

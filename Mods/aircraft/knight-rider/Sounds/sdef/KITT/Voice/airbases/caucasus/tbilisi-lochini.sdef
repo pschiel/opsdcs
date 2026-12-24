@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/caucasus/tbilisi-lochini (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/caucasus/tbilisi-lochini"
+gain = 2.0

@@ -1,0 +1,1760 @@
+{
+  "sourceTargetCount": 79,
+  "status": "authoritative live descriptor bounds for generated cargo collision shells",
+  "defaultBoundsSource": "live cargo StaticObject.getDesc().box after same-frame spawn/read/destroy",
+  "excludedTypes": [
+    "cargo_test",
+    "oc_ch_usa_m777",
+    "oc_ch_usa_m777_excalibur",
+    "oc_test"
+  ],
+  "notes": [
+    "No hook or release commands were issued during collection.",
+    "oc_test is an installed-only stale wrapper absent from the repository.",
+    "Records with boundsValid=false retain DCS's 50 m fallback box and must not be used to generate collision shells.",
+    "The retired M-ATV M2 and Bv 410 were removed because their current models no longer exist; later capture indices retain their original values.",
+    "The current M-ATV Mk19 remains as a gameplay-capped slingable cargo with a 5000 kg default and 10000 kg maximum."
+  ],
+  "invalidCount": 0,
+  "validCount": 79,
+  "results": [
+    {
+      "index": 1,
+      "lods": "oc_aaa_8_8cm_flak18.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_8_8cm_flak18",
+      "mass": 4000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0077242371626198,
+          "x": -3.3810577392578,
+          "z": -1.0801221132278
+        },
+        "max": {
+          "y": 2.3122324943542,
+          "x": 3.0643875598907,
+          "z": 1.0801219940186
+        }
+      },
+      "typeName": "oc_aaa_8_8cm_flak18",
+      "displayName": "AAA 8.8cm Flak 18 Cargo"
+    },
+    {
+      "index": 2,
+      "lods": "oc_aaa_8_8cm_flak36.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_8_8cm_flak36",
+      "mass": 4500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0077242371626198,
+          "x": -2.7537088394165,
+          "z": -1.0801221132278
+        },
+        "max": {
+          "y": 2.3122324943542,
+          "x": 4.0412964820862,
+          "z": 1.0801219940186
+        }
+      },
+      "typeName": "oc_aaa_8_8cm_flak36",
+      "displayName": "AAA 8.8cm Flak 36 Cargo"
+    },
+    {
+      "index": 3,
+      "lods": "oc_aaa_8_8cm_flak37.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_8_8cm_flak37",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0077242371626198,
+          "x": -2.7537088394165,
+          "z": -1.0801221132278
+        },
+        "max": {
+          "y": 2.3122324943542,
+          "x": 4.0412964820862,
+          "z": 1.0801219940186
+        }
+      },
+      "typeName": "oc_aaa_8_8cm_flak37",
+      "displayName": "AAA 8.8cm Flak 37 Cargo"
+    },
+    {
+      "index": 4,
+      "lods": "oc_aaa_8_8cm_flak41.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_8_8cm_flak41",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.018755126744509,
+          "x": -3.9346895217896,
+          "z": -1.5016582012177
+        },
+        "max": {
+          "y": 3.0072886943817,
+          "x": 5.7178382873535,
+          "z": 1.5016580820084
+        }
+      },
+      "typeName": "oc_aaa_8_8cm_flak41",
+      "displayName": "AAA 8.8cm Flak 41 Cargo"
+    },
+    {
+      "index": 5,
+      "lods": "oc_aaa_bofors_40mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_bofors_40mm",
+      "mass": 2300,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.26376348733902,
+          "x": -3.4777450561523,
+          "z": -2.4852426052094
+        },
+        "max": {
+          "y": 4.0815396308899,
+          "x": 2.9570908546448,
+          "z": 2.4838047027588
+        }
+      },
+      "typeName": "oc_aaa_bofors_40mm",
+      "displayName": "AAA Bofors 40mm Cargo"
+    },
+    {
+      "index": 6,
+      "lods": "oc_aaa_fire_can_son_9.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_fire_can_son_9",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.20291973650455,
+          "x": -2.1780931949615,
+          "z": -1.1258724927902
+        },
+        "max": {
+          "y": 3.5565793514252,
+          "x": 3.3568394184113,
+          "z": 1.1258724927902
+        }
+      },
+      "typeName": "oc_aaa_fire_can_son_9",
+      "displayName": "AAA Fire Can SON-9 Cargo"
+    },
+    {
+      "index": 7,
+      "lods": "oc_aaa_flak38_20mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_flak38_20mm",
+      "mass": 1000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.033564422279596,
+          "x": -1.2198059558868,
+          "z": -1.1229195594788
+        },
+        "max": {
+          "y": 1.6639841794968,
+          "x": 1.600812792778,
+          "z": 1.1229195594788
+        }
+      },
+      "typeName": "oc_aaa_flak38_20mm",
+      "displayName": "AAA Flak 38 20mm Cargo"
+    },
+    {
+      "index": 8,
+      "lods": "oc_aaa_flakvierling38_quad_20mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_flakvierling38_quad_20mm",
+      "mass": 1500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.033564422279596,
+          "x": -1.2198059558868,
+          "z": -1.1229195594788
+        },
+        "max": {
+          "y": 1.6639841794968,
+          "x": 1.600812792778,
+          "z": 1.1229195594788
+        }
+      },
+      "typeName": "oc_aaa_flakvierling38_quad_20mm",
+      "displayName": "AAA Flak-Vierling 38 Quad 20mm Cargo"
+    },
+    {
+      "index": 9,
+      "lods": "oc_aaa_kdo_g_40.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_kdo_g_40",
+      "mass": 1800,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.041725713759661,
+          "x": -2.0718698501587,
+          "z": -1.982152223587
+        },
+        "max": {
+          "y": 2.1273059844971,
+          "x": 2.0718698501587,
+          "z": 2.0934839248657
+        }
+      },
+      "typeName": "oc_aaa_kdo_g_40",
+      "displayName": "AAA Kdo.G.40 Cargo"
+    },
+    {
+      "index": 10,
+      "lods": "oc_aaa_ks_19_100mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_ks_19_100mm",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.34460943937302,
+          "x": -3.0613656044006,
+          "z": -3.0613658428192
+        },
+        "max": {
+          "y": 3.2538750171661,
+          "x": 3.0613656044006,
+          "z": 3.0613658428192
+        }
+      },
+      "typeName": "oc_aaa_ks_19_100mm",
+      "displayName": "AAA KS-19 100mm Cargo"
+    },
+    {
+      "index": 11,
+      "lods": "oc_aaa_m1_37mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_m1_37mm",
+      "mass": 2500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.066995665431023,
+          "x": -3.2452874183655,
+          "z": -3.0274925231934
+        },
+        "max": {
+          "y": 4.4301571846008,
+          "x": 3.2466614246368,
+          "z": 3.0557050704956
+        }
+      },
+      "typeName": "oc_aaa_m1_37mm",
+      "displayName": "AAA M1 37mm Cargo"
+    },
+    {
+      "index": 12,
+      "lods": "oc_aaa_m45_quadmount_hb_12_7mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_m45_quadmount_hb_12_7mm",
+      "mass": 1100,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.012938142754138,
+          "x": -0.94361686706543,
+          "z": -1.4699906110764
+        },
+        "max": {
+          "y": 2.9270434379578,
+          "x": 1.9963641166687,
+          "z": 1.4699908494949
+        }
+      },
+      "typeName": "oc_aaa_m45_quadmount_hb_12_7mm",
+      "displayName": "AAA M45 Quadmount HB 12.7mm Cargo"
+    },
+    {
+      "index": 13,
+      "lods": "oc_aaa_qf_3_7.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_qf_3_7",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.21482416987419,
+          "x": -5.1075992584229,
+          "z": -4.2795114517212
+        },
+        "max": {
+          "y": 6.8238344192505,
+          "x": 5.0753517150879,
+          "z": 4.2521796226501
+        }
+      },
+      "typeName": "oc_aaa_qf_3_7",
+      "displayName": "AAA QF 3.7 Cargo"
+    },
+    {
+      "index": 14,
+      "lods": "oc_aaa_s_60_57mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_s_60_57mm",
+      "mass": 4700,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.2424625903368,
+          "x": -5.8142509460449,
+          "z": -5.7817778587341
+        },
+        "max": {
+          "y": 7.1353516578674,
+          "x": 5.7315440177917,
+          "z": 5.7817778587341
+        }
+      },
+      "typeName": "oc_aaa_s_60_57mm",
+      "displayName": "AAA S-60 57mm Cargo"
+    },
+    {
+      "index": 15,
+      "lods": "oc_aaa_zu23_ural4320.lods",
+      "boundsValid": true,
+      "shapeName": "oc_aaa_zu23_ural4320",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.000076826043368783,
+          "x": -3.0357229709625,
+          "z": -1.258252620697
+        },
+        "max": {
+          "y": 2.8902733325958,
+          "x": 4.4804229736328,
+          "z": 1.2277096509933
+        }
+      },
+      "typeName": "oc_aaa_zu23_ural4320",
+      "displayName": "AAA ZU-23 on Ural-4320 Cargo"
+    },
+    {
+      "index": 16,
+      "lods": "oc_allies_rangefinder_drt.lods",
+      "boundsValid": true,
+      "shapeName": "oc_allies_rangefinder_drt",
+      "mass": 4500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0086416779085994,
+          "x": -2.2464213371277,
+          "z": -1.0703507661819
+        },
+        "max": {
+          "y": 2.2984306812286,
+          "x": 2.2464213371277,
+          "z": 1.0703508853912
+        }
+      },
+      "typeName": "oc_allies_rangefinder_drt",
+      "displayName": "Allies Rangefinder DRT Cargo"
+    },
+    {
+      "index": 17,
+      "lods": "oc_apc_m2a1_halftrack.lods",
+      "boundsValid": true,
+      "shapeName": "oc_apc_m2a1_halftrack",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.091406747698784,
+          "x": -3.1520540714264,
+          "z": -1.4424362182617
+        },
+        "max": {
+          "y": 2.927300453186,
+          "x": 3.2211830615997,
+          "z": 1.4946213960648
+        }
+      },
+      "typeName": "oc_apc_m2a1_halftrack",
+      "displayName": "APC M2A1 Halftrack Cargo"
+    },
+    {
+      "index": 18,
+      "lods": "oc_apc_sd_kfz251_halftrack.lods",
+      "boundsValid": true,
+      "shapeName": "oc_apc_sd_kfz251_halftrack",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.12930332124233,
+          "x": -3.1035759449005,
+          "z": -1.2810040712357
+        },
+        "max": {
+          "y": 2.8867874145508,
+          "x": 3.5753977298737,
+          "z": 1.2810040712357
+        }
+      },
+      "typeName": "oc_apc_sd_kfz251_halftrack",
+      "displayName": "APC Sd.Kfz.251 Halftrack Cargo"
+    },
+    {
+      "index": 19,
+      "lods": "oc_arleigh_burke_iia.lods",
+      "boundsValid": true,
+      "shapeName": "oc_arleigh_burke_iia",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -13.36776638031,
+          "x": -74.926971435547,
+          "z": -12.40260887146
+        },
+        "max": {
+          "y": 43.314727783203,
+          "x": 86.525810241699,
+          "z": 12.40260887146
+        }
+      },
+      "typeName": "oc_arleigh_burke_iia",
+      "displayName": "Arleigh Burke IIa Cargo"
+    },
+    {
+      "index": 20,
+      "lods": "oc_atg_hmmwv.lods",
+      "boundsValid": true,
+      "shapeName": "HMMWV_M1045.edm",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.00027610731194727,
+          "x": -2.3389766216278,
+          "z": -1.0664151906967
+        },
+        "max": {
+          "y": 2.0330286026001,
+          "x": 2.3668727874756,
+          "z": 1.1380531787872
+        }
+      },
+      "typeName": "oc_atg_hmmwv",
+      "displayName": "ATG HMMWV Cargo"
+    },
+    {
+      "index": 21,
+      "lods": "oc_car_daimler_armored.lods",
+      "boundsValid": true,
+      "shapeName": "oc_car_daimler_armored",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0041752452962101,
+          "x": -2.1028778553009,
+          "z": -1.1729918718338
+        },
+        "max": {
+          "y": 2.3691072463989,
+          "x": 1.9864037036896,
+          "z": 1.2309747934341
+        }
+      },
+      "typeName": "oc_car_daimler_armored",
+      "displayName": "Car Daimler Armored Cargo"
+    },
+    {
+      "index": 22,
+      "lods": "oc_ch_ger_eagle_iv_mrap.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_ger_eagle_iv_mrap",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.01071685552597,
+          "x": -2.5207381248474,
+          "z": -1.2296483516693
+        },
+        "max": {
+          "y": 3.1506106853485,
+          "x": 2.5206046104431,
+          "z": 1.2296478748322
+        }
+      },
+      "typeName": "oc_ch_ger_eagle_iv_mrap",
+      "displayName": "[CH] Eagle IV MRAP Cargo"
+    },
+    {
+      "index": 23,
+      "lods": "oc_ch_ger_skyshield_c_ram_gun.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_ger_skyshield_c_ram_gun",
+      "mass": 4600,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.069210454821587,
+          "x": -1.8134738206863,
+          "z": -1.2140755653381
+        },
+        "max": {
+          "y": 1.7779114246368,
+          "x": 4.2697343826294,
+          "z": 1.2140754461288
+        }
+      },
+      "typeName": "oc_ch_ger_skyshield_c_ram_gun",
+      "displayName": "[CH] Skyshield C-RAM Gun Cargo"
+    },
+    {
+      "index": 24,
+      "lods": "oc_ch_ger_wiesel_1a4_awc.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_ger_wiesel_1a4_awc",
+      "mass": 2800,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.40387725830078,
+          "x": -2.0398499965668,
+          "z": -1.2456866502762
+        },
+        "max": {
+          "y": 2.0874960422516,
+          "x": 1.8711599111557,
+          "z": 1.2456866502762
+        }
+      },
+      "typeName": "oc_ch_ger_wiesel_1a4_awc",
+      "displayName": "[CH] Wiesel 1A4 AWC Cargo"
+    },
+    {
+      "index": 25,
+      "lods": "oc_ch_ger_wiesel_2_ozelot_vshorad.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_ger_wiesel_2_ozelot_vshorad",
+      "mass": 4780,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.081034779548645,
+          "x": -2.57843708992,
+          "z": -1.6648948192596
+        },
+        "max": {
+          "y": 3.7841577529907,
+          "x": 2.5513036251068,
+          "z": 1.6482968330383
+        }
+      },
+      "typeName": "oc_ch_ger_wiesel_2_ozelot_vshorad",
+      "displayName": "[CH] Wiesel 2 Ozelot VSHORAD Cargo"
+    },
+    {
+      "index": 26,
+      "lods": "oc_ch_rus_tigr_m.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_rus_tigr_m",
+      "mass": 5000,
+      "box": {
+        "min": {
+          "y": -0.056468583643436,
+          "x": -2.944664478302,
+          "z": -1.5098413228989
+        },
+        "max": {
+          "y": 3.096616268158,
+          "x": 2.9772589206696,
+          "z": 1.5116366147995
+        }
+      },
+      "status": "ok",
+      "typeName": "oc_ch_rus_tigr_m",
+      "displayName": "[CH] Tigr-M Cargo"
+    },
+    {
+      "index": 28,
+      "lods": "oc_ch_swe_rbs_90_stationary_sam_ln.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_swe_rbs_90_stationary_sam_ln",
+      "mass": 100,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0033644714858383,
+          "x": -1.1830512285233,
+          "z": -1.0114275217056
+        },
+        "max": {
+          "y": 1.8785432577133,
+          "x": 1.0880192518234,
+          "z": 1.0231840610504
+        }
+      },
+      "typeName": "oc_ch_swe_rbs_90_stationary_sam_ln",
+      "displayName": "[CH] RBS 90 Stationary SAM LN Cargo"
+    },
+    {
+      "index": 29,
+      "lods": "oc_ch_swe_volvo_740_ifv.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_swe_volvo_740_ifv",
+      "mass": 3000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0061169774271548,
+          "x": -2.3892686367035,
+          "z": -1.0781569480896
+        },
+        "max": {
+          "y": 2.1930565834045,
+          "x": 2.4703726768494,
+          "z": 1.0840089321136
+        }
+      },
+      "typeName": "oc_ch_swe_volvo_740_ifv",
+      "displayName": "[CH] Volvo 740 IFV Cargo"
+    },
+    {
+      "index": 30,
+      "lods": "oc_ch_ukr_brdm_2l1_arv.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_ukr_brdm_2l1_arv",
+      "mass": 5000,
+      "box": {
+        "min": {
+          "y": -0.027441084384918,
+          "x": -2.9155366420746,
+          "z": -1.161382317543
+        },
+        "max": {
+          "y": 2.5658648014069,
+          "x": 2.9155354499817,
+          "z": 1.1613820791245
+        }
+      },
+      "status": "ok",
+      "typeName": "oc_ch_ukr_brdm_2l1_arv",
+      "displayName": "[CH] BRDM-2L1 ARV Cargo"
+    },
+    {
+      "index": 31,
+      "lods": "oc_ch_ukr_kozak_5_apc.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_ukr_kozak_5_apc",
+      "mass": 5000,
+      "box": {
+        "min": {
+          "y": -0.019746588543057,
+          "x": -3.1143851280212,
+          "z": -1.3192317485809
+        },
+        "max": {
+          "y": 2.799934387207,
+          "x": 3.1143851280212,
+          "z": 1.3192315101624
+        }
+      },
+      "status": "ok",
+      "typeName": "oc_ch_ukr_kozak_5_apc",
+      "displayName": "[CH] Kozak-5 APC Cargo"
+    },
+    {
+      "index": 32,
+      "lods": "oc_ch_ukr_kraz_spartan_apc.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_ukr_kraz_spartan_apc",
+      "mass": 5000,
+      "box": {
+        "min": {
+          "y": -0.019201695919037,
+          "x": -3.1054105758667,
+          "z": -1.4160460233688
+        },
+        "max": {
+          "y": 2.8658196926117,
+          "x": 3.1041531562805,
+          "z": 1.4160457849503
+        }
+      },
+      "status": "ok",
+      "typeName": "oc_ch_ukr_kraz_spartan_apc",
+      "displayName": "[CH] KrAZ SPARTAN APC Cargo"
+    },
+    {
+      "index": 33,
+      "lods": "oc_ch_usa_oshkosh_latv_m2.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_usa_oshkosh_latv_m2",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0055434107780457,
+          "x": -2.9464702606201,
+          "z": -1.5648808479309
+        },
+        "max": {
+          "y": 4.2924771308899,
+          "x": 2.9464399814606,
+          "z": 1.5648505687714
+        }
+      },
+      "typeName": "oc_ch_usa_oshkosh_latv_m2",
+      "displayName": "[CH] Oshkosh L-ATV (M2) Cargo"
+    },
+    {
+      "index": 34,
+      "lods": "oc_ch_usa_oshkosh_latv_mk19.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_usa_oshkosh_latv_mk19",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0055434107780457,
+          "x": -2.9464702606201,
+          "z": -1.5648808479309
+        },
+        "max": {
+          "y": 4.2924771308899,
+          "x": 2.9464399814606,
+          "z": 1.5648505687714
+        }
+      },
+      "typeName": "oc_ch_usa_oshkosh_latv_mk19",
+      "displayName": "[CH] Oshkosh L-ATV (Mk19) Cargo"
+    },
+    {
+      "index": 36,
+      "lods": "oc_ch_usa_oshkosh_matv_mrap_mk19.lods",
+      "boundsValid": true,
+      "shapeName": "oc_ch_usa_oshkosh_matv_mrap_mk19",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0072172018699348,
+          "x": -3.2166042327881,
+          "z": -1.4971175193787
+        },
+        "max": {
+          "y": 3.241813659668,
+          "x": 3.0151071548462,
+          "z": 1.4971225261688
+        }
+      },
+      "typeName": "oc_ch_usa_oshkosh_matv_mrap_mk19",
+      "displayName": "[CH] Oshkosh M-ATV MRAP (Mk19) Cargo"
+    },
+    {
+      "index": 37,
+      "lods": "oc_cout_lc_dshk.lods",
+      "boundsValid": true,
+      "shapeName": "oc_cout_lc_dshk",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.04704762622714,
+          "x": -2.886602640152,
+          "z": -0.88699239492416
+        },
+        "max": {
+          "y": 1.9824862480164,
+          "x": 2.1852560043335,
+          "z": 0.88699239492416
+        }
+      },
+      "typeName": "oc_cout_lc_dshk",
+      "displayName": "Scout LC with DSHK 12.7mm Cargo"
+    },
+    {
+      "index": 38,
+      "lods": "oc_fh_lefh18_105mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_fh_lefh18_105mm",
+      "mass": 1900,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.00040240117232315,
+          "x": -3.4086637496948,
+          "z": -1.0480337142944
+        },
+        "max": {
+          "y": 2.0266373157501,
+          "x": 2.615793466568,
+          "z": 1.0480337142944
+        }
+      },
+      "typeName": "oc_fh_lefh18_105mm",
+      "displayName": "FH LeFH/18 105mm Cargo"
+    },
+    {
+      "index": 39,
+      "lods": "oc_fh_m2a1_105mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_fh_m2a1_105mm",
+      "mass": 2200,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0097186965867877,
+          "x": -3.5146670341492,
+          "z": -1.1564491987228
+        },
+        "max": {
+          "y": 1.917515873909,
+          "x": 2.074981212616,
+          "z": 1.1564493179321
+        }
+      },
+      "typeName": "oc_fh_m2a1_105mm",
+      "displayName": "FH M2A1 105mm Cargo"
+    },
+    {
+      "index": 40,
+      "lods": "oc_fh_pak40_75mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_fh_pak40_75mm",
+      "mass": 1500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.010437678545713,
+          "x": -4.1690292358398,
+          "z": -1.1175647974014
+        },
+        "max": {
+          "y": 2.392972946167,
+          "x": 3.1002380847931,
+          "z": 1.1175649166107
+        }
+      },
+      "typeName": "oc_fh_pak40_75mm",
+      "displayName": "FH Pak 40 75mm Cargo"
+    },
+    {
+      "index": 41,
+      "lods": "oc_hq_7_ln.lods",
+      "boundsValid": true,
+      "shapeName": "oc_hq_7_ln",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.26966837048531,
+          "x": -3.6083445549011,
+          "z": -1.3703229427338
+        },
+        "max": {
+          "y": 3.325186252594,
+          "x": 4.0064511299133,
+          "z": 1.3758029937744
+        }
+      },
+      "typeName": "oc_hq_7_ln",
+      "displayName": "HQ-7 LN Cargo"
+    },
+    {
+      "index": 42,
+      "lods": "oc_hq_7_self_propelled_ln.lods",
+      "boundsValid": true,
+      "shapeName": "oc_hq_7_self_propelled_ln",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.26966837048531,
+          "x": -3.6083445549011,
+          "z": -1.3703229427338
+        },
+        "max": {
+          "y": 3.325186252594,
+          "x": 4.0064511299133,
+          "z": 1.3758029937744
+        }
+      },
+      "typeName": "oc_hq_7_self_propelled_ln",
+      "displayName": "HQ-7 Self-Propelled LN Cargo"
+    },
+    {
+      "index": 43,
+      "lods": "oc_hq_7_self_propelled_str.lods",
+      "boundsValid": true,
+      "shapeName": "oc_hq_7_self_propelled_str",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.23043647408485,
+          "x": -3.8467257022858,
+          "z": -2.117205619812
+        },
+        "max": {
+          "y": 5.3943376541138,
+          "x": 5.42626953125,
+          "z": 2.1172051429749
+        }
+      },
+      "typeName": "oc_hq_7_self_propelled_str",
+      "displayName": "HQ-7 Self-Propelled STR Cargo"
+    },
+    {
+      "index": 44,
+      "lods": "oc_maschinensatz_33_gen.lods",
+      "boundsValid": true,
+      "shapeName": "oc_maschinensatz_33_gen",
+      "mass": 3000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0032545370049775,
+          "x": -3.2432856559753,
+          "z": -0.94061201810837
+        },
+        "max": {
+          "y": 1.8310520648956,
+          "x": 3.4275953769684,
+          "z": 0.94645833969116
+        }
+      },
+      "typeName": "oc_maschinensatz_33_gen",
+      "displayName": "Maschinensatz 33 Gen Cargo"
+    },
+    {
+      "index": 45,
+      "lods": "oc_mlrs_hl_b8m1_80mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_mlrs_hl_b8m1_80mm",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0021598793100566,
+          "x": -2.8266270160675,
+          "z": -0.88699239492416
+        },
+        "max": {
+          "y": 1.6309742927551,
+          "x": 2.4529595375061,
+          "z": 0.88699239492416
+        }
+      },
+      "typeName": "oc_mlrs_hl_b8m1_80mm",
+      "displayName": "MLRS HL with B8M1 80mm Cargo"
+    },
+    {
+      "index": 46,
+      "lods": "oc_mlrs_lc_b8m1_80mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_mlrs_lc_b8m1_80mm",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.020667027682066,
+          "x": -2.8980686664581,
+          "z": -0.8798999786377
+        },
+        "max": {
+          "y": 2.0206484794617,
+          "x": 2.2131576538086,
+          "z": 0.8798999786377
+        }
+      },
+      "typeName": "oc_mlrs_lc_b8m1_80mm",
+      "displayName": "MLRS LC with B8M1 80mm Cargo"
+    },
+    {
+      "index": 47,
+      "lods": "oc_mortar_2b11_120mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_mortar_2b11_120mm",
+      "mass": 200,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.02623519860208,
+          "x": -0.81200265884399,
+          "z": -0.81200271844864
+        },
+        "max": {
+          "y": 1.5977702140808,
+          "x": 0.81200265884399,
+          "z": 0.81200265884399
+        }
+      },
+      "typeName": "oc_mortar_2b11_120mm",
+      "displayName": "Mortar 2B11 120mm Cargo"
+    },
+    {
+      "index": 48,
+      "lods": "oc_sam_avenger_stinger.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_avenger_stinger",
+      "mass": 4200,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.020479697734118,
+          "x": -2.234489440918,
+          "z": -1.0786579847336
+        },
+        "max": {
+          "y": 2.0532321929932,
+          "x": 2.5674731731415,
+          "z": 1.1502959728241
+        }
+      },
+      "typeName": "oc_sam_avenger_stinger",
+      "displayName": "SAM Avenger Stinger Cargo"
+    },
+    {
+      "index": 49,
+      "lods": "oc_sam_chaparral_m48.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_chaparral_m48",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.024093169718981,
+          "x": -3.5077097415924,
+          "z": -1.3644953966141
+        },
+        "max": {
+          "y": 3.0690410137177,
+          "x": 2.7656373977661,
+          "z": 1.3785880804062
+        }
+      },
+      "typeName": "oc_sam_chaparral_m48",
+      "displayName": "SAM Chaparral M48 Cargo"
+    },
+    {
+      "index": 50,
+      "lods": "oc_sam_hawk_cwar_an_mpq_55.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_hawk_cwar_an_mpq_55",
+      "mass": 2200,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0,
+          "x": -1.4297173023224,
+          "z": -1.0923467874527
+        },
+        "max": {
+          "y": 3.0422394275665,
+          "x": 2.6352164745331,
+          "z": 1.092346906662
+        }
+      },
+      "typeName": "oc_sam_hawk_cwar_an_mpq_55",
+      "displayName": "SAM Hawk CWAR AN/MPQ-55 Cargo"
+    },
+    {
+      "index": 51,
+      "lods": "oc_sam_hawk_ln_m192.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_hawk_ln_m192",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0031178244389594,
+          "x": -2.3642845153809,
+          "z": -2.3465309143066
+        },
+        "max": {
+          "y": 2.2580366134644,
+          "x": 1.6356745958328,
+          "z": 2.3465311527252
+        }
+      },
+      "typeName": "oc_sam_hawk_ln_m192",
+      "displayName": "SAM Hawk LN M192 Cargo"
+    },
+    {
+      "index": 52,
+      "lods": "oc_sam_hawk_platoon_command_post_pcp.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_hawk_platoon_command_post_pcp",
+      "mass": 3000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.00044552874169312,
+          "x": -3.2223539352417,
+          "z": -1.2835963964462
+        },
+        "max": {
+          "y": 4.3771271705627,
+          "x": 2.4132654666901,
+          "z": 1.2835966348648
+        }
+      },
+      "typeName": "oc_sam_hawk_platoon_command_post_pcp",
+      "displayName": "SAM Hawk Platoon Command Post PCP Cargo"
+    },
+    {
+      "index": 53,
+      "lods": "oc_sam_hawk_sr_an_mpq_50.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_hawk_sr_an_mpq_50",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -4.5141007376515E-8,
+          "x": -3.5152494907379,
+          "z": -3.5131890773773
+        },
+        "max": {
+          "y": 5.3495984077454,
+          "x": 3.5152523517609,
+          "z": 3.5173115730286
+        }
+      },
+      "typeName": "oc_sam_hawk_sr_an_mpq_50",
+      "displayName": "SAM Hawk SR AN/MPQ-50 Cargo"
+    },
+    {
+      "index": 54,
+      "lods": "oc_sam_hawk_tr_an_mpq_46.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_hawk_tr_an_mpq_46",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -2.2652012887647E-7,
+          "x": -2.4937398433685,
+          "z": -1.3424528837204
+        },
+        "max": {
+          "y": 3.6909744739532,
+          "x": 3.3191246986389,
+          "z": 1.438288807869
+        }
+      },
+      "typeName": "oc_sam_hawk_tr_an_mpq_46",
+      "displayName": "SAM Hawk TR AN/MPQ-46 Cargo"
+    },
+    {
+      "index": 55,
+      "lods": "oc_sam_nasams_c2.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_nasams_c2",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0029211665969342,
+          "x": -2.8203701972961,
+          "z": -1.0025469064713
+        },
+        "max": {
+          "y": 2.9099013805389,
+          "x": 2.6493990421295,
+          "z": 1.0025469064713
+        }
+      },
+      "typeName": "oc_sam_nasams_c2",
+      "displayName": "SAM NASAMS C2 Cargo"
+    },
+    {
+      "index": 56,
+      "lods": "oc_sam_nasams_ln_aim_120b.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_nasams_ln_aim_120b",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.064939871430397,
+          "x": -2.324134349823,
+          "z": -2.0861058235168
+        },
+        "max": {
+          "y": 2.6111807823181,
+          "x": 2.3450977802277,
+          "z": 2.0861060619354
+        }
+      },
+      "typeName": "oc_sam_nasams_ln_aim_120b",
+      "displayName": "SAM NASAMS LN AIM-120B Cargo"
+    },
+    {
+      "index": 57,
+      "lods": "oc_sam_nasams_ln_aim_120c.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_nasams_ln_aim_120c",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.064939871430397,
+          "x": -2.324134349823,
+          "z": -2.0861058235168
+        },
+        "max": {
+          "y": 2.6111807823181,
+          "x": 2.3450977802277,
+          "z": 2.0861060619354
+        }
+      },
+      "typeName": "oc_sam_nasams_ln_aim_120c",
+      "displayName": "SAM NASAMS LN AIM-120C Cargo"
+    },
+    {
+      "index": 58,
+      "lods": "oc_sam_nasams_sr_mpq64f1.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_nasams_sr_mpq64f1",
+      "mass": 4500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.046189188957214,
+          "x": -2.3985950946808,
+          "z": -1.0018867254257
+        },
+        "max": {
+          "y": 2.6605818271637,
+          "x": 2.5809121131897,
+          "z": 1.0018867254257
+        }
+      },
+      "typeName": "oc_sam_nasams_sr_mpq64f1",
+      "displayName": "SAM NASAMS SR MPQ64F1 Cargo"
+    },
+    {
+      "index": 59,
+      "lods": "oc_sam_patriot_c2_icc.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_patriot_c2_icc",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.001975387101993,
+          "x": -6.4235348701477,
+          "z": -1.7751739025116
+        },
+        "max": {
+          "y": 8.0492429733276,
+          "x": 6.1144685745239,
+          "z": 1.4669208526611
+        }
+      },
+      "typeName": "oc_sam_patriot_c2_icc",
+      "displayName": "SAM Patriot C2 ICC Cargo"
+    },
+    {
+      "index": 60,
+      "lods": "oc_sam_patriot_ecs.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_patriot_ecs",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.004102177452296,
+          "x": -6.394223690033,
+          "z": -1.8842309713364
+        },
+        "max": {
+          "y": 7.8501229286194,
+          "x": 6.1144690513611,
+          "z": 1.4669210910797
+        }
+      },
+      "typeName": "oc_sam_patriot_ecs",
+      "displayName": "SAM Patriot ECS Cargo"
+    },
+    {
+      "index": 61,
+      "lods": "oc_sam_rapier_blindfire_tr.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_rapier_blindfire_tr",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.06157448887825,
+          "x": -1.4341485500336,
+          "z": -1.1278841495514
+        },
+        "max": {
+          "y": 2.834972858429,
+          "x": 2.4003527164459,
+          "z": 1.1278842687607
+        }
+      },
+      "typeName": "oc_sam_rapier_blindfire_tr",
+      "displayName": "SAM Rapier Blindfire TR Cargo"
+    },
+    {
+      "index": 62,
+      "lods": "oc_sam_rapier_ln.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_rapier_ln",
+      "mass": 2000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.064320459961891,
+          "x": -1.2882169485092,
+          "z": -1.3424152135849
+        },
+        "max": {
+          "y": 2.1704893112183,
+          "x": 2.4133129119873,
+          "z": 1.3424153327942
+        }
+      },
+      "typeName": "oc_sam_rapier_ln",
+      "displayName": "SAM Rapier LN Cargo"
+    },
+    {
+      "index": 63,
+      "lods": "oc_sam_rapier_tracker.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_rapier_tracker",
+      "mass": 1500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0093219615519047,
+          "x": -0.71828979253769,
+          "z": -0.94367444515228
+        },
+        "max": {
+          "y": 1.6035619974136,
+          "x": 0.98661839962006,
+          "z": 0.94367450475693
+        }
+      },
+      "typeName": "oc_sam_rapier_tracker",
+      "displayName": "SAM Rapier Tracker Cargo"
+    },
+    {
+      "index": 64,
+      "lods": "oc_sam_sa_2_s_75_guideline_ln.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_sa_2_s_75_guideline_ln",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.159339427948,
+          "x": -4.1898202896118,
+          "z": -1.4948447942734
+        },
+        "max": {
+          "y": 2.4417996406555,
+          "x": 4.1898202896118,
+          "z": 1.4948447942734
+        }
+      },
+      "typeName": "oc_sam_sa_2_s_75_guideline_ln",
+      "displayName": "SAM SA-2 S-75 Guideline LN Cargo"
+    },
+    {
+      "index": 65,
+      "lods": "oc_sam_sa_2_s_75_rd_75_amazonka_rf.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_sa_2_s_75_rd_75_amazonka_rf",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.099151417613029,
+          "x": -4.1254687309265,
+          "z": -1.6071293354034
+        },
+        "max": {
+          "y": 5.8370614051819,
+          "x": 5.6825971603394,
+          "z": 1.6071293354034
+        }
+      },
+      "typeName": "oc_sam_sa_2_s_75_rd_75_amazonka_rf",
+      "displayName": "SAM SA-2 S-75 RD-75 Amazonka RF Cargo"
+    },
+    {
+      "index": 66,
+      "lods": "oc_sam_sa_9_strela_1_gaskin_tel.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sam_sa_9_strela_1_gaskin_tel",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.00064983149059117,
+          "x": -2.9560101032257,
+          "z": -1.1353378295898
+        },
+        "max": {
+          "y": 2.3131737709045,
+          "x": 2.759286403656,
+          "z": 1.1563268899918
+        }
+      },
+      "typeName": "oc_sam_sa_9_strela_1_gaskin_tel",
+      "displayName": "SAM SA-9 Strela 1 Gaskin TEL Cargo"
+    },
+    {
+      "index": 67,
+      "lods": "oc_scout_bdrm2.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_bdrm2",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0033965478651226,
+          "x": -2.6984000205994,
+          "z": -1.2170009613037
+        },
+        "max": {
+          "y": 2.4299983978271,
+          "x": 3.0350162982941,
+          "z": 1.2170008420944
+        }
+      },
+      "typeName": "oc_scout_bdrm2",
+      "displayName": "Scout BDRM-2 Cargo"
+    },
+    {
+      "index": 68,
+      "lods": "oc_scout_cobra.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_cobra",
+      "mass": 4800,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.00017223764734808,
+          "x": -2.7330939769745,
+          "z": -1.3357709646225
+        },
+        "max": {
+          "y": 3.1128633022308,
+          "x": 2.9002566337585,
+          "z": 1.4554532766342
+        }
+      },
+      "typeName": "oc_scout_cobra",
+      "displayName": "Scout Cobra Cargo"
+    },
+    {
+      "index": 69,
+      "lods": "oc_scout_hl_dshk.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_hl_dshk",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0021598793100566,
+          "x": -2.8266270160675,
+          "z": -0.88699239492416
+        },
+        "max": {
+          "y": 1.6309742927551,
+          "x": 2.4529595375061,
+          "z": 0.88699239492416
+        }
+      },
+      "typeName": "oc_scout_hl_dshk",
+      "displayName": "Scout HL with DSHK 12.7mm Cargo"
+    },
+    {
+      "index": 70,
+      "lods": "oc_scout_hl_kord.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_hl_kord",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0021598793100566,
+          "x": -2.8266270160675,
+          "z": -0.88699239492416
+        },
+        "max": {
+          "y": 1.6309742927551,
+          "x": 2.4529595375061,
+          "z": 0.88699239492416
+        }
+      },
+      "typeName": "oc_scout_hl_kord",
+      "displayName": "Scout HL with KORD 12.7mm Cargo"
+    },
+    {
+      "index": 71,
+      "lods": "oc_scout_hmmwv.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_hmmwv",
+      "mass": 4600,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0044604353606701,
+          "x": -2.3118028640747,
+          "z": -1.0749744176865
+        },
+        "max": {
+          "y": 2.0282919406891,
+          "x": 2.3396990299225,
+          "z": 1.1289831399918
+        }
+      },
+      "typeName": "oc_scout_hmmwv",
+      "displayName": "Scout HMMWV Cargo"
+    },
+    {
+      "index": 72,
+      "lods": "oc_scout_lc_kord.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_lc_kord",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.012861043214798,
+          "x": -2.8932316303253,
+          "z": -0.88699239492416
+        },
+        "max": {
+          "y": 1.9893474578857,
+          "x": 2.1749014854431,
+          "z": 0.88699239492416
+        }
+      },
+      "typeName": "oc_scout_lc_kord",
+      "displayName": "Scout LC with KORD 12.7mm Cargo"
+    },
+    {
+      "index": 73,
+      "lods": "oc_scout_m8_greyhound_ac.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_m8_greyhound_ac",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.024293744936585,
+          "x": -2.7252073287964,
+          "z": -1.203066110611
+        },
+        "max": {
+          "y": 2.5090591907501,
+          "x": 2.5299386978149,
+          "z": 1.2030761241913
+        }
+      },
+      "typeName": "oc_scout_m8_greyhound_ac",
+      "displayName": "Scout M8 Greyhound AC Cargo"
+    },
+    {
+      "index": 74,
+      "lods": "oc_scout_puma_ac.lods",
+      "boundsValid": true,
+      "shapeName": "oc_scout_puma_ac",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.18448075652122,
+          "x": -3.7906045913696,
+          "z": -2.0305852890015
+        },
+        "max": {
+          "y": 4.0306024551392,
+          "x": 4.6303443908691,
+          "z": 2.0308346748352
+        }
+      },
+      "typeName": "oc_scout_puma_ac",
+      "displayName": "Scout Puma AC Cargo"
+    },
+    {
+      "index": 75,
+      "lods": "oc_sl_flakscheinwerfer_37.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sl_flakscheinwerfer_37",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.0077242371626198,
+          "x": -2.7537088394165,
+          "z": -1.0801221132278
+        },
+        "max": {
+          "y": 2.3122324943542,
+          "x": 4.0412964820862,
+          "z": 1.0801219940186
+        }
+      },
+      "typeName": "oc_sl_flakscheinwerfer_37",
+      "displayName": "SL Flakscheinwerfer 37 Cargo"
+    },
+    {
+      "index": 76,
+      "lods": "oc_spaaa_hl_with_zu23.lods",
+      "boundsValid": true,
+      "shapeName": "oc_spaaa_hl_with_zu23",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0021598793100566,
+          "x": -2.8266270160675,
+          "z": -0.88699239492416
+        },
+        "max": {
+          "y": 1.6309742927551,
+          "x": 2.4529595375061,
+          "z": 0.88699239492416
+        }
+      },
+      "typeName": "oc_spaaa_hl_with_zu23",
+      "displayName": "SPAAA HL with ZU-23 Cargo"
+    },
+    {
+      "index": 77,
+      "lods": "oc_spaaa_lc_with_zu23.lods",
+      "boundsValid": true,
+      "shapeName": "oc_spaaa_lc_with_zu23",
+      "mass": 4500,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.0033805824350566,
+          "x": -2.8266270160675,
+          "z": -0.88699239492416
+        },
+        "max": {
+          "y": 1.6297535896301,
+          "x": 2.4529595375061,
+          "z": 0.88699239492416
+        }
+      },
+      "typeName": "oc_spaaa_lc_with_zu23",
+      "displayName": "SPAAA LC with ZU-23 Cargo"
+    },
+    {
+      "index": 78,
+      "lods": "oc_sph_sd_kfz124_wespe_105mm.lods",
+      "boundsValid": true,
+      "shapeName": "oc_sph_sd_kfz124_wespe_105mm",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.038920700550079,
+          "x": -2.5801782608032,
+          "z": -1.1734856367111
+        },
+        "max": {
+          "y": 2.370968580246,
+          "x": 2.4752879142761,
+          "z": 1.1734489202499
+        }
+      },
+      "typeName": "oc_sph_sd_kfz124_wespe_105mm",
+      "displayName": "SPH Sd.Kfz.124 Wespe 105mm Cargo"
+    },
+    {
+      "index": 79,
+      "lods": "oc_spm_2s9_nona_120mm_m.lods",
+      "boundsValid": true,
+      "shapeName": "oc_spm_2s9_nona_120mm_m",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": 0.019678683951497,
+          "x": -3.0614745616913,
+          "z": -1.2795909643173
+        },
+        "max": {
+          "y": 2.5306193828583,
+          "x": 3.0818545818329,
+          "z": 1.2795910835266
+        }
+      },
+      "typeName": "oc_spm_2s9_nona_120mm_m",
+      "displayName": "SPM 2S9 Nona 120mm M Cargo"
+    },
+    {
+      "index": 81,
+      "lods": "oc_tk_tetrarch.lods",
+      "boundsValid": true,
+      "shapeName": "oc_tk_tetrarch",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.021795373409986,
+          "x": -2.2915070056915,
+          "z": -1.2704091072083
+        },
+        "max": {
+          "y": 2.1079766750336,
+          "x": 2.3204016685486,
+          "z": 1.2704092264175
+        }
+      },
+      "typeName": "oc_tk_tetrarch",
+      "displayName": "Tk Tetrarch Cargo"
+    },
+    {
+      "index": 82,
+      "lods": "oc_tractor_m4_high_speed.lods",
+      "boundsValid": true,
+      "shapeName": "oc_tractor_m4_high_speed",
+      "mass": 5000,
+      "status": "ok",
+      "box": {
+        "min": {
+          "y": -0.034564439207315,
+          "x": -2.7728109359741,
+          "z": -1.7110488414764
+        },
+        "max": {
+          "y": 4.3848352432251,
+          "x": 2.4590175151825,
+          "z": 1.7110488414764
+        }
+      },
+      "typeName": "oc_tractor_m4_high_speed",
+      "displayName": "Tractor M4 High Speed Cargo"
+    }
+  ]
+}

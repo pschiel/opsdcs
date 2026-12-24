@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/nevada/lincoln-county (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/nevada/lincoln-county"
+gain = 2.0

@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "Wiesel2_Ozelot.edm", 50000.000000 },
+    },
+    collision_shell = "oc_ch_ger_wiesel_2_ozelot_vshorad_collision.edm" --"Wiesel2_Ozelot-collision.edm",
+}

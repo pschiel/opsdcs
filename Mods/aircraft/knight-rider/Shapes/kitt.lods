@@ -1,0 +1,5 @@
+model = {
+    lods = {
+        { "kitt.edm", 2000 },
+    },
+}

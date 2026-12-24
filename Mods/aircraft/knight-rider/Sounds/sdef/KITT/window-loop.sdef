@@ -1,0 +1,8 @@
+-- Window motor: loops while the window moves (Systems/Doors.lua). It fades in over the end of window-start, and a
+-- short release keeps stopping it from clicking
+wave = "Effects/KITT/window-loop"
+gain = 1.0
+attack = 0.02
+release = 0.03
+inner_radius = 1
+outer_radius = 15

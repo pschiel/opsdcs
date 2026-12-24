@@ -1,0 +1,41 @@
+-- Minimal Special Options dialog. Based on the installed TF-51D checkbox
+-- layout; the Checkbox suffix maps to optionsDb.lua key "debugParams".
+dialog = {
+    children = {
+        containerPlugin = {
+            children = {
+                nameLabel = {
+                    type = "Static",
+                    params = {
+                        bounds = { x = 57, y = 42, w = 383, h = 18 },
+                        enabled = true, visible = true, text = "$MOD_NAME",
+                    },
+                    skin = { params = { name = "staticOptionsTitleSkin" } },
+                },
+                debugParamsCheckbox = {
+                    type = "CheckBox",
+                    params = {
+                        bounds = { x = 57, y = 85, w = 400, h = 18 },
+                        enabled = true, visible = true, state = false,
+                        tabOrder = 0, text = "$DEBUG_PARAMS",
+                    },
+                    skin = { params = { name = "checkBoxSkin_options" } },
+                },
+            },
+            type = "Panel",
+            params = {
+                bounds = { x = 0, y = 0, w = 974, h = 600 },
+                enabled = true, visible = true, text = "", zindex = 2,
+            },
+            skin = { params = { name = "panelSkin" } },
+        },
+    },
+    type = "Window",
+    params = {
+        bounds = { x = 0, y = 0, w = 1135, h = 851 },
+        enabled = true, visible = true, draggable = true, hasCursor = true,
+        lockFlow = false, modal = false, offscreen = false, resizable = false,
+        text = "Debug Mod Options", zOrder = 0,
+    },
+    skin = { params = { name = "windowSkin" } },
+}

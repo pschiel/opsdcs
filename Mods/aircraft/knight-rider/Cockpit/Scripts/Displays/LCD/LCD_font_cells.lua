@@ -1,0 +1,6 @@
+-- Written by Cockpit/Resources/Fonts/build_segment_fonts.py: per segment font atlas the cells per row and
+-- column, and the character codes of its cells, row by row.
+font_cells = {
+    segment7_font = { grid = 6, codes = { 32, 35, 45, 46, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70, 72, 76, 78, 79, 80, 82, 84, 85, 89, 95 } },
+    segment14_font = { grid = 8, codes = { 32, 34, 35, 36, 37, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 60, 61, 62, 63, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 95 } },
+}

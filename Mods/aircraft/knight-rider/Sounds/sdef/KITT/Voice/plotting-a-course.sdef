@@ -1,0 +1,3 @@
+-- KITT's voice: plotting-a-course (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/plotting-a-course"
+gain = 2.0

@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "cargo_test_visual.edm", 2000.0 },
+    },
+    collision_shell = "cargo_test_collision.edm",
+}

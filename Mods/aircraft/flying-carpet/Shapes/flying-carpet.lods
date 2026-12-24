@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "flying-carpet.edm", 2000 },
+    },
+    -- collision_shell = "ST_LightHouse_COL.edm",
+}

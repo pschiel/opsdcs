@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8192" height="2048" viewBox="89 86 1324 356" preserveAspectRatio="none">
+  <rect x="89" y="86" width="1324" height="356" fill="#1f2328"/>
+  <!-- Rear at left, tractor at right. The sill line rises only at the neck. -->
+  <g fill="#d7b480">
+    <path d="M89 313 H278 L345 366 H1118 L1150 312 H1413 V321 H1155 L1121 370 H343 L274 322 H89 Z"/>
+    <path d="M89 333 H272 L338 382 H1128 L1160 334 H1413 V340 H1164 L1132 385 H336 L269 340 H89 Z"/>
+    <path d="M89 396 H1139 L1169 348 H1413 V350.3 H1170.5 L1140.5 398.2 H89 Z"/>
+    <path d="M99 100 H1393 V349 H1391.5 V101.6 H100.5 V397 H99 Z"/>
+  </g>
+</svg>

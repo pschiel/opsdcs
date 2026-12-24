@@ -1,0 +1,3 @@
+-- KITT's voice: contacts/to-the-northwest (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/contacts/to-the-northwest"
+gain = 2.0

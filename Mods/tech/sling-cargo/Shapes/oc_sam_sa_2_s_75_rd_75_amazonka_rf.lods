@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "RD_75.edm", 2000.0 },
+    },
+    collision_shell = "oc_sam_sa_2_s_75_rd_75_amazonka_rf_collision.edm",
+}

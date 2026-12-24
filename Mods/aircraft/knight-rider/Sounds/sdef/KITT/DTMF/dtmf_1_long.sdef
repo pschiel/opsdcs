@@ -1,0 +1,4 @@
+wave = "Effects/KITT/DTMF/dtmf_1_long"
+gain = 1.5
+inner_radius = 0.5
+outer_radius = 8

@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "2-c9.edm", 2000.0 },
+    },
+    collision_shell = "oc_spm_2s9_nona_120mm_m_collision.edm",
+}

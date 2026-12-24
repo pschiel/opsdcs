@@ -1,0 +1,126 @@
+---@meta
+-------------------------------------------------------------------------------
+--- Schema: aircraft descriptor (add_aircraft), pylons and stores, tasks, guns.
+--- AircraftData fields of this topic; the other topics: aircraft.lua header.
+-------------------------------------------------------------------------------
+
+---@class AircraftData
+--- Weapons and tasks
+---@field laserEquipment? {laserDesignator?: boolean, laserRangefinder?: boolean} laserDesignator = true lets the AI use laser-guided weapons (self-lasing); without it the AI does not release them. laserRangefinder has no effect
+---@field aim_error_level_bombing? number multiplier on the AI random aim error in level bombing; default 1, 0 = no error; visible below skill Excellent
+---@field aim_error_dive_bombing? number same for dive bombing
+---@field aim_error_ground_attack? number same for other ground attacks
+---@field turret_data? {H_Min: number, H_Max: number, V_Min: number, V_Max: number, H_Vel: number, V_Vel: number} helicopter AI gun turret: limits in degrees, slew rates in deg/s; outside the limits the helicopter turns; drives draw args 19 (azimuth / limit) and 20 (elevation / limit), -1..1
+---@field cannon_sight_type? integer helicopters; unknown; 0 on fixed-gun helicopters (Mi-24P, SA342, OH-58D, CH-47F), 2 on turret-gun helicopters with turret_data (Ka-50, AH-64D)
+---@field six_o_clock_distance? number m; unknown; MiG-29 only
+---@field six_o_clock_conv_speed? number unknown; MiG-29 only
+---@field six_o_clock_error_angle? number deg; unknown; MiG-29 only
+---@field fire_rate? integer no effect
+---@field Cannon? string no effect
+---@field AmmoWeight? number no effect: add_aircraft overwrites it with the Guns ammunition mass; ME maximum gun-ammo mass
+---@field WeightLossForCivil? number kg; ME payload panel only: with the unit "Civil" checkbox, ME empty weight = EmptyWeight - WeightLossForCivil
+---@field HardpointRacks_Edit? boolean true shows the ME payload "hardpoint racks" checkbox (unit hardpoint_racks, default true)
+---@field HardpointRacksArg? integer exterior draw arg set to 1 when the unit has hardpoint_racks = false, 0 with racks; also in the ME preview
+---@field HardpointRacksWeight? number kg subtracted from empty mass when the unit has hardpoint_racks = false (runtime and ME)
+---@field Pylons? AircraftPylon[] weapon/loadout stations returned by pylon(...)
+---@field pylons_enumeration? integer[] unknown; station order, symmetric outside-in pairs in A-10A/J-11A ({1, 11, 2, 10, ...})
+---@field Tasks? AircraftTask[] supported mission roles returned by aircraft_task(...); aircraft_task(Airborne) (36) is dropped at registration
+---@field DefaultTask? AircraftTask default mission role, normally one of Tasks
+--- Guns
+---@field Guns? AircraftGunMount[] installed gun mounts; nil or an empty table denotes no gun; gun sounds per type: dcs-sound references/aircraft-builtin-sounds.md "Guns"
+---@field ammo_type_default? integer one-based default index into ammo_type
+---@field ammo_type? string[] localized Mission Editor gun-ammunition mix labels
+
+---@class AircraftLoadoutRule
+---@field station integer pylon number
+---@field loadout? string[] store CLSIDs
+
+---@class AircraftPylonConnectorData
+---@field FiZ? number deg; store pitch on the pylon, positive = nose up
+---@field FiX? number deg; store roll on the pylon about the attachment point, positive = store top to the right (FA-18C +/-52)
+---@field FiY? number deg; store yaw on the pylon, positive = nose left
+---@field eject_dir? AircraftVec3 unknown; FA-18C {0, -0.9085, +/-0.4179}
+---@field replace_deprecated_loadout_with? table<string, string> # {[old CLSID] = new CLSID}: on mission load the ME replaces a saved store CLSID on this station
+---@field connector? string aircraft model connector name
+---@field use_full_connector_position? boolean connector-position setting in installed aircraft
+---@field arg? integer station draw argument in installed aircraft
+---@field arg_value? number initial/selected draw-argument value in installed aircraft
+---@field arg_val? number no effect; misspelling of arg_value (F-100D)
+---@field droppable_shape? string jettisoned pylon shape in installed aircraft
+---@field DisplayName? string station label in some installed aircraft
+
+---@class AircraftPylonLauncher
+---@field CLSID string allowed loadout identifier
+---@field connector? string per-store connector override in installed aircraft
+---@field arg_value? number per-store argument value in installed aircraft
+---@field required? AircraftLoadoutRule[] ME: placing this store loads rule.loadout[1] on rule.station unless that station already carries one of rule.loadout; removing it clears those stations (paired stores)
+---@field forbidden? AircraftLoadoutRule[] ME: placing this store removes the store on rule.station when it is in rule.loadout (any store when loadout is nil)
+---@field Cx_gain? number multiplier on this store's drag on this aircraft; default 1, 0 = no store drag
+---@field Cx_gain_empty? number rack loadouts: multiplier on the rack's own drag; default 1 (F-16C TER-9A + 3x Mk-82: 0.625)
+---@field Cx_gain_item? number rack loadouts: multiplier on the drag of the stores on the rack; default 1 (F-16C TER-9A + 3x Mk-82: 2.813)
+---@field add_mass? number kg; Mission Editor payload weight only: added while this store is on this station (rack or adapter mass); negative on "<CLEAN>" removes the pylon's own mass (F-16C -51.3)
+---@field attach_point_position? AircraftVec3 # {forward, up, right} m: store offset from the pylon attachment point (F-5E LAU-3 {0.05, 0, 0})
+---@field arg_increment? number unknown; M-2000C smoke pods -0.1
+---@field attach_point_oriented? boolean no effect on a single store on the pylon; unknown for multi-store Elements (WWII slipper tanks, Weapons.lua)
+
+---@class AircraftPylon: AircraftPylonConnectorData
+---@field Number integer station number, from pylon(index, ...)
+---@field Type number weapon-start/launch mode, from the second argument
+---@field X number aircraft-space X coordinate
+---@field Y number aircraft-space Y coordinate
+---@field Z number aircraft-space Z coordinate
+---@field Order number eighth argument when supplied; otherwise defaults to Number
+---@field Launchers? AircraftPylonLauncher[] seventh-argument store list; omitted when nil
+
+--- Gun mounts: Guns = { gun_mount(...), ... }
+---@class AircraftGunTurret
+---@field name string turret id; SlaveGun mounts follow the turret with this name
+---@field H_Arg? integer exterior draw arg for turret azimuth
+---@field V_Arg? integer exterior draw arg for gun elevation
+---@field H_Min? number deg
+---@field H_Max? number deg
+---@field V_Min? number deg
+---@field V_Max? number deg
+---@field H_Vel? number deg/s
+---@field V_Vel? number deg/s
+---@field SecondGun? integer Guns index of a second mount moved by this turret (A-20G top turret)
+---@field SlaveGun? boolean true on that second mount; it follows the turret named by name
+---@field crewMemberInCommandIdx? integer crew_members seat that operates the turret
+
+---@class AircraftGunSupply
+---@field count? integer rounds; gun_mount ammo_override {count = n} sets it
+---@field mixes? integer[][] belt mixes: indices into shells, one list per selectable mix (ammo_type)
+---@field shells? string[] shell names
+---@field type? string # "wAmmoSupplyDual": two ammo boxes, count1/count2, shell1/shell2, second_box_offset (Ka-50)
+
+---@class AircraftGunData
+---@field rates? number[] rounds per minute, one entry per selectable rate
+---@field max_burst_length? integer rounds per burst
+---@field recoil_coeff? number
+---@field impulse_vec_rot? {x?: number, y?: number, z?: number} rad; rotation of the recoil impulse (muzzle-brake geometry); default 0
+---@field barrel_circular_error? number added to the gun's dispersion; stock 0-0.0004
+---@field trigger? table default {name = "GunTrigger"}; gun_mount trigger_override replaces it
+---@field barrels_count? integer no effect
+
+---@class AircraftGunMount
+---@field muzzle_pos_connector? string EDM connector of the muzzle; gun_mount default "Gun_point"
+---@field muzzle_pos? AircraftVec3 # {forward, up, right} m; gun_mount default {3.11, -1.2, 0}
+---@field azimuth_initial? number deg, positive = left (toe-in: Spitfire +/-26/60, P-51D +/-0.3); default 0
+---@field elevation_initial? number deg, positive = up; default 0
+---@field aft_gun_mount? boolean rear-firing mount; default false
+---@field supply_position? AircraftVec3 # {forward, up, right} m, ammo box; default {0, 0, 0}
+---@field ejector_pos_connector? string EDM connector where spent cases leave
+---@field ejector_pos? AircraftVec3 m, used without ejector_pos_connector; default {-0.5, -0.5, 0}
+---@field ejector_dir? AircraftVec3 # {forward, up, right} spent-case direction and speed; default {-2, -5, 0}
+---@field drop_cartridge? integer spent-case model: 0 none (default), 203 30 mm, 204 .50 cal
+---@field effective_fire_distance? number m; stock 400-3700
+---@field max_burst_length? integer gun_mount copies it into gun.max_burst_length
+---@field effects? table[] list of fire_effect(...), smoke_effect(), gatling_effect(...), recoil_effect(...), shells_movement_effect(...), heat_effect(...) or {name = "...Effect", ...}; default {fire_effect(350), smoke_effect()}
+---@field supply? AircraftGunSupply
+---@field gun? AircraftGunData
+---@field turret? AircraftGunTurret movable turret gun (ED WWII bombers, Lancaster)
+---@field short_name? string default: template name
+---@field display_name? string default: short_name
+---@field effect_arg_number? integer no effect; set the fire-effect arg in effects (fire_effect(arg))
+---@field smoke_dir? AircraftVec3 no effect
+---@field gas_deflector? table no effect

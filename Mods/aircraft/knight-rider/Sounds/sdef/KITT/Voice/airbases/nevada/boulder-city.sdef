@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/nevada/boulder-city (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/nevada/boulder-city"
+gain = 2.0

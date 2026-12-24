@@ -1,0 +1,5 @@
+-- SKI MODE, outside: once at its start (Sounds/Sounders/Aircraft/Planes/KITT.lua). Inside: ski-mode-cockpit.sdef
+wave = "Effects/KITT/ski-mode"
+gain = 4.0
+inner_radius = 5
+outer_radius = 300

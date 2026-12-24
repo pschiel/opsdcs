@@ -1,0 +1,1430 @@
+{
+ "objects": {
+  "Back_Glass": [
+   "Glass"
+  ],
+  "Back_Glass_Plastic": [
+   "BackLight_Grid"
+  ],
+  "Back_Light_Body": [
+   "CarPaint_Black"
+  ],
+  "Back_Light_Flasher": [
+   "Back_Light_Flasher"
+  ],
+  "Back_Light_Glass": [
+   "Glass_Tinted_Black"
+  ],
+  "Back_Light_Grid": [
+   "BackLight_Grid"
+  ],
+  "Back_Light_Lamp": [
+   "Dash_Red"
+  ],
+  "Back_Light_Plastic": [
+   "BackLight_Grid"
+  ],
+  "Back_Seat": [
+   "Seats"
+  ],
+  "Black_Glass": [
+   "BackLight_Grid"
+  ],
+  "Body": [
+   "CarPaint_Black"
+  ],
+  "Body_Air": [
+   "CarPaint_Black"
+  ],
+  "Body_Hood": [
+   "CarPaint_Black"
+  ],
+  "Body_TailBoard": [
+   "CarPaint_Black"
+  ],
+  "Body_Trim": [
+   "CarPaint_Black"
+  ],
+  "Body_Wing": [
+   "CarPaint_Black"
+  ],
+  "Bottom": [
+   "Bottom"
+  ],
+  "Coding_Spacemap": [
+   "Console_Panel"
+  ],
+  "Console_Center": [
+   "Dashboard"
+  ],
+  "Console_Center_Buttons": [
+   "Console_Panel"
+  ],
+  "Console_Center_Plastic": [
+   "Console_Panel"
+  ],
+  "Console_Roof": [
+   "Console_Panel"
+  ],
+  "Console_Roof_Buttons": [
+   "Console_Panel"
+  ],
+  "Console_Roof_Sub": [
+   "Console_Panel"
+  ],
+  "Dash_Air": [
+   "Dashboard"
+  ],
+  "Dash_Panel": [
+   "Dash_Panel"
+  ],
+  "Dash_Panel_Button": [
+   "Dash_Panel"
+  ],
+  "Dash_Panel_Lights": [
+   "Dash_Panel"
+  ],
+  "Dash_Power_Light": [
+   "Dash_Panel"
+  ],
+  "Dash_Speaker": [
+   "Dashboard"
+  ],
+  "Dashboard": [
+   "Dashboard"
+  ],
+  "Dashboard_Grille": [
+   "Dashboard"
+  ],
+  "Disk_FL": [
+   "Diisk"
+  ],
+  "Disk_FR": [
+   "Diisk"
+  ],
+  "Disk_RL": [
+   "Diisk"
+  ],
+  "Disk_RR": [
+   "Diisk"
+  ],
+  "Door_Air_Plastic": [
+   "Plastic"
+  ],
+  "Door_Body_FL": [
+   "CarPaint_Black"
+  ],
+  "Door_Body_FR": [
+   "CarPaint_Black"
+  ],
+  "Door_Body_Sub": [
+   "CarPaint_Black"
+  ],
+  "Door_Body_Sub_FL": [
+   "CarPaint_Black"
+  ],
+  "Door_Body_Sub_FR": [
+   "CarPaint_Black"
+  ],
+  "Door_Bottom_Plastic": [
+   "Door_Bottom_Plastic"
+  ],
+  "Door_Center_FL": [
+   "Seats"
+  ],
+  "Door_Center_FR": [
+   "Seats"
+  ],
+  "Door_Crew_FR": [
+   "CarPaint_Black"
+  ],
+  "Door_Crew_FR001": [
+   "CarPaint_Black"
+  ],
+  "Door_Glass_FL": [
+   "Glass"
+  ],
+  "Door_Glass_FR": [
+   "Glass"
+  ],
+  "Door_Handle_FR": [
+   "Dashboard"
+  ],
+  "Door_Leather_FR": [
+   "Dashboard"
+  ],
+  "Door_Lock_FL": [
+   "CarPaint_Black"
+  ],
+  "Door_Lock_FR": [
+   "CarPaint_Black"
+  ],
+  "Door_Lock_Metal": [
+   "Metal_Rim"
+  ],
+  "Door_Mirror_FL": [
+   "Mirror_Realistic"
+  ],
+  "Door_Mirror_FR": [
+   "Mirror_Realistic"
+  ],
+  "Door_Plastic_L": [
+   "Plastic"
+  ],
+  "Door_Plastic_R": [
+   "Plastic"
+  ],
+  "Door_Sub_FL": [
+   "CarPaint_Black"
+  ],
+  "Door_Sub_FR": [
+   "CarPaint_Black"
+  ],
+  "Exhaust": [
+   "Exthaus_Metal",
+   "Exthaus_Black"
+  ],
+  "Front_Bumper": [
+   "CarPaint_Black"
+  ],
+  "Front_Bumper_Sub": [
+   "CarPaint_Black"
+  ],
+  "Front_Glass": [
+   "Glass"
+  ],
+  "Front_Seat": [
+   "Seats"
+  ],
+  "Gas_Pedal": [
+   "Pedals"
+  ],
+  "Gear": [
+   "Gear"
+  ],
+  "HeadLight_Chrome_L": [
+   "Light_Chrome"
+  ],
+  "Headlight_Body_L": [
+   "CarPaint_Black"
+  ],
+  "Headlight_Body_R": [
+   "CarPaint_Black"
+  ],
+  "Headlight_Chrome_R": [
+   "Light_Chrome"
+  ],
+  "Headlight_Glass_L": [
+   "Light_Glass"
+  ],
+  "Headlight_Glass_R": [
+   "Light_Glass"
+  ],
+  "Headlight_Three_Chrome": [
+   "Light_Chrome"
+  ],
+  "Headlight_Three_Glass": [
+   "Light_Glass"
+  ],
+  "Headlight_Three_Glass_Sub": [
+   "Glass"
+  ],
+  "Headlight_Three_Grid": [
+   "CarPaint_Black"
+  ],
+  "INT_Door_Bottom": [
+   "INT_Door_Bottom_Suet",
+   "INT_Door_Bottom_Black"
+  ],
+  "INT_Door_Top": [
+   "Plastic"
+  ],
+  "INT_Screen": [
+   "Dash_Panel"
+  ],
+  "Int_Bottom": [
+   "Seats"
+  ],
+  "Int_Roof": [
+   "INT_Roof_Roof",
+   "INT_Roof_Leather"
+  ],
+  "Kitt_Chrome": [
+   "Kitt_Scanner"
+  ],
+  "Kitt_Chrome_Sub": [
+   "Kitt_Scanner"
+  ],
+  "Kitt_Glass": [
+   "Dash_Red"
+  ],
+  "Kitt_Res_Glass": [
+   "Glass_Red"
+  ],
+  "Kitt_Voice": [
+   "Panel_ON"
+  ],
+  "Kitt_Voice_Button_1": [
+   "Dash_Panel"
+  ],
+  "Kitt_Voice_Button_2": [
+   "Dash_Panel"
+  ],
+  "Kitt_Voice_Glass": [
+   "Dash_Red_Glass"
+  ],
+  "Kitt_Voice_Plastic": [
+   "Dashboard"
+  ],
+  "Knight_Plate": [
+   "Plate"
+  ],
+  "Light_Blinker": [
+   "Light_Blinker"
+  ],
+  "Mirror_Body_FL": [
+   "CarPaint_Black"
+  ],
+  "Mirror_Body_FR": [
+   "CarPaint_Black"
+  ],
+  "Rear_Bumper": [
+   "CarPaint_Black"
+  ],
+  "Rim_Cover_FL": [
+   "CarPaint_Black"
+  ],
+  "Rim_Cover_FR": [
+   "CarPaint_Black"
+  ],
+  "Rim_Cover_RL": [
+   "CarPaint_Black"
+  ],
+  "Rim_Cover_RR": [
+   "CarPaint_Black"
+  ],
+  "Rim_FL": [
+   "Metal_Rim"
+  ],
+  "Rim_FR": [
+   "Metal_Rim"
+  ],
+  "Rim_RL": [
+   "Metal_Rim"
+  ],
+  "Rim_RR": [
+   "Metal_Rim"
+  ],
+  "Seat_Bottom": [
+   "Gear"
+  ],
+  "Steer": [
+   "Dashboard"
+  ],
+  "Steer_Bottom": [
+   "Dashboard"
+  ],
+  "Steer_Logo": [
+   "Dash_Panel"
+  ],
+  "Steer_Panel_Buttons": [
+   "Dash_Panel"
+  ],
+  "Steer_Panel_Lights": [
+   "Dash_Panel"
+  ],
+  "TailBoard_Suspension": [
+   "Door_Bottom_Plastic"
+  ],
+  "Tire_FL": [
+   "Tires_Blend_Sidewall",
+   "Tires_Blend_Thread"
+  ],
+  "Tire_FR": [
+   "Tires_Blend_Sidewall",
+   "Tires_Blend_Thread"
+  ],
+  "Tire_RL": [
+   "Tires_Blend_Sidewall",
+   "Tires_Blend_Thread"
+  ],
+  "Tire_RR": [
+   "Tires_Blend_Sidewall",
+   "Tires_Blend_Thread"
+  ],
+  "Wiper_L": [
+   "CarPaint_Black"
+  ],
+  "Wiper_Plastic_L": [
+   "Plastic"
+  ],
+  "Wiper_Plastic_R": [
+   "Plastic"
+  ],
+  "Wiper_R": [
+   "CarPaint_Black"
+  ]
+ },
+ "not_vray": {
+  "Door_Handle_FL": "Standard Int_Plastic",
+  "Door_Leather_FL": "Standard Int_Plastic",
+  "Headlight_Three_Plastic": "Standard Light_Plastic",
+  "Plate_Light": "VRayLightMtl Head_Light"
+ },
+ "materials": {
+  "BackLight_Grid": {
+   "diffuse": [
+    0.0039,
+    0.0039,
+    0.0039
+   ],
+   "reflection": [
+    0.8157,
+    0.8157,
+    0.8157
+   ],
+   "glossiness": 0.98,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Back_Light_Flasher": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "glossiness": 0.9,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.1451,
+    0.1451,
+    0.1451
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Back_Light_Flasher_Diffuse.png",
+    "amount": 100.0
+   }
+  },
+  "Bottom": {
+   "diffuse": [
+    0.0039,
+    0.0039,
+    0.0039
+   ],
+   "reflection": [
+    0.0196,
+    0.0196,
+    0.0196
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "CarPaint_Black": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    0.0314,
+    0.0314,
+    0.0314
+   ],
+   "glossiness": 0.5,
+   "fresnel": 1,
+   "reflection_ior": 10.0,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.85,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Console_Panel": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0471,
+    0.0471,
+    0.0471
+   ],
+   "glossiness": 0.7,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Consol_Roof_Diffuse.png",
+    "amount": 100.0
+   }
+  },
+  "Dash_Panel": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0667,
+    0.0667,
+    0.0667
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Dash_ON_Diffuse.png",
+    "amount": 100.0
+   }
+  },
+  "Dash_Red": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    0.8275,
+    0.5294,
+    0.3804
+   ],
+   "glossiness": 0.95,
+   "fresnel": 1,
+   "reflection_ior": 1.5,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.4,
+    0.0392,
+    0.0392
+   ],
+   "refraction_ior": 1.5,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Dash_Red_Glass": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    0.8275,
+    0.5294,
+    0.3804
+   ],
+   "glossiness": 0.95,
+   "fresnel": 1,
+   "reflection_ior": 2.6,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.1255,
+    0.0549,
+    0.051
+   ],
+   "refraction_ior": 1.5,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Dashboard": {
+   "diffuse": [
+    0.0039,
+    0.0039,
+    0.0039
+   ],
+   "reflection": [
+    0.8667,
+    0.8667,
+    0.8667
+   ],
+   "glossiness": 0.55,
+   "fresnel": 1,
+   "reflection_ior": 1.5,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Diisk": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0588,
+    0.0588,
+    0.0588
+   ],
+   "glossiness": 0.7,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Rotor.jpg",
+    "amount": 100.0
+   },
+   "bump_map": {
+    "kind": "VRayNormalMap",
+    "file": "Rotor_NM.jpg",
+    "amount": 30.0
+   }
+  },
+  "Door_Bottom_Plastic": {
+   "diffuse": [
+    0.4353,
+    0.251,
+    0.051
+   ],
+   "reflection": [
+    0.0706,
+    0.0706,
+    0.0706
+   ],
+   "glossiness": 0.7,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Exthaus_Black": {
+   "diffuse": [
+    0.0118,
+    0.0118,
+    0.0118
+   ],
+   "reflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Exthaus_Metal": {
+   "diffuse": [
+    0.7059,
+    0.7059,
+    0.7059
+   ],
+   "reflection": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "glossiness": 0.05,
+   "fresnel": 1,
+   "reflection_ior": 1.03,
+   "lock_ior": 0,
+   "metalness": 1.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 1,
+   "diffuse_map": {
+    "kind": "Falloff",
+    "colors": [
+     [
+      0.1294,
+      0.2627,
+      0.2039
+     ],
+     [
+      0.6314,
+      0.2392,
+      0.4667
+     ]
+    ],
+    "amount": 100.0
+   }
+  },
+  "Gear": {
+   "diffuse": [
+    0.098,
+    0.0863,
+    0.0784
+   ],
+   "reflection": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "glossiness": 0.7,
+   "fresnel": 1,
+   "reflection_ior": 1.002,
+   "lock_ior": 0,
+   "metalness": 1.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 1
+  },
+  "Glass": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    0.8157,
+    0.8157,
+    0.8157
+   ],
+   "glossiness": 0.98,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.949,
+    0.949,
+    0.949
+   ],
+   "refraction_ior": 1.53,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Glass_Red": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    0.8275,
+    0.5294,
+    0.3804
+   ],
+   "glossiness": 0.95,
+   "fresnel": 1,
+   "reflection_ior": 2.6,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.1255,
+    0.0549,
+    0.051
+   ],
+   "refraction_ior": 1.5,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Glass_Tinted_Black": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    0.8157,
+    0.8157,
+    0.8157
+   ],
+   "glossiness": 0.95,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.8863,
+    0.8941,
+    0.9059
+   ],
+   "refraction_ior": 1.5,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "INT_Door_Bottom_Black": {
+   "diffuse": [
+    0.0314,
+    0.0314,
+    0.0314
+   ],
+   "reflection": [
+    0.0706,
+    0.0706,
+    0.0706
+   ],
+   "glossiness": 0.7,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "INT_Door_Bottom_Suet": {
+   "diffuse": [
+    0.4353,
+    0.251,
+    0.051
+   ],
+   "reflection": [
+    0.0706,
+    0.0706,
+    0.0706
+   ],
+   "glossiness": 0.7,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "INT_Roof_Leather": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0392,
+    0.0392,
+    0.0392
+   ],
+   "glossiness": 0.7,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Leather_Diffuse.png",
+    "amount": 100.0
+   },
+   "bump_map": {
+    "kind": "VRayNormalMap",
+    "file": "Leather_Normal.png",
+    "amount": 30.0
+   },
+   "diffuse_roughness_map": {
+    "kind": "VRayBitmap",
+    "file": "Leather_Roughness.png",
+    "amount": 100.0
+   }
+  },
+  "INT_Roof_Roof": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Roof_Diffuse.png",
+    "amount": 100.0
+   },
+   "bump_map": {
+    "kind": "VRayNormalMap",
+    "file": "Roof_Normal.png",
+    "amount": 30.0
+   },
+   "diffuse_roughness_map": {
+    "kind": "VRayBitmap",
+    "file": "Roof_Roughness.png",
+    "amount": 100.0
+   }
+  },
+  "Kitt_Scanner": {
+   "diffuse": [
+    0.1137,
+    0.0039,
+    0.0118
+   ],
+   "reflection": [
+    0.3098,
+    0.0118,
+    0.0078
+   ],
+   "glossiness": 0.5,
+   "fresnel": 1,
+   "reflection_ior": 10.0,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.85,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Light_Blinker": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Light_Blinker_Diffuse1.png",
+    "amount": 100.0
+   },
+   "bump_map": {
+    "kind": "VRayNormalMap",
+    "file": "Lights_NM.jpg",
+    "amount": 30.0
+   }
+  },
+  "Light_Chrome": {
+   "diffuse": [
+    0.1725,
+    0.1725,
+    0.1725
+   ],
+   "reflection": [
+    0.4549,
+    0.4549,
+    0.4549
+   ],
+   "glossiness": 0.5,
+   "fresnel": 1,
+   "reflection_ior": 10.0,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.85,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Light_Glass": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Lights_Glass_Diffuse.png",
+    "amount": 100.0
+   },
+   "bump_map": {
+    "kind": "VRayNormalMap",
+    "file": "Lights_NM.jpg",
+    "amount": 30.0
+   }
+  },
+  "Metal_Rim": {
+   "diffuse": [
+    0.6314,
+    0.6314,
+    0.6314
+   ],
+   "reflection": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "glossiness": 0.02,
+   "fresnel": 1,
+   "reflection_ior": 1.002,
+   "lock_ior": 0,
+   "metalness": 1.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 1
+  },
+  "Mirror_Realistic": {
+   "diffuse": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reflection": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "glossiness": 1.0,
+   "fresnel": 0,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Panel_ON": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0667,
+    0.0667,
+    0.0667
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Dashboard_ON.jpg",
+    "amount": 100.0
+   }
+  },
+  "Pedals": {
+   "diffuse": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "reflection": [
+    0.0706,
+    0.0706,
+    0.0706
+   ],
+   "glossiness": 0.6,
+   "fresnel": 1,
+   "reflection_ior": 1.52,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Pedals_Diffuse.png",
+    "amount": 100.0
+   },
+   "bump_map": {
+    "kind": "VRayNormalMap",
+    "file": "Pedals_Normal.png",
+    "amount": 30.0
+   },
+   "diffuse_roughness_map": {
+    "kind": "VRayBitmap",
+    "file": "Pedals_Roughness.png",
+    "amount": 100.0
+   }
+  },
+  "Plastic": {
+   "diffuse": [
+    0.0039,
+    0.0039,
+    0.0039
+   ],
+   "reflection": [
+    0.8667,
+    0.8667,
+    0.8667
+   ],
+   "glossiness": 0.55,
+   "fresnel": 1,
+   "reflection_ior": 1.5,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  },
+  "Plate": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "knight_plate.png",
+    "amount": 100.0
+   }
+  },
+  "Seats": {
+   "diffuse": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "reflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "glossiness": 1.0,
+   "fresnel": 1,
+   "reflection_ior": 1.6,
+   "lock_ior": 1,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "diffuse_map": {
+    "kind": "VRayBitmap",
+    "file": "Seats_Diffuse.png",
+    "amount": 100.0
+   },
+   "bump_map": {
+    "kind": "VRayNormalMap",
+    "file": "Seats_Normal.png",
+    "amount": 30.0
+   },
+   "diffuse_roughness_map": {
+    "kind": "VRayBitmap",
+    "file": "Seats_Roughness.png",
+    "amount": 100.0
+   }
+  },
+  "Tires_Blend_Sidewall": {
+   "diffuse": [
+    0.0039,
+    0.0039,
+    0.0039
+   ],
+   "reflection": [
+    0.0314,
+    0.0314,
+    0.0314
+   ],
+   "glossiness": 0.55,
+   "fresnel": 0,
+   "reflection_ior": 1.52,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.52,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0,
+   "bump_map": {
+    "kind": "VRayBitmap",
+    "file": "XNA_Sidewall.png",
+    "amount": 30.0
+   }
+  },
+  "Tires_Blend_Thread": {
+   "diffuse": [
+    0.0157,
+    0.0157,
+    0.0157
+   ],
+   "reflection": [
+    0.0235,
+    0.0235,
+    0.0235
+   ],
+   "glossiness": 0.55,
+   "fresnel": 0,
+   "reflection_ior": 1.52,
+   "lock_ior": 0,
+   "metalness": 0.0,
+   "refraction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "refraction_ior": 1.6,
+   "coat_amount": 0.0,
+   "coat_glossiness": 1.0,
+   "coat_ior": 1.6,
+   "use_roughness": 0
+  }
+ }
+}

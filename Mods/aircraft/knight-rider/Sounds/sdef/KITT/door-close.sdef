@@ -1,0 +1,5 @@
+-- Door closing, as long as the door closes (Systems/Doors.lua)
+wave = "Effects/KITT/door-close"
+gain = 1.0
+inner_radius = 2
+outer_radius = 40

@@ -1,0 +1,4 @@
+wave = "Effects/DebugMod/FrontRotary"
+gain = 1.8
+inner_radius = 1
+outer_radius = 12

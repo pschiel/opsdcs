@@ -1,0 +1,5 @@
+-- KITT's voice: "I am the voice of Knight Industries Two Thousand..."
+wave = "Effects/KITT/i-am-kitt"
+gain = 1.0
+inner_radius = 3
+outer_radius = 60

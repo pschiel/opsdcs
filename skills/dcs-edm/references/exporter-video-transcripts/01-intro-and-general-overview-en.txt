@@ -1,0 +1,194 @@
+DCS Blender Exporter Part I: Intro and General Overview - ENG
+Video: https://www.youtube.com/watch?v=_Wf0bWwUn-A
+Playlist: https://www.youtube.com/playlist?list=PLghf-HEzcSh24-_kaBd4HL8zgdeslm7Jo
+Transcript: English (auto-generated) (en)
+Timestamps are video offsets. Subtitle text is unedited.
+
+[00:00:00] Hi, this is part one of the EDM export
+[00:00:03] guide for Blender installation, setup,
+[00:00:06] scene requirements, and a quick overview
+[00:00:08] of the add-on's main features.
+[00:00:13] Let's start with Blender version. The
+[00:00:15] exporter only supports LTS versions.
+[00:00:18] These are versions 4.2 and 4.5.
+[00:00:22] Stable operation on other versions is
+[00:00:25] not guaranteed.
+[00:00:27] Add-on installation. Download the
+[00:00:29] archive from the FTP
+[00:00:31] or from the official site. You'll get a
+[00:00:34] zip file with its version shown in the
+[00:00:36] file name. Installation is standard. Go
+[00:00:39] to edit, then preferences. Open the
+[00:00:42] add-ons tab. Click install from disk and
+[00:00:46] select the downloaded zip.
+[00:00:49] After installation, you must make sure
+[00:00:51] it's enabled. Type EDM in the search bar
+[00:00:55] and check that the add-on is active.
+[00:00:57] Okay, done. Let's take a look at the
+[00:00:59] add-on settings window. In the
+[00:01:02] executable path field, you can specify
+[00:01:04] the path to model viewer and enable the
+[00:01:07] run viewer after model export checkbox.
+[00:01:10] This enables the automatic launch of the
+[00:01:11] model viewer after export. It's
+[00:01:14] optional.
+[00:01:15] Also, before starting, be sure to check
+[00:01:17] out the learning demo scenes.
+[00:01:20] The open learning demo button opens a
+[00:01:22] folder with examples.
+[00:01:24] Inside are ready to use blend files that
+[00:01:27] show how to build scenes, set up
+[00:01:30] materials, animations, and more. For
+[00:01:33] example, one scene might show how to
+[00:01:35] export a vehicle,
+[00:01:38] while another will show how to work with
+[00:01:39] bones. The demos cover all key exporter
+[00:01:43] functions and are highly recommended to
+[00:01:45] study alongside this tutorial.
+[00:01:48] Additionally, it's recommended to enable
+[00:01:50] the Wrangler add-on right away. It's
+[00:01:53] built into Blender and just needs to be
+[00:01:55] turned on. Wrangler greatly simplifies
+[00:01:57] and speeds up working with material
+[00:02:00] nodes. It's well worth learning the main
+[00:02:02] hotkeys. Another thing before we begin,
+[00:02:05] go to the animation tab and set default
+[00:02:07] interpolation to linear. This setting
+[00:02:10] ensures correct animation playback. In
+[00:02:13] the render tab, set the render engine to
+[00:02:16] EV and done. By the way, for Blender
+[00:02:20] beginners, I'd recommend saving your
+[00:02:22] changes to the startup scene.
+[00:02:25] After adjusting the layout and windows
+[00:02:28] to your convenience, go to file,
+[00:02:31] defaults, and save startup file. This
+[00:02:34] scene will now load every time Blender
+[00:02:36] starts, and you won't need to redo
+[00:02:38] everything.
+[00:02:39] After installing the exporter, a new EDM
+[00:02:42] export tab will appear in the 3D
+[00:02:44] viewports N panel open with the N key.
+[00:02:48] This is the main exporter tool. Let's go
+[00:02:50] through its functions step by step. The
+[00:02:53] first button is fast EDM export, which
+[00:02:56] means quick export. By default, it saves
+[00:02:59] the EDM file next to the blend file or
+[00:03:02] to the path specified in the settings. A
+[00:03:05] simple manual export works through file
+[00:03:08] export EDM.
+[00:03:10] Set argument lets you choose a specific
+[00:03:13] animation argument to display. Select
+[00:03:16] the animation argument you want to show.
+[00:03:18] You can enter the number using the mouse
+[00:03:20] or type it in with the keyboard, then
+[00:03:22] press the set argument button. It
+[00:03:25] activates only the selected animation
+[00:03:27] argument, turning off all the others.
+[00:03:30] For example, in this case, argument one
+[00:03:32] is the gun elevation animation and
+[00:03:34] argument zero is its rotation. Mute all
+[00:03:37] and unmute all disable or enable all
+[00:03:40] animations of visible objects. Mute all
+[00:03:43] turns everything off. Unmute turns
+[00:03:45] everything back on. Animations can also
+[00:03:48] be toggled individually via checkboxes.
+[00:03:52] Reset
+[00:03:55] resets the animation to the middle frame
+[00:03:57] and sets the start to frame zero and end
+[00:04:00] to frame 200. So frame 100 is the zero
+[00:04:04] position of the argument. Click this
+[00:04:06] before starting your animation work.
+[00:04:09] Update materials updates all materials
+[00:04:12] in the scene to the current version
+[00:04:15] compatible with the exporter. Since the
+[00:04:17] add-on is constantly evolving, new
+[00:04:20] material versions are released
+[00:04:22] regularly.
+[00:04:24] The version number is shown at the
+[00:04:25] bottom of the material. If outdated
+[00:04:28] materials are used, an error message
+[00:04:30] will appear during export.
+[00:04:33] If it does, just click the button.
+[00:04:37] Next, when selecting an object, the EDM
+[00:04:40] menu shows a context menu with
+[00:04:42] parameters. First is visibility. This
+[00:04:45] controls object visibility in game. The
+[00:04:48] checkbox on means the object is visible.
+[00:04:50] With checkbox off, the object disappears
+[00:04:53] along with its child objects. This
+[00:04:56] function can be animated, but we'll go
+[00:04:57] over that in more detail later.
+[00:05:00] Object type sets the type of the objects
+[00:05:03] function in the game. By default, it's
+[00:05:05] unknown, which is used for geometry and
+[00:05:08] helper objects, empties or dummies.
+[00:05:12] Other types like user, bounding box,
+[00:05:16] connectors, and others will be covered
+[00:05:18] in later parts.
+[00:05:20] Changing the object type also changes
+[00:05:22] its available settings. Next, two-sided
+[00:05:26] object enables rendering from both
+[00:05:28] sides.
+[00:05:30] Then comes the list of arguments for the
+[00:05:32] selected object.
+[00:05:35] First is the damage argument.
+[00:05:38] Just enter a number.
+[00:05:40] Others include animation arguments like
+[00:05:43] changing base color or emissive color in
+[00:05:45] the material.
+[00:05:47] Just create the animation for the
+[00:05:49] required function and enter its argument
+[00:05:52] here.
+[00:05:53] These will be covered in later parts.
+[00:05:57] General scene requirements.
+[00:05:59] File names, materials, and textures must
+[00:06:02] use only Latin characters.
+[00:06:05] Spaces should be replaced with
+[00:06:07] underscores. All materials in the scene
+[00:06:10] must have specific names that include
+[00:06:12] the model name.
+[00:06:14] For example, for the KS19 gun, the
+[00:06:17] material for the main part is called
+[00:06:19] KS19_body.
+[00:06:22] Key objects in the scene should also
+[00:06:24] have proper names. Gun, barrel, body,
+[00:06:27] and so on. Orientation. The model must
+[00:06:31] face forward along the Xaxis.
+[00:06:34] Object scale and rotation must be reset.
+[00:06:38] Use default view layers. Changing them
+[00:06:40] is not recommended.
+[00:06:43] A quick note on working with layers.
+[00:06:46] This is done in the outliner window in
+[00:06:49] default view layer mode. Create an
+[00:06:51] export layer. This will hold the objects
+[00:06:53] for export.
+[00:06:55] What gets exported is determined by the
+[00:06:57] checkbox and not the eye or monitor
+[00:07:01] icon. Only the checkbox. Inside the
+[00:07:04] export layer, create layers for LODs. In
+[00:07:08] complex scenes with many objects, each
+[00:07:10] LOD should be organized into sub layers.
+[00:07:13] For example, a ship might be split into
+[00:07:16] hull, island, details, etc. Create a
+[00:07:20] separate layer for collision with its
+[00:07:22] own dummies, empties, and animations.
+[00:07:26] Bounding and user boxes must be placed
+[00:07:28] in the root export folder. Connectors.
+[00:07:32] These are empties with object type set
+[00:07:34] to connector.
+[00:07:37] Add-on updates.
+[00:07:39] New versions with improvements and fixes
+[00:07:42] are released regularly. You should check
+[00:07:44] for updates regularly and reinstall the
+[00:07:46] add-on as required. Installation is the
+[00:07:49] same as before. Edit, preferences,
+[00:07:52] add-ons, install from disk. As a backup,
+[00:07:55] you can manually replace the IO scene
+[00:07:58] EDM folder in the add-ons directory.
+[00:08:02] You can find it easily via Learning
+[00:08:04] Demos by going one folder up from there.
+[00:08:08] Simply delete the old folder, copy the
+[00:08:10] new one from the zip, and you're done.
+[00:08:13] This was the intro, a general overview
+[00:08:16] of the add-on. In the next parts, we'll
+[00:08:18] go deeper into the exporters functions.

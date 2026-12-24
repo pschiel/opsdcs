@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "hawk-upr.edm", 2000.0 },
+    },
+    collision_shell = "oc_sam_hawk_tr_an_mpq_46_collision.edm",
+}

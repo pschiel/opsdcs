@@ -1,0 +1,759 @@
+---@meta
+-- AI task and command tables for SSE Controller methods.
+-- Units unless a field's annotation states otherwise: horizontal points { x = worldX, y = worldZ }; distances and altitudes in meters, speeds in m/s,
+-- angles in radians, frequencies in hertz.
+-- Source: MissionEditor/modules/me_action_db.lua (IDs, fields, defaults); after a DCS update, compare with
+-- require("me_action_db").ActionId/actionsData in the GUI state.
+
+---@alias AITaskId
+--- | 'Mission'
+--- | 'ComboTask'
+--- | 'ControlledTask'
+--- | 'WrappedAction'
+--- | 'AttackGroup'
+--- | 'AttackUnit'
+--- | 'AttackMapObject'
+--- | 'Bombing'
+--- | 'BombingRunway'
+--- | 'TossAttack'
+--- | 'Strafing'
+--- | 'CarpetBombing'
+--- | 'Orbit'
+--- | 'Barcap'
+--- | 'Land'
+--- | 'Refueling'
+--- | 'Follow'
+--- | 'FollowBigFormation'
+--- | 'Escort'
+--- | 'GroundEscort'
+--- | 'RecoveryTanker'
+--- | 'FAC_AttackGroup'
+--- | 'FireAtPoint'
+--- | 'Hold'
+--- | 'ShipHoldPoint'
+--- | 'GoToWaypoint'
+--- | 'EmbarkToTransport'
+--- | 'Embarking'
+--- | 'Disembarking'
+--- | 'CargoTransportation'
+--- | 'ExternalCargoLoad'
+--- | 'ExternalCargoUnLoad'
+--- | 'CargoTransportationPlane'
+--- | 'CargoUnloadPlane'
+--- | 'ParatroopersDrop'
+--- | 'AttachTrailer'
+--- | 'DetachTrailer'
+--- | 'Aerobatics'
+--- | 'EngageTargets'
+--- | 'EngageTargetsInZone'
+--- | 'EngageGroup'
+--- | 'EngageUnit'
+--- | 'AWACS'
+--- | 'EWR'
+--- | 'Tanker'
+--- | 'FAC'
+--- | 'FAC_EngageGroup'
+
+---@alias AICommandId
+--- | 'Script'
+--- | 'ScriptFile'
+--- | 'SetCallsign'
+--- | 'SetFrequency'
+--- | 'SetFrequencyForUnit'
+--- | 'TransmitMessage'
+--- | 'StopTransmission'
+--- | 'SwitchWaypoint'
+--- | 'SwitchAction'
+--- | 'SetInvisible'
+--- | 'SetImmortal'
+--- | 'SetUnlimitedFuel'
+--- | 'Start'
+--- | 'LoadingShip'
+--- | 'ActivateBeacon'
+--- | 'DeactivateBeacon'
+--- | 'ActivateRSBN'
+--- | 'DeactivateRSBN'
+--- | 'ActivateICLS'
+--- | 'DeactivateICLS'
+--- | 'ActivateJammer'
+--- | 'DeactivateJammer'
+--- | 'ActivateGCI'
+--- | 'DeactivateGCI'
+--- | 'ActivateLink4'
+--- | 'DeactivateLink4'
+--- | 'ActivateACLS'
+--- | 'DeactivateACLS'
+--- | 'EPLRS'
+--- | 'SMOKE_ON_OFF'
+--- | 'Option'
+
+--- Mission: { id="Mission", params={route={points={Waypoint,...}}, airborne=boolean?} }
+---@class MissionTask:Task
+---@field id 'Mission'
+---@field params MissionTaskParams
+---@class MissionTaskParams
+---@field route Route
+---@field airborne? boolean Required by some dynamically assigned airborne routes.
+
+--- ComboTask: { id="ComboTask", params={tasks={Task,...}} }
+---@class ComboTask:Task
+---@field id 'ComboTask'
+---@field params ComboTaskParams
+---@class ComboTaskParams
+---@field tasks Task[]
+
+--- ControlledTask: { id="ControlledTask", params={task=Task, condition=AITaskStartCondition?, stopCondition=AITaskStopCondition?} }
+---@class ControlledTask:Task
+---@field id 'ControlledTask'
+---@field params ControlledTaskParams
+---@class ControlledTaskParams
+---@field task Task
+---@field condition? AITaskStartCondition
+---@field stopCondition? AITaskStopCondition
+
+---@class AITaskStartCondition
+---@field time? number Absolute mission time in seconds.
+---@field userFlag? string|number
+---@field userFlagValue? boolean Defaults to true when userFlag is set.
+---@field probability? number One-time probability from 0 through 100.
+---@field condition? string Lua condition text that returns true.
+
+---@class AITaskStopCondition
+---@field time? number Absolute mission time in seconds.
+---@field userFlag? string|number
+---@field userFlagValue? boolean Defaults to true when userFlag is set.
+---@field condition? string Lua condition text that returns true.
+---@field duration? number Duration in seconds.
+---@field lastWaypoint? integer Route waypoint index for supported enroute tasks.
+
+--- WrappedAction: { id="WrappedAction", params={action=Command} }
+---@class WrappedAction:Task
+---@field id 'WrappedAction'
+---@field params WrappedActionParams
+---@class WrappedActionParams
+---@field action Command
+
+---@class EditorTaskEntry:Task
+---@field number? integer Mission Editor list/order metadata.
+---@field enabled? boolean Mission Editor metadata.
+---@field auto? boolean Mission Editor metadata.
+---@field key? 'FighterSweep'|'CAS'|'CAP'|'SEAD'|'AntiShip' Mission-role preset discriminator.
+---@field name? string Mission Editor metadata.
+
+---@class AttackControls
+---@field weaponType? integer Weapon flag bitmask; use Weapon.flag values.
+---@field expend? AI.Task.WeaponExpend|string "Auto" (ME default) or an AI.Task.WeaponExpend value; that table has no AUTO entry.
+---@field attackQtyLimit? boolean
+---@field attackQty? integer
+---@field groupAttack? boolean
+---@field directionEnabled? boolean
+---@field direction? number Attack azimuth in radians.
+---@field altitudeEnabled? boolean
+---@field altitude? number Meters.
+---@field altitudeEdited? boolean Mission Editor state; normally omit from runtime-created tasks.
+---@field attackType? string Current ME supports values such as Dive and Carpet where applicable.
+---@field counterbattaryRadius? number Meters; current ME spelling for supported ground tasks.
+
+--- AttackGroup: { id="AttackGroup", params={groupId=integer, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?, directionEnabled=boolean?, direction=radians?, altitudeEnabled=boolean?, altitude=meters?} }
+---@class AttackGroupTask:Task
+---@field id 'AttackGroup'
+---@field params AttackGroupTaskParams
+---@class AttackGroupTaskParams:AttackControls
+---@field groupId integer
+
+--- AttackUnit: { id="AttackUnit", params={unitId=integer, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?, directionEnabled=boolean?, direction=radians?, altitudeEnabled=boolean?, altitude=meters?} }
+--- A ground group engages only a target it detects and does not move to find it; without line of sight it waits in place.
+---@class AttackUnitTask:Task
+---@field id 'AttackUnit'
+---@field params AttackUnitTaskParams
+---@class AttackUnitTaskParams:AttackControls
+---@field unitId integer
+
+--- AttackMapObject: { id="AttackMapObject", params={x=number, y=number, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?, directionEnabled=boolean?, direction=radians?, altitudeEnabled=boolean?, altitude=meters?} }
+---@class AttackMapObjectTask:Task
+---@field id 'AttackMapObject'
+---@field params AttackMapObjectTaskParams
+---@class AttackMapObjectTaskParams:AttackControls
+---@field x number World x.
+---@field y number World z stored as mission horizontal y.
+---@field point? vec2 Direct Controller compatibility form used by older task examples.
+
+--- Bombing: { id="Bombing", params={x=number, y=number, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?, directionEnabled=boolean?, direction=radians?, altitudeEnabled=boolean?, altitude=meters?, attackType=string?} }
+---@class BombingTask:Task
+---@field id 'Bombing'
+---@field params BombingTaskParams
+---@class BombingTaskParams:AttackControls
+---@field x number World x.
+---@field y number World z stored as mission horizontal y.
+---@field point? vec2 Direct Controller compatibility form used by older task examples.
+
+--- BombingRunway: { id="BombingRunway", params={runwayId=integer, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?} }
+---@class BombingRunwayTask:Task
+---@field id 'BombingRunway'
+---@field params BombingRunwayTaskParams
+---@class BombingRunwayTaskParams:AttackControls
+---@field runwayId integer Airbase/runway ID selected by Mission Editor.
+
+--- TossAttack: { id="TossAttack", params={x=number, y=number, weaponType=integer?, expend=string?, desiredAngle=number?, timing=number?, speed=number?, directionEnabled=boolean?, direction=radians?, altitudeEnabled=boolean?, altitude=meters?, groupAttack=boolean?} }
+---@class TossAttackTask:Task
+---@field id 'TossAttack'
+---@field params TossAttackTaskParams
+---@class TossAttackTaskParams
+---@field x number
+---@field y number
+---@field weaponType? integer
+---@field expend? AI.Task.WeaponExpend|string
+---@field desiredAngle? number Degrees in current ME data.
+---@field timing? number Milliseconds.
+---@field speed? number Meters per second.
+---@field speedEdited? boolean Mission Editor state.
+---@field directionEnabled? boolean
+---@field direction? number Radians.
+---@field altitudeEnabled? boolean
+---@field altitude? number Meters.
+---@field groupAttack? boolean
+---@field attackType? 'Toss'|string
+
+--- Strafing: { id="Strafing", params={x=number, y=number, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?, directionEnabled=boolean?, direction=radians?, length=meters?} }
+---@class StrafingTask:Task
+---@field id 'Strafing'
+---@field params StrafingTaskParams
+---@class StrafingTaskParams
+---@field x number
+---@field y number
+---@field weaponType? integer
+---@field expend? AI.Task.WeaponExpend|string
+---@field attackQtyLimit? boolean
+---@field attackQty? integer
+---@field groupAttack? boolean
+---@field directionEnabled? boolean
+---@field direction? number Radians.
+---@field length? number Meters.
+
+--- CarpetBombing: { id="CarpetBombing", params={x=number, y=number, carpetLength=meters, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?, altitudeEnabled=boolean?, altitude=meters?, attackType="Carpet"} }
+---@class CarpetBombingTask:Task
+---@field id 'CarpetBombing'
+---@field params CarpetBombingTaskParams
+---@class CarpetBombingTaskParams:AttackControls
+---@field x number
+---@field y number
+---@field carpetLength number Meters.
+---@field attackType? 'Carpet'
+
+--- Orbit: { id="Orbit", params={pattern=string, point=vec2?, point2=vec2?, speed=number?, altitude=number?, hotLegDir=radians?, legLength=meters?, width=meters?, clockWise=boolean?} }
+---@class OrbitTask:Task
+---@field id 'Orbit'
+---@field params OrbitTaskParams
+---@class OrbitTaskParams
+---@field pattern AI.Task.OrbitPattern|'Anchored'|string
+---@field point? vec2 Orbit center/start for direct Controller assignment.
+---@field point2? vec2 Race-track second point.
+---@field speed? number Meters per second.
+---@field altitude? number Meters.
+---@field hotLegDir? number Anchored-orbit hot-leg bearing in radians.
+---@field legLength? number Anchored-orbit leg length in meters.
+---@field width? number Anchored-orbit width in meters.
+---@field clockWise? boolean Anchored-orbit direction; current ME default false.
+
+--- Barcap: { id="Barcap", params={pattern=string, speed=number?, altitude=number?} }
+---@class BarcapTask:Task
+---@field id 'Barcap'
+---@field params BarcapTaskParams
+---@class BarcapTaskParams
+---@field pattern string
+---@field speed? number Meters per second.
+---@field altitude? number Meters.
+
+--- Land: { id="Land", params={x=number, y=number, durationFlag=boolean?, duration=seconds?, combatLandingFlag=boolean?, directionEnabled=boolean?, direction=radians?} }
+---@class LandTask:Task
+---@field id 'Land'
+---@field params LandTaskParams
+---@class LandTaskParams
+---@field x number
+---@field y number
+---@field point? vec2 Direct Controller compatibility form used by older task examples.
+---@field durationFlag? boolean
+---@field duration? number Seconds; current ME default 300.
+---@field combatLandingFlag? boolean
+---@field directionEnabled? boolean
+---@field direction? number Radians.
+
+--- Refueling/AWACS/Tanker/ShipHoldPoint: { id=string, params={} }
+---@class EmptyParamsTask:Task
+---@field id 'Refueling'|'AWACS'|'Tanker'|'ShipHoldPoint'
+---@field params table
+
+---@class FollowTaskParams
+---@field groupId integer
+---@field pos vec3 Relative offset: x fore/aft, y vertical, z lateral.
+---@field lastWptIndexFlag? boolean
+---@field lastWptIndexFlagChangedManually? boolean Mission Editor state.
+---@field lastWptIndex? integer
+
+--- Follow: { id="Follow", params={groupId=integer, pos=vec3, lastWptIndexFlag=boolean?, lastWptIndex=integer?} }
+---@class FollowTask:Task
+---@field id 'Follow'
+---@field params FollowTaskParams
+
+--- FollowBigFormation: { id="FollowBigFormation", params={groupId=integer, pos=vec3, lastWptIndexFlag=boolean?, lastWptIndex=integer?, formationType=number?, posInBox=number?, posInGroup=number?, posInWing=number?} }
+---@class FollowBigFormationTask:Task
+---@field id 'FollowBigFormation'
+---@field params FollowBigFormationTaskParams
+---@class FollowBigFormationTaskParams:FollowTaskParams
+---@field formationType? number
+---@field posInBox? number
+---@field posInGroup? number
+---@field posInWing? number
+
+--- Escort: { id="Escort", params={groupId=integer, pos=vec3, engagementDistMax=meters, targetTypes={string,...}, lastWptIndexFlag=boolean?, lastWptIndex=integer?} }
+---@class EscortTask:Task
+---@field id 'Escort'
+---@field params EscortTaskParams
+---@class EscortTaskParams:FollowTaskParams
+---@field engagementDistMax number Meters.
+---@field targetTypes string[] Unit attribute names.
+
+--- GroundEscort: { id="GroundEscort", params={groupId=integer, engagementDistMax=meters, targetTypes={string,...}, lastWptIndexFlag=boolean?, lastWptIndex=integer?} }
+---@class GroundEscortTask:Task
+---@field id 'GroundEscort'
+---@field params GroundEscortTaskParams
+---@class GroundEscortTaskParams
+---@field groupId integer
+---@field engagementDistMax number Meters.
+---@field targetTypes string[]
+---@field lastWptIndexFlag? boolean
+---@field lastWptIndexFlagChangedManually? boolean Mission Editor state.
+---@field lastWptIndex? integer
+
+--- RecoveryTanker: { id="RecoveryTanker", params={groupId=integer, speed=number, altitude=number, lastWptIndexFlag=boolean?, lastWptIndex=integer?, targetTypes={"Ships"}?} }
+---@class RecoveryTankerTask:Task
+---@field id 'RecoveryTanker'
+---@field params RecoveryTankerTaskParams
+---@class RecoveryTankerTaskParams
+---@field groupId integer Carrier group ID.
+---@field speed number Meters per second.
+---@field altitude number Meters.
+---@field lastWptIndexFlag? boolean
+---@field lastWptIndexFlagChangedManually? boolean Mission Editor state.
+---@field lastWptIndex? integer
+---@field targetTypes? string[] Current ME uses `{ "Ships" }`.
+
+---@class FACParams
+---@field weaponType? integer
+---@field designation? AI.Task.Designation|string
+---@field datalink? boolean
+---@field laserCode? integer
+---@field frequency? number Hertz.
+---@field modulation? integer 0=AM, 1=FM.
+---@field callname? integer Western callsign ID.
+---@field callsign? integer Non-western numeric callsign.
+---@field number? integer Callsign flight number.
+
+--- FAC_AttackGroup: { id="FAC_AttackGroup", params={groupId=integer, weaponType=integer?, designation=string?, datalink=boolean?, laserCode=integer?, frequency=number?, modulation=integer?, callname=integer?, callsign=integer?, number=integer?} }
+---@class FACAttackGroupTask:Task
+---@field id 'FAC_AttackGroup'
+---@field params FACAttackGroupTaskParams
+---@class FACAttackGroupTaskParams:FACParams
+---@field groupId integer
+---@field counterbattaryRadius? number Current ME ground-task spelling.
+
+--- FireAtPoint: { id="FireAtPoint", params={x=number?, y=number?, point=vec2?, zoneRadius=meters?, templateId=string?, expendQtyEnabled=boolean?, expendQty=integer?, altitude=number?, alt_type=integer?, weaponType=integer?, counterbattaryRadius=meters?} }
+--- The first shot follows the launcher's reactionTime (stock guns and MLRS 100 s) plus aiming, or its shorter reactionTimeLOFAC (stock 3 s) when the unit sees the aim point itself; time since spawn and alarm state do not change it. Units that do not traverse (M777) fire only along their placed heading. Per-unit values: GT launcher fields (dcs-surface-unit gt.lua); live: db.Units.Cars.Car[i].WS[n].LN[m] in the GUI state.
+---@class FireAtPointTask:Task
+---@field id 'FireAtPoint'
+---@field params FireAtPointTaskParams
+---@class FireAtPointTaskParams
+---@field x? number Current ME serialized world x.
+---@field y? number Current ME serialized world z.
+---@field point? vec2 Direct Controller compatibility form.
+---@field zoneRadius? number Meters; current ME field.
+---@field radius? number Older direct Controller compatibility field.
+---@field templateId? string
+---@field expendQtyEnabled? boolean
+---@field expendQty? integer
+---@field altitude? number Target altitude in meters.
+---@field alt_type? integer 0=MSL, 1=AGL.
+---@field weaponType? integer Weapon flag bitmask.
+---@field counterbattaryRadius? number Meters; preserve current ME spelling.
+
+--- Hold: { id="Hold", params={templateId=string?} }
+---@class HoldTask:Task
+---@field id 'Hold'
+---@field params HoldTaskParams
+---@class HoldTaskParams
+---@field templateId? string
+
+--- GoToWaypoint: { id="GoToWaypoint", params={fromWaypointIndex=integer, nWaypointIndx=integer} }
+---@class GoToWaypointTask:Task
+---@field id 'GoToWaypoint'
+---@field params GoToWaypointTaskParams
+---@class GoToWaypointTaskParams
+---@field fromWaypointIndex integer
+---@field nWaypointIndx? integer Current ME destination field.
+---@field goToWaypointIndex? integer Older direct Controller compatibility field.
+
+--- EmbarkToTransport: { id="EmbarkToTransport", params={x=number, y=number, zoneRadius=meters?, selectedType=string?} }
+--- The group boards a transport that lands within zoneRadius of x/y with an Embarking task for it; give this task before the transport's Embarking.
+---@class EmbarkToTransportTask:Task
+---@field id 'EmbarkToTransport'
+---@field params EmbarkToTransportTaskParams
+---@class EmbarkToTransportTaskParams
+---@field x number
+---@field y number
+---@field zoneRadius? number Meters; current ME default 200.
+---@field selectedType? string Transport type name; omitted = any type (ME "ALL").
+
+--- Embarking: { id="Embarking", params={x=number, y=number, groupsForEmbarking={integer,...}, durationFlag=boolean?, duration=seconds?, distributionFlag=boolean?, distribution={integer,...}, selectedTransport=integer?, onStartMission=boolean?} }
+--- The transport flies or drives to x/y by itself (also when given while airborne), lands nearby and takes the waiting groupsForEmbarking on board.
+--- If no troops are waiting with EmbarkToTransport when it lands, it takes off again after about 40 s.
+---@class EmbarkingTask:Task
+---@field id 'Embarking'
+---@field params EmbarkingTaskParams
+---@class EmbarkingTaskParams
+---@field x number
+---@field y number
+---@field groupsForEmbarking integer[] Group IDs.
+---@field durationFlag? boolean
+---@field duration? number Seconds; current ME default 300.
+---@field distributionFlag? boolean
+---@field distribution? integer[] Unit/transport distribution IDs; may be omitted with distributionFlag=false.
+---@field selectedTransport? integer
+---@field onStartMission? boolean `true`: loads the troops at mission start or spawn.
+
+--- Disembarking: { id="Disembarking", params={x=number, y=number, groupsForEmbarking={integer,...}} }
+---@class DisembarkingTask:Task
+---@field id 'Disembarking'
+---@field params DisembarkingTaskParams
+---@class DisembarkingTaskParams
+---@field x number
+---@field y number
+---@field groupsForEmbarking integer[]
+
+--- CargoTransportation: { id="CargoTransportation", params={groupId=integer, zoneId=integer, unitIdTransport=integer?} }
+---@class CargoTransportationTask:Task
+---@field id 'CargoTransportation'
+---@field params CargoTransportationTaskParams
+---@class CargoTransportationTaskParams
+---@field groupId integer Cargo group ID.
+---@field zoneId integer Destination trigger-zone ID.
+---@field unitIdTransport? integer Transport unit ID.
+
+--- ExternalCargoLoad: { id="ExternalCargoLoad", params={groupId=integer, unitIdTransport=integer} }
+---@class ExternalCargoLoadTask:Task
+---@field id 'ExternalCargoLoad'
+---@field params ExternalCargoLoadTaskParams
+---@class ExternalCargoLoadTaskParams
+---@field groupId integer Cargo group ID.
+---@field unitIdTransport integer Transport unit ID.
+
+--- ExternalCargoUnLoad: { id="ExternalCargoUnLoad", params={groupId=integer, zoneId=integer, unitIdTransport=integer} }
+---@class ExternalCargoUnloadTask:Task
+---@field id 'ExternalCargoUnLoad'
+---@field params ExternalCargoUnloadTaskParams
+---@class ExternalCargoUnloadTaskParams
+---@field groupId integer Cargo group ID.
+---@field zoneId integer Destination trigger-zone ID.
+---@field unitIdTransport integer Transport unit ID; current ME uses -1 for all transports.
+
+--- CargoTransportationPlane: { id="CargoTransportationPlane", params={groupId=integer, unitIdTransport=integer, unitId=integer?, x=number?, y=number?, zoneRadius=number?} }
+---@class CargoTransportationPlaneTask:Task
+---@field id 'CargoTransportationPlane'
+---@field params CargoTransportationPlaneTaskParams
+---@class CargoTransportationPlaneTaskParams
+---@field groupId integer Cargo group ID.
+---@field unitIdTransport integer Transport unit ID.
+---@field unitId? integer Cargo static unit ID.
+---@field x? number
+---@field y? number
+---@field zoneRadius? number
+
+--- CargoUnloadPlane: { id="CargoUnloadPlane", params={groupId=integer, unitId=integer?} }
+---@class CargoUnloadPlaneTask:Task
+---@field id 'CargoUnloadPlane'
+---@field params CargoUnloadPlaneTaskParams
+---@class CargoUnloadPlaneTaskParams
+---@field groupId integer
+---@field unitId? integer Cargo static unit ID.
+
+--- ParatroopersDrop: { id="ParatroopersDrop", params={x=number, y=number, groupsOnBoard={integer,...}, carpetLength=meters?, scriptFileName=string?, groupAttack=boolean?, attackQtyLimit=boolean?, attackQty=integer?, altitudeEnabled=boolean?, altitude=meters?} }
+---@class ParatroopersDropTask:Task
+---@field id 'ParatroopersDrop'
+---@field params ParatroopersDropTaskParams
+---@class ParatroopersDropTaskParams:AttackControls
+---@field x number
+---@field y number
+---@field groupsOnBoard integer[]
+---@field carpetLength? number Meters.
+---@field scriptFileName? string Mission resource ID/path field.
+
+--- AttachTrailer: { id="AttachTrailer", params={unitIdTractor=integer, unitIdTrailer=integer, onStartMission=boolean?} }
+---@class AttachTrailerTask:Task
+---@field id 'AttachTrailer'
+---@field params AttachTrailerTaskParams
+---@class AttachTrailerTaskParams
+---@field unitIdTractor integer
+---@field unitIdTrailer integer
+---@field onStartMission? boolean `true`: attaches the trailer at mission start or spawn.
+
+--- DetachTrailer: { id="DetachTrailer", params={unitIdTractor=integer, x=number, y=number} }
+---@class DetachTrailerTask:Task
+---@field id 'DetachTrailer'
+---@field params DetachTrailerTaskParams
+---@class DetachTrailerTaskParams
+---@field unitIdTractor integer
+---@field x number
+---@field y number
+
+--- Aerobatics: { id="Aerobatics", params={maneuversSequency={{name=string, params=table},...}} }
+---@class AerobaticsTask:Task
+---@field id 'Aerobatics'
+---@field params AerobaticsTaskParams
+---@class AerobaticsTaskParams
+---@field maneuversSequency AerobaticsManeuver[] Preserve current ME spelling.
+---@class AerobaticsManeuver
+---@field name string
+---@field params table Maneuver-specific fields; generate these through current ME.
+
+--- EngageTargets: { id="EngageTargets", params={targetTypes={string,...}, maxDistEnabled=boolean?, maxDist=meters?, priority=integer?}, key=string? }
+---@class EngageTargetsTask:Task
+---@field id 'EngageTargets'
+---@field key? 'FighterSweep'|'CAS'|'CAP'|'SEAD'|'AntiShip'
+---@field params EngageTargetsTaskParams
+---@class EngageTargetsTaskParams
+---@field targetTypes string[] Unit attribute names.
+---@field maxDistEnabled? boolean
+---@field maxDist? number Meters.
+---@field priority? integer 0 is highest.
+
+--- EngageTargetsInZone: { id="EngageTargetsInZone", params={x=number, y=number, zoneRadius=meters, targetTypes={string,...}, priority=integer?} }
+---@class EngageTargetsInZoneTask:Task
+---@field id 'EngageTargetsInZone'
+---@field params EngageTargetsInZoneTaskParams
+---@class EngageTargetsInZoneTaskParams
+---@field x number
+---@field y number
+---@field point? vec2 Direct Controller compatibility form.
+---@field zoneRadius number Meters.
+---@field targetTypes string[]
+---@field priority? integer 0 is highest.
+
+--- EngageGroup: { id="EngageGroup", params={groupId=integer, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, directionEnabled=boolean?, direction=radians?, altitudeEnabled=boolean?, altitude=meters?, priority=integer?, visible=boolean?} }
+---@class EngageGroupTask:Task
+---@field id 'EngageGroup'
+---@field params EngageGroupTaskParams
+---@class EngageGroupTaskParams:AttackControls
+---@field groupId integer
+---@field priority? integer 0 is highest.
+---@field visible? boolean Mission Editor state.
+
+--- EngageUnit: { id="EngageUnit", params={unitId=integer, weaponType=integer?, expend=string?, attackQtyLimit=boolean?, attackQty=integer?, groupAttack=boolean?, directionEnabled=boolean?, direction=radians?, altitudeEnabled=boolean?, altitude=meters?, priority=integer?, visible=boolean?} }
+---@class EngageUnitTask:Task
+---@field id 'EngageUnit'
+---@field params EngageUnitTaskParams
+---@class EngageUnitTaskParams:AttackControls
+---@field unitId integer
+---@field priority? integer 0 is highest.
+---@field visible? boolean Mission Editor state.
+
+--- EWR: { id="EWR", params={callname=integer?, callsign=integer?, number=integer?} }
+---@class EWRTask:Task
+---@field id 'EWR'
+---@field params EWRTaskParams
+---@class EWRTaskParams
+---@field callname? integer
+---@field callsign? integer
+---@field number? integer
+
+--- FAC: { id="FAC", params={frequency=number?, modulation=integer?, callname=integer?, callsign=integer?, number=integer?, designation=string?, datalink=boolean?, laserCode=integer?, priority=integer?} }
+---@class FACTask:Task
+---@field id 'FAC'
+---@field params FACTaskParams
+---@class FACTaskParams:FACParams
+---@field priority? integer 0 is highest.
+
+--- FAC_EngageGroup: { id="FAC_EngageGroup", params={groupId=integer, weaponType=integer?, frequency=number?, modulation=integer?, callname=integer?, callsign=integer?, number=integer?, designation=string?, datalink=boolean?, laserCode=integer?, priority=integer?, visible=boolean?} }
+---@class FACEngageGroupTask:Task
+---@field id 'FAC_EngageGroup'
+---@field params FACEngageGroupTaskParams
+---@class FACEngageGroupTaskParams:FACParams
+---@field groupId integer
+---@field priority? integer 0 is highest.
+---@field visible? boolean Mission Editor state.
+
+--- Script: { id="Script", params={command=string} }
+---@class ScriptCommand:Command
+---@field id 'Script'
+---@field params ScriptCommandParams
+---@class ScriptCommandParams
+---@field command string Lua code; receives the group as its single parameter (`...`).
+
+--- ScriptFile: { id="ScriptFile", params={file=string} }
+---@class ScriptFileCommand:Command
+---@field id 'ScriptFile'
+---@field params ScriptFileCommandParams
+---@class ScriptFileCommandParams
+---@field file string Mission resource ID in ME-authored missions; the script receives the group as its single parameter.
+
+--- SetCallsign: { id="SetCallsign", params={callnameFlag=boolean?, callname=integer?, number=integer?, callsign=integer?} }
+---@class SetCallsignCommand:Command
+---@field id 'SetCallsign'
+---@field params SetCallsignCommandParams
+---@class SetCallsignCommandParams
+---@field callnameFlag? boolean
+---@field callname? integer Western callsign ID.
+---@field number? integer
+---@field callsign? integer Non-western numeric callsign.
+
+--- SetFrequency: { id="SetFrequency", params={frequency=number, modulation=integer, power=number} }
+---@class SetFrequencyCommand:Command
+---@field id 'SetFrequency'
+---@field params SetFrequencyCommandParams
+---@class SetFrequencyCommandParams
+---@field frequency number Hertz.
+---@field modulation integer 0=AM, 1=FM.
+---@field power number Watts; current ME default 10.
+
+--- SetFrequencyForUnit: { id="SetFrequencyForUnit", params={frequency=number, modulation=integer, power=number, unitId=integer} }
+---@class SetFrequencyForUnitCommand:Command
+---@field id 'SetFrequencyForUnit'
+---@field params SetFrequencyForUnitCommandParams
+---@class SetFrequencyForUnitCommandParams:SetFrequencyCommandParams
+---@field unitId integer
+
+--- TransmitMessage: { id="TransmitMessage", params={file=string, subtitle=string?, loop=boolean?, duration=seconds?} }
+---@class TransmitMessageCommand:Command
+---@field id 'TransmitMessage'
+---@field params TransmitMessageCommandParams
+---@class TransmitMessageCommandParams
+---@field file string Mission resource ID.
+---@field subtitle? string
+---@field loop? boolean
+---@field duration? number Seconds; current ME default 5.
+
+--- StopTransmission/Start/deactivation commands: { id=string, params={} }
+---@class EmptyParamsCommand:Command
+---@field id 'StopTransmission'|'Start'|'DeactivateBeacon'|'DeactivateRSBN'|'DeactivateICLS'|'DeactivateJammer'|'DeactivateGCI'|'DeactivateLink4'|'DeactivateACLS'
+---@field params table
+
+--- SwitchWaypoint: { id="SwitchWaypoint", params={fromWaypointIndex=integer, goToWaypointIndex=integer} }
+---@class SwitchWaypointCommand:Command
+---@field id 'SwitchWaypoint'
+---@field params SwitchWaypointCommandParams
+---@class SwitchWaypointCommandParams
+---@field fromWaypointIndex integer
+---@field goToWaypointIndex integer
+
+--- SwitchAction: { id="SwitchAction", params={actionIndex=integer} }
+---@class SwitchActionCommand:Command
+---@field id 'SwitchAction'
+---@field params SwitchActionCommandParams
+---@class SwitchActionCommandParams
+---@field actionIndex integer
+
+--- SetInvisible/SetImmortal/SetUnlimitedFuel/SMOKE_ON_OFF: { id=string, params={value=boolean} }
+---@class SetBooleanCommand:Command
+---@field id 'SetInvisible'|'SetImmortal'|'SetUnlimitedFuel'|'SMOKE_ON_OFF'
+---@field params SetBooleanCommandParams
+---@class SetBooleanCommandParams
+---@field value boolean
+
+--- LoadingShip: { id="LoadingShip", params={cargo=number, unitId=integer} }
+---@class LoadingShipCommand:Command
+---@field id 'LoadingShip'
+---@field params LoadingShipCommandParams
+---@class LoadingShipCommandParams
+---@field cargo number Load percentage from 0 through 100.
+---@field unitId integer
+
+--- ActivateBeacon: { id="ActivateBeacon", params={type=integer, system=integer, frequency=number, callsign=string, bearing=boolean?, modeChannel=string?, channel=integer?, AA=boolean?, name=string?, unitId=integer?} }
+---@class ActivateBeaconCommand:Command
+---@field id 'ActivateBeacon'
+---@field params ActivateBeaconCommandParams
+---@class ActivateBeaconCommandParams
+---@field type integer
+---@field system integer
+---@field frequency number Hertz.
+---@field callsign string Morse identifier.
+---@field bearing? boolean
+---@field modeChannel? string
+---@field channel? integer
+---@field AA? boolean Air-to-air TACAN mode.
+---@field name? string
+---@field unitId? integer
+
+--- ActivateRSBN: { id="ActivateRSBN", params={channel=integer, callsign=string} }
+---@class ActivateRSBNCommand:Command
+---@field id 'ActivateRSBN'
+---@field params ActivateRSBNCommandParams
+---@class ActivateRSBNCommandParams
+---@field channel integer Current ME range 1 through 40.
+---@field callsign string
+
+--- ActivateICLS: { id="ActivateICLS", params={type=131584, channel=integer, unitId=integer?, name=string?} }
+---@class ActivateICLSCommand:Command
+---@field id 'ActivateICLS'
+---@field params ActivateICLSCommandParams
+---@class ActivateICLSCommandParams
+---@field type? integer Current ME default 131584.
+---@field channel integer Range 1 through 20.
+---@field unitId? integer
+---@field name? string
+
+--- ActivateJammer: { id="ActivateJammer", params={gpsSpoofing=integer, glonassSpoofing=integer, radioJamming=integer, jammingStart=number?, jammingEnd=number?, x=number?, y=number?} }
+---@class ActivateJammerCommand:Command
+---@field id 'ActivateJammer'
+---@field params ActivateJammerCommandParams
+---@class ActivateJammerCommandParams
+---@field gpsSpoofing integer 0=off, 1=jamming, 2=spoofing.
+---@field glonassSpoofing integer 0=off, 1=jamming, 2=spoofing.
+---@field radioJamming integer 0=off, 1=simple, 2=adaptive.
+---@field jammingStart? number MHz in current ME data.
+---@field jammingEnd? number MHz in current ME data.
+---@field x? number
+---@field y? number
+
+--- ActivateGCI: { id="ActivateGCI", params={channel=integer, radius=meters, unitId=integer?, x=number?, y=number?} }
+---@class ActivateGCICommand:Command
+---@field id 'ActivateGCI'
+---@field params ActivateGCICommandParams
+---@class ActivateGCICommandParams
+---@field channel integer Current ME range 1 through 20.
+---@field radius number Meters; current ME range 5000 through 400000.
+---@field unitId? integer
+---@field x? number Relative zone offset.
+---@field y? number Relative zone offset.
+
+--- ActivateLink4: { id="ActivateLink4", params={frequency=number, unitId=integer?, name=string?} }
+---@class ActivateLink4Command:Command
+---@field id 'ActivateLink4'
+---@field params ActivateLink4CommandParams
+---@class ActivateLink4CommandParams
+---@field frequency number Hertz.
+---@field unitId? integer
+---@field name? string
+
+--- ActivateACLS: { id="ActivateACLS", params={unitId=integer?, name=string?} }
+---@class ActivateACLSCommand:Command
+---@field id 'ActivateACLS'
+---@field params ActivateACLSCommandParams
+---@class ActivateACLSCommandParams
+---@field unitId? integer
+---@field name? string
+
+--- EPLRS: { id="EPLRS", params={value=boolean, groupId=integer?} }
+---@class EPLRSCommand:Command
+---@field id 'EPLRS'
+---@field params EPLRSCommandParams
+---@class EPLRSCommandParams
+---@field value boolean
+---@field groupId? integer Datalink track/group number allocated by ME when required.
+
+--- Option: { id="Option", params={name=integer, value=integer|boolean, targetTypes={string,...}?, noTargetTypes={string,...}?} }
+---@class OptionCommand:Command
+---@field id 'Option'
+---@field params OptionCommandParams
+---@class OptionCommandParams
+---@field name integer Category-specific AI.Option identifier.
+---@field value integer|boolean|string Category-specific option value.
+---@field targetTypes? string[] Radio-usage option filter.
+---@field noTargetTypes? string[] Radio-usage option exclusion filter.

@@ -1,0 +1,6 @@
+-- Scanner sweep, at the scanner in the nose; one pass at a time (Sounds/Sounders/Aircraft/Planes/KITT.lua)
+wave = "Effects/KITT/scanner"
+gain = 1.5
+position = { 2.4, 0.45, 0 } -- forward, up, right of the car's origin
+inner_radius = 3
+outer_radius = 60

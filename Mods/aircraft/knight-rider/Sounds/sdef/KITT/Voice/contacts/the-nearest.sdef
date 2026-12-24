@@ -1,0 +1,3 @@
+-- KITT's voice: contacts/the-nearest (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/contacts/the-nearest"
+gain = 2.0

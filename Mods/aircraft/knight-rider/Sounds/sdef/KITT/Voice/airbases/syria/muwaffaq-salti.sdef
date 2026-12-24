@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/syria/muwaffaq-salti (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/syria/muwaffaq-salti"
+gain = 2.0

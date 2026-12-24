@@ -1,0 +1,4 @@
+wave = "Effects/FlyingCarpet/tv_button_press"
+gain = 1
+inner_radius = 1
+outer_radius = 12

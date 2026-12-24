@@ -1,0 +1,6 @@
+-- TURBO BOOST, outside: once per boost, at its start (Sounds/Sounders/Aircraft/Planes/KITT.lua). Inside:
+-- turbo-boost-cockpit.sdef
+wave = "Effects/KITT/turbo-boost"
+gain = 4.0
+inner_radius = 5
+outer_radius = 300

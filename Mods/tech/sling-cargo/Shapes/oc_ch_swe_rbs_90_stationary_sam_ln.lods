@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "RBS-90-lod0.edm", 2000.0 },
+    },
+    collision_shell = "oc_ch_swe_rbs_90_stationary_sam_ln_collision.edm",
+}

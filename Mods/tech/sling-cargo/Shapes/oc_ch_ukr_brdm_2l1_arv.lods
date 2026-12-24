@@ -1,0 +1,8 @@
+model = {
+    lods = {
+        { "BRDM-2L1_lod0.edm", 50.0 },
+        { "BRDM-2L1_lod1.edm", 150.0 },
+        { "BRDM-2L1_lod2.edm", 5000.0 },
+    },
+    collision_shell = "oc_ch_ukr_brdm_2l1_arv_collision.edm",
+}

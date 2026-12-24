@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/syria/eyn-shemer (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/syria/eyn-shemer"
+gain = 2.0

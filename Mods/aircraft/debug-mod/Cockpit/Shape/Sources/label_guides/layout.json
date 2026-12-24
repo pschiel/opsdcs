@@ -1,0 +1,815 @@
+{
+ "px_per_m": 1000,
+ "plates": [
+  {
+   "name": "Front_Panel",
+   "texture": "cockpit_debug-mod_front-panel.png",
+   "size": [
+    1650,
+    580
+   ],
+   "items": [
+    {
+     "label": "L_Switch_1 (400)",
+     "shape": "rect",
+     "center": [
+      315.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "L_Switch_2 (401)",
+     "shape": "rect",
+     "center": [
+      435.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "L_Switch_3 (402)",
+     "shape": "rect",
+     "center": [
+      555.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "L_Button_1 (403)",
+     "shape": "circle",
+     "center": [
+      315.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_2 (404)",
+     "shape": "circle",
+     "center": [
+      435.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_3 (405)",
+     "shape": "circle",
+     "center": [
+      555.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_4 (406)",
+     "shape": "circle",
+     "center": [
+      315.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_5 (407)",
+     "shape": "circle",
+     "center": [
+      435.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_6 (408)",
+     "shape": "circle",
+     "center": [
+      555.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_7 (409)",
+     "shape": "circle",
+     "center": [
+      315.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_8 (410)",
+     "shape": "circle",
+     "center": [
+      435.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Button_9 (411)",
+     "shape": "circle",
+     "center": [
+      555.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "L_Rotary_1 (412)",
+     "shape": "circle",
+     "center": [
+      315.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "L_Rotary_2 (413)",
+     "shape": "circle",
+     "center": [
+      435.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "L_Rotary_3 (414)",
+     "shape": "circle",
+     "center": [
+      555.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "C_Switch_1 (420)",
+     "shape": "rect",
+     "center": [
+      705.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "C_Switch_2 (421)",
+     "shape": "rect",
+     "center": [
+      825.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "C_Switch_3 (422)",
+     "shape": "rect",
+     "center": [
+      945.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "C_Button_1 (423)",
+     "shape": "circle",
+     "center": [
+      705.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_2 (424)",
+     "shape": "circle",
+     "center": [
+      825.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_3 (425)",
+     "shape": "circle",
+     "center": [
+      945.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_4 (426)",
+     "shape": "circle",
+     "center": [
+      705.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_5 (427)",
+     "shape": "circle",
+     "center": [
+      825.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_6 (428)",
+     "shape": "circle",
+     "center": [
+      945.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_7 (429)",
+     "shape": "circle",
+     "center": [
+      705.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_8 (430)",
+     "shape": "circle",
+     "center": [
+      825.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Button_9 (431)",
+     "shape": "circle",
+     "center": [
+      945.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "C_Rotary_1 (432)",
+     "shape": "circle",
+     "center": [
+      705.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "C_Rotary_2 (433)",
+     "shape": "circle",
+     "center": [
+      825.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "C_Rotary_3 (434)",
+     "shape": "circle",
+     "center": [
+      945.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "R_Switch_1 (440)",
+     "shape": "rect",
+     "center": [
+      1095.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "R_Switch_2 (441)",
+     "shape": "rect",
+     "center": [
+      1215.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "R_Switch_3 (442)",
+     "shape": "rect",
+     "center": [
+      1335.0,
+      80.0
+     ],
+     "size": [
+      47.0,
+      7.5
+     ]
+    },
+    {
+     "label": "R_Button_1 (443)",
+     "shape": "circle",
+     "center": [
+      1095.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_2 (444)",
+     "shape": "circle",
+     "center": [
+      1215.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_3 (445)",
+     "shape": "circle",
+     "center": [
+      1335.0,
+      180.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_4 (446)",
+     "shape": "circle",
+     "center": [
+      1095.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_5 (447)",
+     "shape": "circle",
+     "center": [
+      1215.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_6 (448)",
+     "shape": "circle",
+     "center": [
+      1335.0,
+      280.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_7 (449)",
+     "shape": "circle",
+     "center": [
+      1095.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_8 (450)",
+     "shape": "circle",
+     "center": [
+      1215.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Button_9 (451)",
+     "shape": "circle",
+     "center": [
+      1335.0,
+      380.0
+     ],
+     "size": [
+      36.0,
+      36.0
+     ]
+    },
+    {
+     "label": "R_Rotary_1 (452)",
+     "shape": "circle",
+     "center": [
+      1095.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "R_Rotary_2 (453)",
+     "shape": "circle",
+     "center": [
+      1215.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    },
+    {
+     "label": "R_Rotary_3 (454)",
+     "shape": "circle",
+     "center": [
+      1335.0,
+      480.0
+     ],
+     "size": [
+      46.0,
+      46.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wall_Left",
+   "texture": "cockpit_debug-mod_wall-left.png",
+   "size": [
+    1732,
+    725
+   ],
+   "items": [
+    {
+     "label": "Left_Upper_1 (310)",
+     "shape": "circle",
+     "center": [
+      1280.0,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Upper_2 (311)",
+     "shape": "circle",
+     "center": [
+      1018.0,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Upper_3 (312)",
+     "shape": "circle",
+     "center": [
+      756.0,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Upper_4 (313)",
+     "shape": "circle",
+     "center": [
+      494.0,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Upper_5 (314)",
+     "shape": "circle",
+     "center": [
+      232.0,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Lower_1 (320)",
+     "shape": "circle",
+     "center": [
+      1280.0,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Lower_2 (321)",
+     "shape": "circle",
+     "center": [
+      1018.0,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Lower_3 (322)",
+     "shape": "circle",
+     "center": [
+      756.0,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Lower_4 (323)",
+     "shape": "circle",
+     "center": [
+      494.0,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Left_Lower_5 (324)",
+     "shape": "circle",
+     "center": [
+      232.0,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Wall_Right",
+   "texture": "cockpit_debug-mod_wall-right.png",
+   "size": [
+    1732,
+    725
+   ],
+   "items": [
+    {
+     "label": "Right_Upper_1 (315)",
+     "shape": "circle",
+     "center": [
+      452.5,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Upper_2 (316)",
+     "shape": "circle",
+     "center": [
+      714.5,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Upper_3 (317)",
+     "shape": "circle",
+     "center": [
+      976.5,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Upper_4 (318)",
+     "shape": "circle",
+     "center": [
+      1238.5,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Upper_5 (319)",
+     "shape": "circle",
+     "center": [
+      1500.5,
+      210.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Lower_1 (325)",
+     "shape": "circle",
+     "center": [
+      452.5,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Lower_2 (326)",
+     "shape": "circle",
+     "center": [
+      714.5,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Lower_3 (327)",
+     "shape": "circle",
+     "center": [
+      976.5,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Lower_4 (328)",
+     "shape": "circle",
+     "center": [
+      1238.5,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    },
+    {
+     "label": "Right_Lower_5 (329)",
+     "shape": "circle",
+     "center": [
+      1500.5,
+      400.0
+     ],
+     "size": [
+      144.0,
+      144.0
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+---@meta
+-------------------------------------------------------------------------------
+--- Schema: aircraft flight-model configuration
+--- Used by: AircraftData.SFM_Data and make_flyable(..., fm, ...)
+--- Environment API: ../dcs-plugin/references/stubs/plugin.lua
+-------------------------------------------------------------------------------
+
+---[1] = provider plugin ID; [2] = selected provider-local FM binary/module key.
+---@class FM
+---@field [1]? string provider plugin ID, normally the exact declare_plugin(...) ID
+---@field [2]? string provider-local FM binary/module selector, normally a `binaries` entry without .dll
+---@field center_of_mass? table initial CG without internal fuel or stores, { x, y, z } metres in body axes from the model origin
+---@field moment_of_inertia? table # { Ix, Iy, Iz, Ixy }, kg*m^2; some configs give only the diagonal
+---@field suspension? FMSuspensionElement[] ordered landing-gear contacts (dcs-suspension stub)
+---@field config_path? string path passed to the selected EFM through ed_fm_configure
+---@field user_options? string FM-specific options selector
+---@field old? boolean|integer FC3 avionics profile, independent of [1]/[2]: 2/49 MiG-29A/G, 50 MiG-29S, 3 Su-27, 4 Su-33, 6 F-15C, 16 Su-25, 17 A-10A; any other number, true, or nil = Su-25T (built in, no donor binary)
+---@field disable_built_in_oxygen_system? boolean true = no built-in hypoxia
+---@field minor_shake_ampl? number head/view-shake amplitude, minor
+---@field major_shake_ampl? number head/view-shake amplitude, major
+---@field debugLine? string FM debug-watch format string
+
+---@class AircraftSFMData
+---@field aerodynamics? AircraftSFMAerodynamics lift, drag, and response coefficients; helicopters omit it (CH-47F, Ka-50 define only engine)
+---@field engine AircraftSFMEngine thrust, fuel, and throttle data
+
+---@class AircraftSFMAerodynamics
+---@field Cy0 number zero-AOA lift/normal-force coefficient
+---@field Mzalfa number pitch stiffness: higher = faster AoA response to stick
+---@field Mzalfadt number pitch damping: lower = AoA overshoot and oscillation
+---@field kjx number roll response rate: higher = faster roll-rate build-up (kjx 1.0: 90% in 1.9 s, 2.15: 1.1 s)
+---@field kjz number player pitch-response gain, scaled by dynamic pressure
+---@field Czbe number side force from sideslip: n_z = Czbe * min(beta_deg, 15) * q * wing_area / (m * g); negative opposes sideslip
+---@field cx_gear number Cx increment at gear fully down; scales with gear position
+---@field cx_flap number Cx increment at flaps fully down; scales with flap position
+---@field cy_flap number full-deployment flap lift increment
+---@field cx_brk number Cx increment at speed brake fully out; scales with brake position (AI; a nil-FM player cannot deploy it)
+---@field table_data AircraftSFMAeroRow[] Mach, Cx0, Cya, B2, B4, Omxmax, Aldop, Cymax
+---@field mz_table_data? number[][] unknown; MiG-29 module only (16 columns, Mach rows)
+---@field mz_ige_table_data? number[][] unknown; MiG-29 module only (16 columns)
+---@field mx_table_data? number[][] unknown; MiG-29 module only (15 columns, Mach rows)
+
+---Mach; Cx0; Cya per degree; B2; B4; Omxmax rad/s; Aldop deg (player AoA at full aft stick); Cymax
+---@alias AircraftSFMAeroRow number[]
+
+---@class AircraftSFMEngine
+--- All engine types (thrust tables; jets use only these):
+---@field type? string engine type: "TurboJet", "TurboFan", "TurboProp", "TurboShaft", "Piston"/"Inline"/"Radial"; overrides typeng
+---@field sound_name? string|string[] plane external jet-engine .sdef keys by position (1 front, 2 front 2, 3 around, 4 back, 5 back 2, 6-7 additional), relative to Aircrafts/Engines/; {} = silent; a string is one full key (with Aircrafts/Engines/) for position 1 only
+---@field typeng? integer engine type when type is absent: 0/1 jet, 2 piston, 3 turboprop, 4 turbofan, 5 turboshaft
+---@field Nmg? number idle RPM in percent; RPM formula by throttle: see MaksRUD/ForsRUD
+---@field MinRUD? number minimum normalized throttle
+---@field MaksRUD? number throttle at 100% RPM when has_afteburner; ignored without afterburner (RPM = Nmg + (100 - Nmg) * throttle)
+---@field ForsRUD? number throttle above which the afterburner lights (has_afteburner = true); RPM rises from 100 at ForsRUD to 110 at full throttle
+---@field MaxRUD? number no effect
+---@field cemax? number unknown; fuel burn, handling, g and the FC3 "Bingo fuel" warning unchanged. Stock comment: AI flight-time check only
+---@field cefor? number unknown; same as cemax
+---@field hMaxEng? number no effect (jet AI and player, piston AI)
+---@field dcx_eng? number player engine-out drag: adds 0.92 * dcx_eng * engines_count to Cx while the engine has no fuel; no effect at idle or for the AI
+---@field dpdh_m? number legacy path: dry thrust loss, N per km of altitude
+---@field dpdh_f? number legacy path: afterburner thrust loss, N per km of altitude
+---@field Nominal_RPM? number airplane engine shaft speed at 100% RPM, rev/min; spin speed of engine-rotation args 324-331 (one 0..1 cycle per revolution); player piston EFM: also engine sound and stack fire on other clients; no effect on helicopters
+---@field table_data? AircraftSFMEngineRow[] Mach, Pmax, optional Pfor in N; used when extended is absent, with a built-in TSFC
+---@field extended? AircraftSFMEngineExtended replaces table_data thrust and fuel for player and AI
+--- Piston engine (type "Piston"/"Inline"/"Radial"; typeng 2): cylinders and airflow
+---@field Displ? number total displacement, litres; power and engine heat scale with it
+---@field Stroke? number piston stroke, m; acts only through piston speed relative to V_pist_0
+---@field V_pist_0? number ideal mean piston speed, m/s; power peaks when RPM * Stroke / 30 equals it (Merlin 3000 rpm, 0.152 m: 15.2)
+---@field k_Eps? number lower = more power, increasingly with altitude, little effect below 3 km; does not act as a compression ratio
+---@field N_indic_0? number indicated power, W; higher = more power
+---@field Nu_0? number cylinder filling (volumetric efficiency) factor; higher = more power and more engine heat
+---@field Nu_1? number airflow multiplier; higher = more power and more engine heat
+---@field Nu_2? number airflow loss; higher = less power and less engine heat; negligible up to ~0.005 with Merlin values (stock 0.001)
+---@field N_fr_0? number engine friction; higher = less power. After overheat onset, engine 1 fails after about (0.35 - N_fr_0) / 0.003 s
+---@field N_fr_1? number speed-dependent engine friction coefficient; no measurable effect on power or overheating (0..0.1)
+---@field exhaust_muffler_factor? number no effect (AI climb, 0..1)
+---@field cylinder_firing_order? integer[] piston: cylinder numbers in firing order, one per cylinder; orders the stack fire at EXHAUST_<n>_<p>
+---@field prop_blades_cells? table damage cells per blade, one list per propeller variant; unknown; Yak-52 only
+--- Piston engine: supercharger and manifold
+---@field k_adiab_1? number supercharger stage 1 (below ~4.5 km): higher = more power high up, less low down; good default 0.0379 (P-51D family; best overall for a 1.5-4 km climb)
+---@field k_adiab_2? number supercharger stage 2 (above ~4.5 km): higher = more power high up, less low down; 0 = no stage 2; good default 0.0562 (P-51D family; best at 6-7.5 km)
+---@field k_after_cool? number charge-air cooling, 0..1; higher = more power and more engine heat; 0 = built-in k_adiab values replace the Lua ones
+---@field MAX_Manifold_P_1? number no effect (AI climb, 101325..300000)
+---@field MAX_Manifold_P_2? number no effect with k_after_cool > 0; with k_after_cool = 0 higher = more power (101325 much weaker, 300000 slightly stronger than 160406)
+---@field MAX_Manifold_P_3? number lower = more power (AI climb: 101325 faster, 226648 and 300000 slower than 160406); no measurable change in overheat timing
+--- Piston engine: propeller governor (alternate state = fixed blade angle)
+---@field k_reg? number 0 = alternate state; 0.001..0.03 same as stock 0.003; assumption: governor regulation gain
+---@field k_vel? number 0 = alternate state; 0.005..0.2 same as stock 0.017; assumption: blade-pitch change rate
+---@field k_boost? number # <= ~0.4 and 1 = alternate state; 1.2..8.67 same as stock 3; assumption: governor oil-pressure boost ratio
+---@field k_cfug? number # >= ~0.026 = alternate state (Lancaster); 0..0.02 same as stock 0.003; assumption: centrifugal (propeller-speed) term of the governor
+---@field k_piston? number # >= ~19000 = alternate state (Lancaster); 0..15000 same as stock 3000; assumption: governor piston force scale
+---@field k_oil? number no effect (climb, cruise, descent; 0..0.0004)
+---@field P_oil? number # <= ~60000 = alternate state (Lancaster); 250000..1000000 same as stock 495000; assumption: oil pressure feeding the governor
+--- Propeller (piston and turboprop):
+---@field D_prop? number propeller diameter, m; piston: also sets propeller thrust (best near the real size) and engine cooling (smaller = cooler, less thrust)
+---@field MOI_prop? number propeller moment of inertia, kg*m^2; no effect on a steady AI climb (20..300)
+---@field k_gearbox? number engine-to-propeller speed ratio (inverse of the reduction ratio), >= 1
+---@field prop_pitch_min? number minimum blade pitch, degrees; negative allows reverse thrust; clamps the blade-angle arg (413+ = pitch / 90 deg); no effect on AI performance (5..45)
+---@field prop_pitch_max? number maximum blade pitch, degrees; clamps the blade-angle arg (413+ = pitch / 90 deg); no effect on AI performance (35..90)
+---@field prop_pitch_feather? number feather pitch, degrees; after an engine failure the blade angle (arg 413+ = pitch / 90) moves to it over ~100 s (AI); below prop_pitch_max the blade only goes to prop_pitch_max (no feathering)
+---@field prop_blades_count? integer blades per propeller; used only by the "3ARG_PROC_BLUR" blur disc (visual); no effect on AI climb performance (2..6)
+---@field prop_direction? integer blur-disc spin multiplier, only with propellorShapeType "3ARG_PROC_BLUR" and propellorShapeName: 1 = stock direction, -1 = reversed, 2 = same direction at twice the spin; does not change the blade rotation arg (407+) or performance
+---@field prop_locations? table per propeller: {x, y, z} rotation centre, {rotation} (e.g. {0, 0, math.rad(-1.87)}); overrides model connectors PROP_LOCATOR_0, _1, ...
+--- Start and stop:
+---@field Init_Mom? number starting torque, N*m; no measurable effect on the AI cold start (50..1000)
+---@field Startup_Prework? number seconds from the start command to the first engine spinning; piston: before each engine (each engine takes Startup_Prework + the last Startup_RPMs time)
+---@field Startup_RPMs? number[][] # {time s, RPM} points of each engine's start curve; shapes the start RPM (args 475+) and its last time sets the start duration per engine; without it the engine goes to idle at once
+---@field Startup_Ignition_Time? number seconds, piston start; no measurable effect on the AI cold start (1..20)
+---@field Startup_Duration? number seconds per engine start (TurboJet AI: S_EVENT_ENGINE_STARTUP fires when the last engine started + Startup_Duration); installed only on jet and turboshaft descriptors
+---@field Shutdown_Duration? number seconds of the RPM run-down from idle to stop (AI: all engines together, one S_EVENT_ENGINE_SHUTDOWN just before the end)
+---@field Startup_Flame_FX_Time? number seconds from the start command to the start flame
+---@field Nominal_Fan_RPM? number second-shaft speed at 100%, rev/min: propeller shaft on turboprops (C-130J 1025), combining gearbox / power turbine on turboshafts
+---@field name? string engine model name; not used for sounds
+
+---@class AircraftSFMEngineExtended
+---@field thrust_max? AircraftSFMThrustTable dry thrust in N
+---@field thrust_afterburner? AircraftSFMThrustTable afterburning thrust in N; used with has_afteburner when throttle exceeds ForsRUD
+---@field TSFC_max? AircraftSFMTsfcTable dry thrust-specific fuel consumption
+---@field TSFC_afterburner? AircraftSFMTsfcTable afterburning TSFC; burn = TSFC_afterburner * thrust_kgf / 3600
+---@field TSFC_throttle_responce? {RPM: number[], K: number[]} TSFC multiplier by RPM
+---@field rpm_throttle_responce? {throttle: number[], RPM: number[]} RPM by throttle; default Nmg + (100 - Nmg) * throttle
+---@field thrust_rpm_responce? {RPM: number[], K: number[]} thrust = K(RPM) * thrust_max; default ~((RPM - Nmg) / (100 - Nmg))^2
+---@field rpm_acceleration_time_factor? {RPM: number[], t: number[]} spool-up rate by RPM; larger t spools faster (RPM 20 to 90: t 0.3 7.9 s, default 3.5 s, t 3 2.4 s)
+---@field rpm_deceleration_time_factor? {RPM: number[], t: number[]} spool-down rate by RPM; larger t spools down faster (RPM 99 to 30: t 0.3 8.0 s, default 3.5 s)
+
+---@class AircraftSFMThrustTable
+---@field M number[] Mach columns
+---@field H number[] altitude rows in metres
+---@field thrust number[][] one row per H, one value per M
+
+---@class AircraftSFMTsfcTable
+---@field M number[] Mach columns
+---@field H number[] altitude rows in metres
+---@field TSFC number[][] one row per H, one value per M; kg fuel per kgf thrust per hour; burn = TSFC * thrust_kgf / 3600 kg/s
+
+---Mach, dry/military thrust N, optional afterburning thrust N.
+---@alias AircraftSFMEngineRow number[]

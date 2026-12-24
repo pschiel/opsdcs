@@ -1,0 +1,348 @@
+---@meta
+-- DCS surface descriptors passed to add_surface_unit(...). Partial schema:
+-- ground/naval GT tables and direct static/cargo descriptors share the call,
+-- but do not share every field. Unexplained fields have no established units
+-- or runtime semantics.
+-- Examples: table "Start from" in ../../SKILL.md.
+
+---@alias GTVector3 number[] Three coordinates in the unit/model coordinate system.
+
+---@class GTData
+---@field Name string Unit type name used in missions.
+---@field DisplayName string Mission Editor unit label.
+---@field DisplayNameShort? string Short unit label.
+---@field Rate? number score for destroying the unit
+---@field attribute (number|string)[] wsType identity and classification attributes; use a close donor.
+---@field category? string Descriptor category; ground ME category fallback without `tags`.
+---@field tags? string[] Ground/naval Mission Editor category and subcategory filters.
+---@field mapclasskey? string Mission Editor classifier key in `MissionEditor/data/NewMap/classifier.lua`; not an icon filename.
+---@field Countries? string[] Restricts country availability; omitted for unrestricted countries.
+---@field DetectionRange? number Mission Editor detection-ring radius in metres; separate from `WS.maxTargetDetectionRange`.
+---@field ThreatRangeMin? number Mission Editor minimum-threat-ring radius in metres; not a launcher minimum.
+---@field ThreatRange? number Mission Editor threat-ring radius in metres; not derived from launcher range.
+---@field mobile? boolean Ground-unit route mobility flag.
+---@field visual? GTVisual Ground/naval model and visual damage settings.
+---@field shape_table_data? GTShapeEntry[] Shape registrations; vehicle wrappers can derive them from `GT.visual`, while direct statics use `ShapeName`.
+---@field chassis? GTChassis Ground-unit movement and contact settings.
+---@field sensor? GTSensor Sensor geometry and range settings.
+---@field Sensors? table<string, string|string[]> Named registered sensor configurations (e.g. RADAR, OPTIC).
+---@field WS? GTWeaponStations Weapon stations and detection settings.
+---@field snd? GTUnitSound Sound (`.sdef`) keys and curves.
+---@field radar_rotation_period? number Speed of `animation_arguments.locator_rotation`; stock -18 to 20, a stock comment calls it a frequency.
+---@field verticalDeviationCompensationPeriod? number used with leveling in `alarm_state_sequence` (NASAMS_SR.lua)
+---@field InternalCargo? table
+---@field Transportable? table
+---@field animation? table Ground-unit gait or movement animation template.
+---@field animation_arguments? GTAnimationArguments Model draw arguments driven by the unit.
+---@field toggle_alarm_state_interval? number Alarm-state transition time in seconds.
+---@field swing_on_run? boolean Whether to apply generic movement sway.
+---@field IR_emission_coeff? number Infrared emission; 1 = Su-27 without afterburner.
+---@field DM? GTDamageArea[] Damage areas, commonly used on ships and armoured vehicles.
+---@field encyclopediaAnimation? table
+---@field CustomAimPoint? GTVector3
+---@field driverCockpit? string
+---@field driverViewConnectorName? string|table
+---@field driverViewPoint? GTVector3
+---@field AddPropVehicle? table
+---@field EPLRS? boolean Enhanced Position Location Reporting System (data link).
+---@field Crew? number 0 = no human sensor.
+---@field defaultStartAlarmState? number `GT_t.START_ALARM_STATES`: AUTO 0, GREEN 1, RED 2
+---@field maxDeviationRoll? number
+---@field maxDeviationPitch? number
+---@field AuthoritySector? number[]
+---@field warehouse? boolean
+---@field positioning? string
+
+---@class GTVisual
+---@field shape string Ground/naval EDM or .lods basename on a mounted model path.
+---@field shape_dstr? string Destroyed-model basename; some donors use an empty string.
+---@field fire_size? number Relative fire size after damage.
+---@field fire_pos? GTVector3 Fire origin offset in metres.
+---@field fire_time? number Fire duration in seconds.
+---@field min_time_agony? number
+---@field max_time_agony? number
+---@field agony_explosion_size? number
+---@field dust_pos? GTVector3
+---@field dirt_pos? GTVector3
+---@field IR? table
+
+---@class GTChassis
+---@field life? number Ground-unit chassis durability.
+---@field mass? number Vehicle mass in kilograms.
+---@field length? number Body length in metres.
+---@field width? number Body width in metres.
+---@field max_road_velocity? number Maximum road speed in metres/second.
+---@field max_acceleration? number
+---@field rotation_speed? number
+---@field min_turn_radius? number
+---@field max_slope? number
+---@field max_vert_obstacle? number
+---@field fordingDepth? number
+---@field engine_power? number
+---@field r_max? number Wheel radius in metres in wheeled-vehicle patterns.
+---@field gear_type? number `GT_t.GEAR_TYPES`: WHEELS 1, TRACKS 2, HUMAN 3, STATIONARY 4
+---@field X_gear_1? number
+---@field Y_gear_1? number
+---@field Z_gear_1? number
+---@field X_gear_2? number
+---@field Y_gear_2? number
+---@field Z_gear_2? number
+---@field r_track? number
+---@field armour_thickness? number m
+---@field trace_width? number Track mark width in metres.
+---@field canSwim? boolean
+---@field waterline_level? number
+---@field human_figure? boolean
+---@field collisionCage? GTVector3[] hull collision points {x, y, z} in metres relative to the unit origin (TechWeaponPack chassis KrAZ_258B1, hilux_pickup)
+---@field wheelPosts? GTWheelPost[] per-wheel suspension posts; replaces the X/Y/Z_gear_* contact model
+
+---@class GTWheelPost
+---@field pos GTVector3 wheel position {x, y, z} in metres
+---@field steering? boolean
+---@field TrailerLoadCoef? number share of trailer load carried by this post (KrAZ_258B1: 0.15 front, 0.175 rear)
+---@field BasicLength number
+---@field ReduceLength number
+---@field MinLength number
+---@field MaxLength number
+---@field SpringForceFactor number
+---@field SpringForceFactorRate number
+---@field StaticForce number
+---@field DirectDamperForceFactor number
+---@field BackDamperForceFactor number
+---@field BS_BasicLength? number bump-stop travel at the end of compression, metres
+---@field BS_SpringForceFactor? number
+---@field BS_DirectDamperForceFactor? number
+---@field GlideFrictionFactor number
+---@field StaticFrictionFactor number
+
+---@class GTSensor
+---@field height? number Sensor viewpoint height above the unit origin in metres.
+---@field pos? GTVector3 Sensor position relative to the unit.
+---@field max_range_finding_target? number Maximum target-ranging distance in metres.
+---@field min_range_finding_target? number Minimum target-ranging distance in metres.
+---@field max_alt_finding_target? number Maximum target altitude in metres.
+---@field min_alt_finding_target? number Minimum target altitude in metres.
+---@field laser? number|boolean
+
+---@class GTWeaponStations
+---@field [integer] GTWeaponStation
+---@field maxTargetDetectionRange? number Maximum distance in metres at which the weapon stations look for targets.
+---@field fire_on_march? boolean Allow firing while moving. On a towed trailer, set true to allow RED/GREEN alarm-state animation while towing.
+---@field radar_type? number Radar type in radar warnings (`wsRadar*` in `wsTypes.lua`): 102 long range, 103 medium range, 104 short range, 105 early warning, 109 optical. Not a launcher `type`.
+---@field radar_rotation_type? number
+---@field searchRadarMaxElevation? number rad
+---@field searchRadarFrequencies? number[][] Frequency bands in Hz, `{{from, to}, ...}`.
+---@field requiredUnits? table[] `{{<unit type>, <distance in m>, GT_t.REQUIRED_UNIT.*}}`: with NEED_PRESENT a launcher fires only with this unit in the same group and within the distance. Stock units use NEED_AI_ON.
+---@field isDetector? boolean Set by many stock search radars; the Rapier optical tracker uses it to find targets with its own sensors although it depends on another unit.
+---@field smoke? string[]
+
+---@class GTWeaponStation
+---@field center? string EDM pivot connector name.
+---@field pos? GTVector3 Local pivot position when no connector is used.
+---@field pointer? string EDM sight/reference connector.
+---@field angles? number[][] Firing limits in radians, one entry per sector: `{left, right, min elevation, max elevation}`; missing = log error `can't get angles`.
+---@field angles_mech? number[][] Mechanical limits, same layout as `angles`.
+---@field drawArgument1? integer EDM azimuth argument.
+---@field drawArgument2? integer EDM elevation argument.
+---@field omegaY? number Azimuth slew limit in radians/second.
+---@field omegaZ? number Elevation slew limit in radians/second.
+---@field pidY? table
+---@field pidZ? table
+---@field moveable? boolean Default true.
+---@field canSetTacticalDir? boolean Unit turns its body toward targets outside the station's arc; default false. Required for infantry.
+---@field mount_before_move? boolean Stow the station before moving.
+---@field animation_alarm_state? table Station-readiness timing (`time`, `arg`); keep its draw argument separate from model alarm state.
+---@field LN? GTLauncher[] Launchers on this station.
+---@field base? integer Index of the station that carries this one.
+---@field base_type? integer
+---@field reloadAngleY? number rad, azimuth while reloading
+---@field reloadAngleZ? number rad, elevation while reloading
+---@field area? string
+---@field cockpit? table Combined Arms sight: `{script, {x, y, z}, open = true}`; makes the station player-controllable.
+---@field reference_angle_Y? number rad, azimuth at rest
+---@field reference_angle_Z? number rad, elevation at rest
+---@field stabilizer? boolean
+---@field laser? boolean
+
+---@class GTLauncher
+---@field type? integer Role, table in ../../SKILL.md "Launcher types".
+---@field display_name? string
+---@field PL? GTProjectileLoader[] Ammunition/feed and reload entries.
+---@field BR? GTBarrel[] Muzzle, connector, and recoil geometry.
+---@field distanceMin? number Minimum engagement distance in metres.
+---@field distanceMax? number Maximum engagement distance in metres.
+---@field reactionTime? number s; artillery (FireAtPoint): delay from the order to the first aiming, when the unit cannot see the aim point itself (stock guns 100).
+---@field reactionTimeLOFAC? number s; artillery: replaces reactionTime when the unit sees the aim point itself (line of sight within its visual range; M-109: yes at 2 km, no at 8 km). Stock guns 3.
+---@field launch_delay? number s
+---@field max_number_of_missiles_channels? integer Number of missiles or targets one tracking station handles at once.
+---@field barrels_reload_type? integer `GT_t.BarrelsReloadTypes`: ORDINARY 1, SIMULTANEOUSLY 2, SEQUENTIALY 3
+---@field external_tracking_awacs? boolean By its name targets from AWACS.
+---@field maxShootingSpeed? number Maximum platform speed allowed for launcher use; `0` requires a stationary platform.
+---@field fireAnimationArgument? integer EDM firing argument.
+---@field sightMasterMode? integer Stock tanks/IFVs (M1A2, MaxxPro) set 1.
+---@field sightIndicationMode? integer Stock tanks (T-72B3, Pz IV H, M4 Sherman) set 1.
+---@field depends_on_unit? table[][] Required stations `{{{<unit type or "self">, <GT.WS index>}}}`, same group: outer list = any, inner list = all, `{"none"}` = also without; not set (also not in the template) = none. An index that does not exist crashes DCS.
+---@field aiming_director? boolean Fire-director station that inherits a gun's launcher (SON-9.lua).
+---@field connectorFire? boolean
+---@field show_external_missile? boolean Shows the missile model on its rail or tube connector.
+---@field sensor? table Aiming errors, e.g. from `GT_t.WSN_t[n]` (0 = no errors).
+---@field min_trg_alt? number Minimum target altitude in metres.
+---@field max_trg_alt? number Maximum target altitude in metres.
+---@field frequencyRange? number[] Tracking radar band in Hz, `{from, to}`.
+---@field reflection_limit? number Stock 0.02-0.22; by its name the smallest target reflection.
+---@field ECM_K? number Stock -1 to 0.8; by its name a jamming factor.
+---@field beamWidth? number rad
+
+---@class GTProjectileLoader
+---@field ammo_capacity? integer Number of loaded rounds.
+---@field type_ammunition? number[]|string Weapon `wsTypeOfWeapon`, or `"weapons.missiles.<name>"`, `"weapons.nurs.<name>"`.
+---@field name_ammunition? string Display name.
+---@field portionAmmoCapacity? integer Rounds per magazine, belt or reload.
+---@field portion_reload_time? number s
+---@field automaticLoader? boolean
+---@field shell_display_name? string
+---@field shell_name? string[] Referenced declared shell names.
+---@field reload_time? number Reload delay in seconds.
+---@field shot_delay? number Inter-shot interval in seconds.
+---@field switch_on_delay? number
+
+---@class GTBarrel
+---@field connector_name? string EDM muzzle or guide connector.
+---@field pos? GTVector3 Local muzzle offset.
+---@field drawArgument? integer
+---@field recoilArgument? integer
+---@field recoilTime? number
+---@field recoilT0? number
+---@field recoilT1? number
+---@field recoilT2? number
+
+---@class GTUnitSound
+---@field engine? string Engine `.sdef` key.
+---@field move? string Movement `.sdef` key.
+---@field starter? string Starter `.sdef` key.
+---@field turn? string Turning `.sdef` key.
+---@field radarRotation? string Radar-rotation `.sdef` key.
+---@field engine_pitch? number[][]
+---@field engine_vol_a? number[][]
+---@field engine_vol_v? number[][]
+---@field move_pitch? number[][]
+---@field move_vol? number[][]
+
+---@class GTAnimationArguments
+---@field alarm_state? integer Unit alarm-state draw argument; template 3, -1 = none.
+---@field locator_rotation? integer Rotating radar antenna; -1 = none.
+---@field wheels_rotation? integer Template: 8.
+---@field wheels_turn_angle? integer Template: 9.
+---@field rollers_rotation? integer Template: 14.
+---@field tracks_rotation? integer Template: 15.
+---@field body_swing_pitch? integer Template: 20.
+---@field body_swing_vertical? integer Template: 21.
+---@field body_swing_roll? integer Template: 22.
+---@field headlights? integer Headlight draw argument. DCS sets 0 by day and 1 at night, moving or stationary.
+---@field stoplights? integer Brake-light draw argument. AI ground-unit braking and stopping leave it at 0.
+---@field water_propeller? integer Ship propeller draw argument; template 65.
+---@field nav_lights? integer Template: 69.
+---@field radar1_rotation? integer Template: 1.
+---@field radar2_rotation? integer Template: 2.
+---@field radar3_rotation? integer Template: 3.
+---@field flag_animation? integer Template: 314.
+---@field alarm_state_sequence? table Several arguments with start and end times instead of `alarm_state` (NASAMS_SR.lua).
+
+---@class GTDamageArea
+---@field area_name string Damage area name.
+---@field area_arg? integer Draw argument for the damage area.
+---@field area_life? number
+---@field area_fire? table
+---@field armour? table `{width = <m>}`
+---@field belongsToRunway? boolean
+
+---@class GTShipData: GTData
+---@field life? number Ship life value.
+---@field mass? number Ship mass in kilograms.
+---@field riverCraft? boolean
+---@field max_velocity? number m/s
+---@field race_velocity? number m/s
+---@field economy_velocity? number m/s
+---@field economy_distance? number
+---@field race_distance? number
+---@field shipLength? number
+---@field Width? number
+---@field Height? number
+---@field Length? number
+---@field DeckLevel? number Deck height in metres.
+---@field X_nose? number m, bow position (bow wave)
+---@field X_tail? number m, stern position (wake)
+---@field Tail_Width? number m, wake width
+---@field draft? number
+---@field Gamma_max? number
+---@field Om? number
+---@field speedup? number
+---@field R_min? number m, turn radius
+---@field distFindObstacles? number
+---@field RCS? number Estimated radar cross-section in square metres.
+---@field airFindDist? number m, detection range against air targets; also the sensor range when `sensor` is missing
+---@field airWeaponDist? number m, engagement range against air targets
+---@field radar1_period? number s per turn
+---@field radar2_period? number s per turn
+---@field numParking? integer
+---@field Helicopter_Num_? integer
+---@field Landing_Point? GTVector3
+---@field Categories? table[]
+---@field Singleton? string
+---@field exhaust? table[]
+
+---@class GTStaticData: GTData
+---@field ShapeName string Model basename for a direct static, heliport, or cargo descriptor.
+---@field ShapeNameDestr? string Destroyed model basename when separately defined.
+---@field Life? number Static object life value.
+---@field SeaObject? boolean Water-surface placement setting.
+---@field isPutToWater? boolean Water-placement setting.
+---@field subCategory? string Static ME subtype (e.g. `SeaShelfObject`).
+---@field numParking? integer Heliport parking count.
+---@field mass? number Cargo mass in kilograms.
+---@field minMass? number Minimum editable cargo mass in kilograms.
+---@field maxMass? number Maximum editable cargo mass in kilograms.
+---@field couldCargo? boolean Enables a static as sling-load cargo.
+---@field AttachPoint? number[] Model-local sling hook point `{x, y, z}` in metres (x forward, y up, z lateral), used when the model has no `AttachPoint` connector. Without either, the hook sits at the model box x/z centre, 2 m above the box top.
+---@field canExplode? boolean
+---@field classname? string
+---@field positioning? string
+
+---@class GTShapeEntry
+---@field file string Shape basename to register.
+---@field username? string
+---@field name? string Secondary shape name.
+---@field life? number Shape life value.
+---@field desrt? string Destroyed shape basename or `self`.
+---@field classname? string Shape class (e.g. `lLandVehicle`, `lOilPlatform`).
+---@field positioning? string Placement, stock comments: BYNORMAL up axis = surface normal; ONLYHEIGTH y = surface height; BY_XZ x and z axes projected onto the surface; ADD_HEIGTH surface height added; NO no change. Also used: YES.
+---@field iscrashmodel? boolean
+---@field fire? number[]
+---@field expMass? number
+
+---@class GT_t
+---@field generic table Shared base template.
+---@field generic_vehicle table Shared vehicle template.
+---@field generic_stationary table Stationary ground-unit template.
+---@field generic_wheel_vehicle table Wheeled-vehicle template.
+---@field generic_wheel_IFV table
+---@field generic_track_vehicle table
+---@field generic_track_IFV table
+---@field generic_tank table
+---@field generic_human table Infantry template.
+---@field generic_ship table Naval template.
+---@field CH_t table<string, table> Chassis and movement/animation templates.
+---@field SN_visual GTSensor Visual sensor template.
+---@field LN_t table<string, GTLauncher> Launcher templates.
+---@field WS_t table<string, GTWeaponStation> Weapon-station templates.
+---@field AAA_PIDY table AAA azimuth PID set for GTWeaponStation.pidY (stock S-60, ZSU-57-2).
+---@field AAA_PIDZ table AAA elevation PID set for GTWeaponStation.pidZ.
+---@field WSN_t table<number, table> Aiming errors (`deviation_error_*`) for GTLauncher.sensor.
+---@field SS_t table
+---@field BarrelsReloadTypes table<string, integer>
+---@field GEAR_TYPES table<string, integer>
+---@field START_ALARM_STATES table<string, integer>
+---@field REQUIRED_UNIT table<string, integer> NEED_PRESENT 1, NEED_AI_ON 2, NEED_ALARMED 3
+---@field OLS_TYPE table
+---@field ws integer Weapon-station index counter; reset before allocating a unit's stations.
+---@field inc_ws fun(): integer Allocates the next weapon-station index.

@@ -1,0 +1,6 @@
+model = {
+    lods = {
+        { "Daimler_AC.edm", 2000.0 },
+    },
+    collision_shell = "oc_car_daimler_armored_collision.edm",
+}

@@ -1,0 +1,91 @@
+---@meta
+-------------------------------------------------------------------------------
+--- Schema: make_flyable FM suspension element (one entry per gear post in the FM table's `suspension` list)
+--- Referenced by: ../dcs-fm/references/stubs/fm.lua
+--- Integration, the strut force formula and post indexes: SKILL.md
+-------------------------------------------------------------------------------
+
+---@class FMSuspensionElement
+-- Post identity, mass and damage
+---@field collision_shell_name? string matching EDM wheel collision-helper name
+---@field mass? number kg; wheel + tire mass; default 3
+---@field wheel_mass? number no effect; set the wheel + tire mass in mass (F-4E does; C-130J sets wheel_mass)
+---@field moment_of_inertia? number[] element inertia values; index 2 (y) is used for self-orienting wheel position
+---@field damage_element? integer aircraft Damage cell index of this post's wheel; omitted: all posts share one damage element
+---@field damage_omega? number rad/s; maximum self-orienting wheel yaw rate; the wheel is damaged (stuck) above it
+---@field allowable_hard_contact_length? number m; over-travel past amortizer_min_length a leg survives before it collapses
+-- Steering and self-orienting (castering) wheels
+---@field wheel_axle_offset? number m; horizontal offset of a steerable/self-orienting wheel center from the strut axis
+---@field axle_angle? number rad; angle from the horizontal plane of the wheel_axle_offset segment
+---@field yaw_limit? number rad; default 1.5533 (89 deg); min/max steerable or self-orienting wheel angle
+---@field self_attitude? boolean true: self-orienting (castering) wheel, not controlled by the pilot
+---@field filter_yaw? boolean default true: smooths the EFM-commanded wheel angle in steering physics and arg_wheel_yaw; false: immediate (F/A-18C, F-16C, F-5E, JF-17, C-130J, AH-64D)
+---@field moment_limit? number maximum moment turning a self-orienting (self_attitude) wheel; lower values swivel it less, 1 keeps it straight; default acts like 750 or more (F/A-18C, F-16C, F-5E, JF-17, AH-64D: 750; C-130J: 5750); no effect on a steered wheel
+---@field damper_coeff? number default 30; viscous damping of a self-orienting (castering) wheel's yaw rate, not strut damping; 30 leaves a free caster shimmying, 3000 damps it about tenfold
+---@field AxleFric0s? number friction moment on the swivel of a self-orienting (self_attitude) wheel while it swivels slower than AxleFricVs; omitted = 0 (AH-64D tail wheel: 190); no effect on wheel rolling
+---@field AxleFric0f? number friction moment on the swivel while it swivels faster than AxleFricVf; omitted = 0 (AH-64D: 4); 500 nearly stops a caster from swivelling
+---@field AxleFricVs? number rad/s; swivel speed below which AxleFric0s applies (AH-64D: 0.1)
+---@field AxleFricVf? number rad/s; swivel speed above which AxleFric0f applies (AH-64D: 1.0)
+---@field axle_omega_limited? boolean default false; true enables axle_omega_limit (AH-64D tail wheel: true)
+---@field axle_omega_limit? number rad/s; maximum swivel speed of a self-orienting (self_attitude) wheel while axle_omega_limited = true; default 0.5 (AH-64D: 2.0)
+---@field wheel_can_rotate_while_not_spin? boolean default false: a self-orienting wheel swivels only a few degrees while not rolling (aircraft turning on the spot); true: up to yaw_limit (AH-64D tail wheel)
+---@field influence_of_pos_z_to_V_l_z? boolean false stops the nose moving sideways when a nose wheel with nonzero axle offset is steered
+-- Strut: main spring, second spring, dampers
+---@field amortizer_min_length? number m; minimum strut length
+---@field amortizer_max_length? number m; maximum strut length (arg_amortizer 0); default 0.397
+---@field amortizer_basic_length? number m; spring reference length: compression = amortizer_basic_length - strut length; also the strut length in the air, up to amortizer_max_length; default amortizer_max_length
+---@field amortizer_reduce_length? number m; travel from amortizer_max_length over which preload and spring fade in; default 0.377
+---@field amortizer_static_force? number N; spring preload; default 80000
+---@field amortizer_spring_force_factor? number spring coefficient; N/m when amortizer_spring_force_factor_rate = 1; default 1.6e13 (with the default rate 20)
+---@field amortizer_spring_force_factor_rate? number exponent of compression in the spring force (rate 2: factor * compression ^ 2); default 20
+---@field amortizer_direct_damper_force_factor? number N*s/m; compression damping per strut speed; default 45000
+---@field amortizer_back_damper_force_factor? number N*s/m; rebound damping per strut speed; default 15000
+---@field amortizer_direct_damper_smoothing_factor? number s; compression damping scaled by min(1, s * (amortizer_max_length - strut length) / amortizer_max_length) when s > 1; default 1 (F/A-18C: 1 / 0.75)
+---@field amortizer_spring2_min_length? number m; the second spring's length is held at least at this value, capping its force at factor * (basic - min) ^ rate (F/A-18C: not set)
+---@field amortizer_spring2_max_length? number m; the second spring's length is held at most at this value: below amortizer_spring2_basic_length it pushes with factor * (basic - max) ^ rate even at full extension (F/A-18C: max = basic)
+---@field amortizer_spring2_basic_length? number m; strut length below which a second spring pushes in addition to the main spring, without fade (F/A-18C mains: 0.15); default amortizer_spring2_max_length
+---@field amortizer_spring2_spring_force_factor? number second-spring force = factor * (amortizer_spring2_basic_length - strut length) ^ amortizer_spring2_spring_force_factor_rate; N/m when rate = 1 (F/A-18C: 4000000)
+---@field amortizer_spring2_spring_force_factor_rate? number exponent of the second-spring force (F/A-18C: 1.5)
+---@field amortizer_direct_damper2_force_factor? number N*s/m; extra damping opposing compression while the second spring is engaged (strut shorter than amortizer_spring2_basic_length), added to amortizer_direct_damper_force_factor (F/A-18C: 0)
+---@field amortizer_back_damper2_force_factor? number N*s/m; extra damping opposing rebound while the second spring is engaged, added to amortizer_back_damper_force_factor (F/A-18C: 0)
+---@field amortizer_direct_damper2_smoothing_factor? number default 1 = no effect; the same build-up for amortizer_direct_damper2_force_factor (F/A-18C: 1 / 0.75)
+-- Wheel and tire
+---@field wheel_radius? number m; default 0.308; tire radius; keep it equal to the visible wheel and the descriptor wheel diameter / 2
+---@field wheel_moment_of_inertia? number kg*m^2; default 3.6
+---@field wheel_static_friction_factor? number default 0.65
+---@field wheel_side_friction_factor? number default 0.65
+---@field wheel_side_force_limit? number N; maximum tire force across the wheel (sideways in the wheel's own direction, also on a steered wheel); omitted = no limit; beyond it the wheel slides (official main gears: 40000 F/A-18C, 50000 F-100D)
+---@field wheel_roll_friction_factor? number default 0.025
+---@field wheel_glide_friction_factor? number default 0.28
+---@field wheel_kz_factor? number dimensionless; reduces total friction force during lateral wheel gliding per installed comments; unknown, absent/0.1/0.3/1.0 showed no effect in a sideways slide or a locked-wheel skid
+---@field wheel_ground_block_flag? boolean false ignores ground relief in wheel friction; used to ease nose/tail wheel taxiing on unprepared fields
+---@field noise_k? number default 1; per-post ground-roughness amplitude: strut force and compression jitter scale with it and grow with ground speed up to about 20 m/s; 0 gives a smooth runway
+---@field wheel_brake_moment_max? number N*m; default 15000; brake torque capacity
+---@field wheel_damage_force_factor? number deprecated in installed comments
+---@field wheel_damage_speedX? number m/s; default 77; wheel speed where overspeed damage probability becomes nonzero
+---@field wheel_damage_delta_speedX? number m/s; default 28; overspeed damage reaches 100% above wheel_damage_speedX + this value
+---@field wheel_damage_speed? number no effect; use wheel_damage_speedX (F-4E and F-14 set both names)
+-- Anti-skid
+---@field anti_skid_installed? boolean DCS anti-skid on this post; acts only while the EFM returns a positive ED_FM_ANTI_SKID_ENABLE
+---@field anti_skid_improved? boolean F-4E comment: enables "precise" anti-skid; unknown, no effect observed
+---@field anti_skid_gain? number F-4E comment: BrakePower_actual = BrakePower_pilot * (wheel_speed_max - anti_skid_gain * wheel_speed_difference) / wheel_speed_max; unknown, 50..1000 showed no effect near or far above the lock limit, symmetric or one-sided braking
+---@field crossover_locked_wheel_protection? boolean F-4E comment: enable on both symmetric wheels of a pair; unknown, no effect observed with one main locked
+---@field crossover_locked_wheel_protection_wheel? integer opposite main wheel; unknown whether by suspension index or arg_post (neither showed an effect); F-4E, F/A-18C, C-130J: 2 on the left main, 1 on the right main
+---@field crossover_locked_wheel_protection_speed_min? number m/s; protection is off when both wheels of the pair are below this speed
+-- Draw arguments DCS writes for this post
+---@field arg_post? integer draw argument DCS sets to the post's ED_FM_SUSPENSION_<n>_GEAR_POST_STATE, or to its collapse value until repair; default by table position: 0, 5, 3 (stock: 0 nose, 5 left, 3 right)
+---@field arg_amortizer? integer draw argument DCS writes with (amortizer_max_length - strut length) / (amortizer_max_length - amortizer_min_length), 0..1 (equal to ed_fm_suspension_info.struct_compression)
+---@field arg_wheel_rotation? integer draw argument DCS writes with the wheel spin, 0..1 per turn, increasing while the aircraft rolls forward; visual only
+---@field arg_wheel_yaw? integer draw argument for the post's wheel yaw; post 0 defaults to 2
+---@field arg_wheel_damage? integer default 134 + zero-based post index; draw argument DCS writes every frame with this wheel's damage: 0 intact, 0.5 after wheel_damage_speedX overspeed damage (any critical_damage); never -1: DCS crashes when the mission ends
+-- Keys with no known use
+---@field track_width? number default 0; set by no installed module; unknown, no physics effect observed (parked loads, force points and braking unchanged at 2.0)
+---@field drag_factor? number unknown; set by no installed module
+---@field state_angle_0? number unknown; gear-leg geometry, no installed module sets a nonzero value
+---@field state_angle_1? number unknown; gear-leg geometry, no installed module sets a nonzero value
+---@field mount_pivot_x? number unknown; gear-leg geometry, no installed module sets a nonzero value
+---@field mount_pivot_y? number unknown; gear-leg geometry, no installed module sets a nonzero value
+---@field mount_post_radius? number unknown; gear-leg geometry, no installed module sets a nonzero value
+---@field mount_length? number unknown; gear-leg geometry, no installed module sets a nonzero value
+---@field mount_angle_1? number unknown; gear-leg geometry, no installed module sets a nonzero value
+---@field post_length? number unknown; gear-leg geometry, no installed module sets a nonzero value

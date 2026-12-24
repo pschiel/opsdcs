@@ -1,0 +1,6 @@
+---@meta
+------------------------------------------------------------------------------
+--- Global/module: `debug` (standard Lua 5.1; LuaLS supplies the typed standard declarations)
+--- Members in DCS: debug, getfenv, gethook, getinfo, getlocal, getmetatable, setfenv,
+--- sethook, setlocal, setmetatable, traceback.
+------------------------------------------------------------------------------

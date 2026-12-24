@@ -1,0 +1,317 @@
+---@meta
+-------------------------------------------------------------------------------
+--- Schema: aircraft descriptor passed to add_aircraft(...). AircraftData is split by topic:
+--- aircraft.lua (identity, shapes, geometry, masses, AI limits, gear, engines, effects, lights,
+--- runways, failures, ME properties, cargo), aircraft-crew.lua, aircraft-systems.lua,
+--- aircraft-weapons.lua, aircraft-damage.lua, aircraft-helicopter.lua.
+--- Environment API: ../dcs-plugin/references/stubs/plugin.lua
+--- Install references: CoreMods/aircraft/F-4E/Entry/F-4E.lua, CoreMods/aircraft/F-100D/Entry/F-100D.lua,
+--- Mods/aircraft/C130J/Entry/C_130J_30.lua; shared helpers Scripts/Aircrafts/_Common/Damage.lua, Lights.lua.
+-------------------------------------------------------------------------------
+
+--- Shared aliases
+---{ x, y, z } in aircraft/model space
+---@alias AircraftVec3 number[]
+
+---value returned by aircraft_task(...)
+---@alias AircraftTask table
+
+--- Aircraft descriptor (add_aircraft)
+---@class AircraftData
+--- Identity, registration and Mission Editor
+---@field index? integer separate aircraft-record index; not required for normal mod registration
+---@field Name string internal aircraft type identifier
+---@field DisplayName string localized human-facing name
+---@field DisplayNameShort? string short type label in the role/slot selection list and the multiplayer dynamic-spawn list; DisplayName when nil
+---@field livery_entry? string livery folder name, Liveries/<livery_entry>/; default Name; another type's name shares that type's liveries
+---@field date_of_introduction? number service-entry year as a decimal year, e.g. 1944.5; default 1951; effect unknown
+---@field country_of_origin? string country of origin code, e.g. "USA", "UK", "GER", "RUS", "SUN" (USSR), "CHN"; default "USA"; effect unknown
+---@field Picture? string UI/encyclopedia image filename
+---@field Rate? number|string multiplayer reward-point value; official files use both numbers and numeric strings
+---@field Shape string primary external EDM shape basename
+---@field WorldID? integer Level-4 wsType ID or WSTYPE_PLACEHOLDER
+---@field Countries? string[] Mission Editor country availability by full country name
+---@field EPLRS? boolean EPLRS datalink capability; mission EPLRS commands and datalink displays use EPLRS-capable units
+---@field shape_table_data AircraftShapeData[] primary and optional destroyed-shape registration records
+---@field mapclasskey? string map symbol key in MissionEditor/data/NewMap/classifier.lua, e.g. "P0091000024" fighter, "P0091000023" UAV
+---@field attribute table wsType hierarchy followed by role/capability classification tags
+---@field Categories? string[] copied CLSID/name pairs, e.g. {"{78EFB7A2-FD52-4b57-A6A6-3BF0E1D6555F}", "Interceptor"}; CLSIDs undefined in Lua; {} is common
+---@field sounderName? string Lua sounder key under Sounds/Sounders/<key>.lua
+---@field singleInFlight? boolean restricts the type to single-aircraft flights/groups
+---@field SpecificCallnames? table<string, string[][]> Mission Editor callsigns per country name: {["USA"] = {{_("Viper"), "Viper"}, ...}}, each entry {localized label, name}; built into the callsign database at DCS start. Without it the Mission Editor offers the generic callsigns of the aircraft category
+---@field InheriteCommonCallnames? boolean default false; true adds the common callsigns (Chevy, Colt, Dodge, Enfield, Ford, Pontiac, Springfield, Uzi) to SpecificCallnames. Key spelling is the DCS key; InheritCommonCallnames is not read
+---@field InheritCommonCallnames? boolean no effect; misspelling of InheriteCommonCallnames
+---@field encyclopedia_hidden? boolean true hides the type from the Mission Editor encyclopedia (the same as "encyclopedia_hidden" in tags or add_attributes); official FC duplicates and the old F-5E
+---@field PointTakeOff? string[] static types (subCategory "PointTakeOff") the Mission Editor lets the plane group start from; F-100D {"Zell"} (zero-length launcher)
+---@field country_of_orgin? string no effect; misspelling of country_of_origin (Christen Eagle II, F4U-1D, AT-28)
+---@field ManualPath? string unknown; ED WWII and TF-51D
+---@field Aliases? table core database only
+---@field refueling_points_compartibility? table core database only
+---@field exhaust_data? table core database only
+--- Geometry and signature
+---@field length number aircraft length in metres
+---@field height number aircraft height in metres
+---@field wing_area? number reference wing area in square metres
+---@field wing_span? number physical wingspan in metres
+---@field bigParkingRamp? boolean legacy Mission Editor parking filter only; stands are matched by wing_span (rotor_diameter), length and height
+---@field wing_chord? number no observed effect
+---@field AirframeProperties? table # {foreplane = {area, span, mean_chord, mean_chord_position, mean_chord_position_y, sweep_angle, sweep_angle_25, tip_pos = {x, y, z}}}: canard; under load DCS adds two wingtip-style trails at tip_pos (mirrored), AI and player; tip_pos z is the left tip (negative). Visual only
+---@field wing_type? integer FIXED_WING 0, VARIABLE_GEOMETRY 1, FOLDED_WING 2, VARIABLE_GEOMETRY_FOLDED 3; the names are globals in the descriptor environment
+---@field wing_tip_pos? AircraftVec3 right wingtip, aircraft frame {forward, up, right}; mirrored to the left tip; origin of the wingtip condensation trails; wake vortex cores trail at 0.8 * z either side of the centreline
+---@field effects_presets? AircraftEffectPreset[] per-aircraft effects such as the over-wing vapour cloud
+---@field RCS? number radar cross section in square metres; external stores add their own RCS; stores on Type 2 (bay) stations add none while the doors are closed
+---@field pylon_RCS? number m^2, default 0; subtracted from RCS for each external station loaded with "<CLEAN>" (pylon removed); total store contribution not below -0.9 * RCS
+---@field bay_RCS? number m^2, default 0.5; added to RCS while the bomb-bay doors (arg 26) are open; set 0 for a stealth aircraft
+---@field visualIR? {coeffs: number[][]} FLIR heat model: 4 rows {heat collect, heat loss, texture coef, texture base value} for engines/equipment, aerodynamic heating, weapon/cannon, hull; effect unknown
+---@field wing_ad_sections? table unknown; ED WWII only
+---@field SolveTriangles? table unknown; Su-34 only
+--- Airframe systems: speed brake, spoilers, chute, refuelling
+---@field has_speedbrake? boolean enables the speed brake (AI; the player needs an FM DLL)
+---@field has_interceptors? boolean AI roll spoilers
+---@field has_thrustReverser? boolean AI thrust reverser on the landing rollout, instead of the drag chute
+---@field brakeshute_name? string|integer released brake-chute shape name; 0 denotes no separate released shape
+---@field stores_number? integer legacy total stores/stations count; current descriptors can mark it unused
+---@field tanker_type? integer receiver interface: 0 none, 1 boom (refuels only from boom tankers), 2 or 4 probe (refuels only from drogue tankers)
+---@field air_refuel_receptacle_pos? number[] # {x, y, z} receiver refuelling point, m; used only when the model has no matching refuelling connector
+---@field is_tanker? boolean|integer fuel-provider flag; official descriptors also contain legacy numeric values
+---@field refueling_points_count? integer declared number of tanker outlets; official tables can disagree with the array length
+---@field refueling_points? AircraftRefuelingPoint[] tanker outlet positions and receiver compatibility
+--- UI/encyclopedia values (display only)
+---@field EmptyWeight? number|string overwritten by add_aircraft with M_empty
+---@field MaxFuelWeight? number|string overwritten by add_aircraft with M_fuel_max
+---@field MaxHeight? number|string overwritten by add_aircraft with H_max
+---@field MaxSpeed? number|string UI maximum speed in kilometres per hour; simulation speed fields use m/s
+---@field MaxTakeOffWeight? number|string overwritten by add_aircraft with M_max
+---@field WingSpan? number|string UI wingspan in metres; distinct from wing_span
+--- Masses and fuel
+---@field M_empty number empty mass used by DCS, in kilograms; included equipment/crew is aircraft-specific; ME transport capacity for embark actions = M_max - M_empty - payload
+---@field M_nominal number reference mass in kg for the AI g limit: AI manoeuvre g scales with M_nominal / current mass
+---@field M_max number maximum aircraft/takeoff mass in kilograms; see M_empty
+---@field center_of_mass? number[] # {x, y, z} metres from the model origin, empty-weight CG; unknown; no effect observed
+---@field M_fuel_max number maximum internal fuel mass in kilograms
+---@field M_fuel_per_tank? number[] kg per fuel tank; with XRayShape the fuel of innard XFuelTank<n> (n = index - 1); ED WWII, CH-47F
+---@field M_Boost_Mixt_max? number kg of piston boost/injection liquid (MW 50, water-methanol); unknown; ED WWII only
+---@field Boost_Mixt_type? integer boost liquid type (P-47D-30: 2); unknown; ED WWII only
+---@field defFuelRatio? number ME default fuel load as a fraction of MaxFuelWeight; default 1
+--- AI performance and limits (also ME defaults and FC3 warnings)
+---@field H_max number ME maximum paratrooper-drop altitude in m
+---@field CAS_min number AI-refuelling minimum speed, m/s indicated: an AI tanker refuelling this aircraft flies at least 1.6 * CAS_min, capped by this aircraft's V_max
+---@field average_fuel_consumption? number no effect
+---@field V_opt number AI cruise speed in m/s; ME default waypoint speed (new waypoints; all waypoints on type change)
+---@field V_take_off number AI roll-spoiler gain (has_interceptors): high below V_take_off, normal above ~1.5 * V_take_off
+---@field V_land number ME minimum waypoint speed for planes in m/s (default 250 km/h)
+---@field V_max_sea_level number maximum AI indicated airspeed in m/s, applied at all altitudes; also caps the takeoff roll, so keep it above the lift-off speed
+---@field V_max_h number maximum AI speed at altitude in m/s; ME default waypoint speed min(240, 0.7 * V_max_h) when V_opt is nil
+---@field Vy_max number no effect
+---@field Mach_max number maximum AI Mach number; caps AI speed
+---@field Ny_min number AI minimum g in pushovers
+---@field Ny_max number AI manoeuvre load factor in g, scaled by M_nominal / current mass; not a hard limit
+---@field Ny_max_e number player over-g warning limit (FC3 avionics profile)
+---@field AOA_take_off number AI takeoff rotation and landing approach angle of attack in radians
+---@field bank_angle_max number AI bank angle in turns, degrees; minimum 30
+---@field flaps_maneuver number AI takeoff flap fraction: takeoff lift adds flaps_maneuver * cy_flap (approach uses full flaps)
+---@field range? number km; helicopter AI fuel burn per km = M_fuel_max / range
+--- Landing gear
+---@field has_differential_stabilizer? boolean whether differential stabilizers are available
+---@field tand_gear_max? number tangent of the maximum nose/front-wheel steering angle (below 90 deg; otherwise set wheel_steering_angle_max); scales nose-wheel arg 2 when wheel_steering_angle_max is not set
+---@field nose_gear_pos? AircraftVec3 nose/central gear reference coordinate in metres
+---@field nose_gear_amortizer_direct_stroke? number full-extension offset of the nose contact point from nose_gear_pos in metres; 0 = at nose_gear_pos
+---@field nose_gear_hiking? number m; AI nose-strut extension on the takeoff roll; must be smaller than nose_gear_amortizer_direct_stroke - nose_gear_amortizer_reversal_stroke
+---@field nose_gear_amortizer_reversal_stroke? number full-compression offset in metres; negative moves the contact point up
+---@field nose_gear_amortizer_normal_weight_stroke? number parked-compression offset in metres; AI helicopters use lead_stock_support instead
+---@field nose_gear_wheel_diameter? number nose-gear wheel diameter in metres
+---@field main_gear_pos? AircraftVec3 main-gear reference coordinate in metres
+---@field nose_gear_door_close_after_retract? boolean false: AI gear doors (args 115-117) stay open while the gear is down; true (default): they open only during gear travel
+---@field main_gear_door_close_after_retract? boolean false: AI gear doors (args 115-117) stay open while the gear is down; true (default): they open only during gear travel
+---@field undercarriage_movement? integer 1 (default): built-in gear actuator, strut mechanimations ignored; 2: only mechanimations LeftStrut, RightStrut and CentralStrut (nose) move the gear
+---@field undercarriage_transmission? string initial drive of mechanimations LeftStrut/RightStrut/CentralStrut entries: "Nil", "Mechanical" (default), "Electrical", "Hydraulic", "HydraulicGravityAssisted", "Pneumatic", "PneumaticGravityAssisted", "Magnetic"; no effect without those entries
+---@field bomb_bay_movement? integer 1 (default): built-in bomb doors (arg 26) for internal-bay stations (pylon Type 2); 2: arg 26 driven by mechanimations.BombBay, Close->Open before release, Open->Close after
+---@field wheel_steering_angle_max? number rad; nose-wheel steering angle at arg 2 = 1; takes precedence over tand_gear_max
+---@field doors_movement? integer multiplayer door replication: 1 (default) Door0 follows the canopy/door state; 2 Door0-Door11 states replicate individually
+---@field doors_transmission? string initial drive of mechanimations Door0-Door11; same values as undercarriage_transmission
+---@field flaps_transmission? string unknown; no effect observed
+---@field launch_bar_connected_arg_value? number launch bar arg 85 value for the catapult-connected state; the AI hooked launch-bar position follows it
+---@field openRamp? integer 1: Mission Editor allows plane Cargo Transportation (first waypoint) and Cargo Unload tasks without the "Transports" attribute
+---@field encyclopediaAnimation? {args?: table<integer, number>, children?: {model: string, connector: string, attach_point?: string, args?: table<integer, number>}[]} draw args set on the Encyclopedia and Mission Editor payload/vehicle/static preview models; children attaches extra models at a connector (Encyclopedia only)
+---@field main_gear_amortizer_direct_stroke? number full-extension offset of the main contact point from main_gear_pos in metres; 0 = at main_gear_pos
+---@field main_gear_amortizer_reversal_stroke? number full-compression offset in metres; negative moves the contact point up
+---@field main_gear_amortizer_normal_weight_stroke? number parked-compression offset in metres; AI helicopters use lead_stock_main instead
+---@field main_gear_wheel_diameter? number main-gear wheel diameter in metres
+---@field tandem_gear_pos? AircraftVec3 single centreline aft main gear (AV-8B bicycle layout; mirrored main_gear_pos = outriggers); does not change AI or static ground placement
+---@field tandem_gear_wheel_diameter? number aft gear wheel diameter in metres; AV-8B
+---@field tandem_gear_amortizer_direct_stroke? number AV-8B; effect unknown
+---@field tandem_gear_amortizer_reversal_stroke? number AV-8B; effect unknown
+---@field tandem_gear_amortizer_normal_weight_stroke? number no effect on arg 343 or AI/static placement
+---@field desrt? string no effect at top level (F-5E); belongs in shape_table_data
+--- Engines: afterburner, count, IR, nozzles
+---@field has_afteburner? boolean enables the afterburner above ForsRUD, the engines_nozzles flame and the generic afterburner sounds (dcs-sound references/aircraft-builtin-sounds.md); DCS field spelling is intentional
+---@field thrust_sum_max? number no effect
+---@field thrust_sum_ab? number no effect
+---@field engines_count? integer number of engines represented by the descriptor
+---@field IR_emission_coeff? number relative normal/dry infrared emission; 1 is the installed Su-27 dry reference
+---@field IR_emission_coeff_ab? number relative afterburning infrared emission
+---@field engines_nozzles? AircraftEngineNozzle[] engine exhaust/nozzle effect definitions
+--- Engines: propeller blur and shaft animation (prop geometry in SFM_Data.engine, fm.lua)
+---@field propellorShapeType? AircraftPropellorShapeType propeller drawing and arguments
+---@field propellorShapeName? string blade FBX for the "3ARG_PROC_BLUR" disc; without it DCS writes no prop args and the props stand still
+---@field propellorShapeNames? string[] blade FBX per propeller variant for the "3ARG_PROC_BLUR" disc, instead of propellorShapeName; selected by the AddPropAircraft comboList with id "PropellorType" (value 0 = first entry)
+---@field coreShaftShapeType? string # "NIL" stops the engine-rotation args 324+
+---@field debrisGeneration? integer|boolean 1 or true on official aircraft with propellorShapeType "3ARG_PROC_BLUR"; effect unknown
+---@field propellorShapeHubs? number[][] unknown; Yak-52 only, one {x, y} per propeller variant
+---@field propellorShapeHub? number[] unknown; unused in installed aircraft
+---@field propellorShapeBlurX? number no effect; not read (C-130J 0.6, Bf-109K-4 1.0)
+--- Cargo
+---@field InternalCargo? AircraftInternalCargo internal cargo and troop bay
+---@field helicopter_hook_pos? AircraftVec3 sling hook point, aircraft frame {forward, up, right}
+---@field h_max_gear_hook? number m; no effect on player or AI sling hookup (0.5-100)
+---@field cargo_radius_in_menu? number m, default 2000; F6 cargo list and Unit.getNearestCargos() include cargo statics closer than this
+---@field cargo_max_weight? number kg, default 5000; F6 cargo list and Unit.getNearestCargos() include cargo statics up to this mass
+--- Flight model and engine data
+---@field SFM_Data? AircraftSFMData built-in aircraft SFM/AI data; schema and equations are owned by dcs-fm
+--- Lights, runways, failures and properties
+---@field lights_data? AircraftLightCollection external aircraft-light collections grouped by WOLALIGHT_* category
+---@field LandRWCategories? AircraftRunwayCategory[] allowed runway/carrier categories for landing; Name: "AircraftCarrier", "AircraftCarrier With Catapult", "AircraftCarrier With Arresting Gear", "AircraftCarrier With Tramplin"
+---@field TakeOffRWCategories? AircraftRunwayCategory[] allowed runway/carrier categories for takeoff; same Name values
+---@field takeoff_and_landing_type? AircraftTakeoffLandingType default "CTOL"
+---@field ColdStartDefaultControls? table<integer, number> # {[arg] = value}: exterior draw args set on a cold-start spawn; after engine start the AI resets the args it drives (flaps 9/10, chocks 23), other args keep the value
+---@field engines_startup_sequence? integer[] 0-based engine indices in AI cold-start order, e.g. {2, 3, 0, 1}; default {0, 1, ...}; engines start one after another
+---@field Failures? AircraftFailure[] Mission Editor/system failure catalogue
+---@field AddPropAircraft? AircraftProperty[] aircraft-specific Mission Editor properties; cockpit Lua reads a unit's value with get_aircraft_property(id)
+
+---@class AircraftShapeData
+---@field name? string shape record name
+---@field file string EDM shape basename
+---@field username? string object name associated with the primary shape; input-profile key when the aircraft has no input_profile_entry
+---@field index? integer Level-4 wsType ID or WSTYPE_PLACEHOLDER
+---@field life? number shape health/lifebar value
+---@field vis? number visibility gain
+---@field desrt? string destroyed-object shape basename
+---@field fire? number[] ground-fire duration in seconds and size in metres
+---@field drawonmap? boolean no effect; template line copied into many descriptors (always true)
+
+---@class AircraftRefuelingPoint
+---@field pos AircraftVec3 outlet position: fore/aft, up/down, left/right
+---@field clientType integer receiver bitmask: 1 small, 2 large, 3 both (official tankers use 3); a receiver with attribute[3] = wsType_Bomber is large, a fighter is small
+
+---exhaust effects of one engine; engines_nozzles[n] belongs to engine n (engine 1 = leftmost)
+---@class AircraftEngineNozzle
+---@field pos AircraftVec3 nozzle exit, aircraft frame {forward, up, right}; heat blur and flame start here
+---@field elevation? number afterburner-cone elevation
+---@field diameter? number afterburner flame diameter in metres
+---@field exhaust_length_ab? number afterburner flame length in metres
+---@field exhaust_length_ab_K? number afterburner animation coefficient
+---@field smokiness_level? number whiteness/density of the afterburner trail; 1.0 is much whiter than 0.3
+---@field engine_number? integer engine that switches this nozzle's flame: 1 = arg 29, 2 = arg 28; default: the entry's index
+---@field afterburner_circles_count? integer number of shock-diamond (flame circle) groups along the afterburner flame, equally spaced
+---@field afterburner_circles_pos? number[] # {start, span}, fractions of flame length; circle j at start + span * j/count; e.g. {0.2, 0.8}
+---@field afterburner_circles_scale? number size of the individual flame circles
+---@field afterburner_effect_texture? string flame texture name; "<name>_circle" is loaded with it
+---@field afterburner_light_color? number[] # {r, g, b} 0..1; no visible effect on the afterburner flame or glow; FA-18C {1, 1, 1}, F-5E 2024 {0.6, 0.6, 0.6}
+
+---@alias AircraftEffectType
+---| "JET_ENGINE_STARTUP_BLAST" # EFM "JetEngineStartup" flame
+---| "APU_STARTUP_BLAST" # fired by ED module code only; its `file` registers a uh1h_pipeJetFire preset
+---| "OVERWING_VAPOR" # over-wing vapor
+---| "AFTERBURNER" # no effect
+---| "HeaterExhaustSmokeTrail" # fired by ED module code only
+---| "HeaterExhaustHotAir" # fired by ED module code only
+
+---@class AircraftEffectPreset
+---@field effect AircraftEffectType unknown names are ignored
+---@field file? string Presets file (effect_presets.lua); used by APU_STARTUP_BLAST and OVERWING_VAPOR
+---@field preset? string JET/APU: "F18", "mi8mtv2", "ka50", "<aircraft Name>UH1H_pipeJetFire.lua", omitted = default flame; OVERWING_VAPOR: "MiG29", "SU27", "SU33", "SU34"; Heater*: "KO_50"
+---@field scale? number JET: flame size multiplier; default 1
+---@field ttl? number JET: flame lifetime in s
+
+--- lights_data top-level keys are WOLALIGHT_* categories (Lights.lua): 1 STROBES, 2 SPOTS and LANDING_LIGHTS,
+--- 3 NAVLIGHTS, 4 FORMATION_LIGHTS, 5 TIPS_LIGHTS, 6 TAXI_LIGHTS, 7 BEACONS, 8 CABIN_BOARDING, 9 CABIN_NIGHT,
+--- 10 REFUEL_LIGHTS, 11 PROJECTORS, 12 AUX_LIGHTS, 13 IR_FORMATION, 14 CABIN_WORK.
+--- Light fields proto, exposure, intensity_max and movable appear only in the core database.
+--- Light typenames in installed definitions: collection, Spot/spotlight, Omni/omnilight, argumentlight,
+--- natostrobelight, strobelight, RotatingBeacon, Argument.
+--- Spot/Omni: light on nearby surfaces, AI only; argumentlight: argument the AI sets for EDM lights.
+---@class AircraftLightCollection
+---@field typename string commonly collection or Collection
+---@field lights table<integer, table|AircraftLightCollection> light definitions or nested collections
+
+---@alias AircraftPropellorShapeType
+---| "3ARG_PROC_BLUR" # Piston/TurboProp engines only: blur disc from the propellorShapeName blade FBX at SFM_Data.engine.prop_locations, else at EDM connectors PROP_LOCATOR_0, _1, ...; writes args 407+ (blade phase 0..1) and 475+ (prop rpm)
+---| "3ARG" # no disc; 475+ is 0..1 for a blur made in the model
+---| "NIL" # no prop args
+
+---@alias AircraftTakeoffLandingType
+---| "CTOL" # conventional
+---| "VTOL" # AI: vertical takeoff from a ground start, conventional runway landing; Mission Editor: as a helicopter (FARP start/landing, helicopter waypoint types)
+
+---@class AircraftRunwayCategory
+---@field Name string engine runway/carrier category identifier
+
+---@class AircraftFailure
+---@field id string failure identifier
+---@field label string localized Mission Editor label
+---@field enable? boolean failure enabled by default in the Mission Editor list
+---@field hh? integer default failure-delay hours
+---@field mm? integer default failure-delay minutes
+---@field mmint? integer direct descriptor spelling for random minute interval
+---@field mint? integer spelling emitted by verbose_to_failures_table(...)
+---@field den? boolean unknown; one CH-47F entry only
+---@field prob? number probability percentage
+---@field hidden? boolean failure not shown in the Mission Editor list
+
+---@class AircraftPropertyGuiAction
+---@field onSelect "enable"|"disable" applied to controls when the entry is selected / the checkbox is checked; the opposite when unchecked
+---@field controls string[] property ids whose controls (and labels) are enabled or disabled
+
+---@class AircraftPropertyValue
+---@field id any stored value when this entry is selected
+---@field dispName? string localized displayed value
+---@field weightWhenOn? number mass contribution when selected
+---@field value? number value of AircraftProperty.arg on the ME preview model when this entry is selected
+---@field guiAction? AircraftPropertyGuiAction
+
+---@class AircraftProperty
+---@field id string property identifier
+---@field control string # "checkbox", "comboList", "spinbox", "slider", "editbox", or "label" (heading row without a control)
+---@field label string localized Mission Editor label
+---@field hint? string tooltip on the label
+---@field defValue? any default value; applied at runtime when the mission unit has no value for this id
+---@field values? AircraftPropertyValue[] comboList entries
+---@field min? number spinbox/slider minimum (slider default 0)
+---@field max? number spinbox/slider maximum (slider default 100)
+---@field dimension? string unit label shown next to the control
+---@field playerOnly? boolean shown only for player/client aircraft
+---@field weight? number mass contribution
+---@field weightWhenOn? number mass contribution when enabled
+---@field arg? integer external-model draw argument set on the ME preview model: checkbox 1 checked / 0 unchecked, comboList values[].value
+---@field argTbl? table<boolean, number> checkbox: arg value per state, {[true] = a, [false] = b}
+---@field boolean_inverted? boolean checkbox without argTbl: arg 1 when unchecked, 0 when checked
+---@field guiAction? AircraftPropertyGuiAction checkbox
+---@field forcedPylons? table<any, table<integer, string>> comboList: {[value id] = {[station] = CLSID}}; selecting that value loads these stores into the unit payload ("<CLEAN>" empties the station) (Ka-50_3)
+---@field weaponRestricted? table<string, boolean> checkbox: {[CLSID] = true}: the store is offered only while checked; false: only while unchecked; a disallowed loaded store is removed (Mi-24P R-60)
+---@field removeWeapons? table<string, boolean> checkbox: {[CLSID] = state}: switching the checkbox to state removes that store from all stations
+---@field xLbl? number px, label x (default 10)
+---@field wLbl? number px, label width (default 180)
+---@field xCtrl? number px, control x (default 200)
+---@field wCtrl? number px, control width (default 60)
+---@field xTxt? number px, slider value box x (default 270)
+---@field wTxt? number px, slider value box width (default 60)
+---@field xDim? number px, dimension label x (default 340)
+---@field wDim? number px, dimension label width (default 30)
+---@field maxLength? integer edit-box input limit
+---@field getDefault? function Mission Editor callback returning the default value
+---@field onChange? function Mission Editor callback on value change
+---@field onFocus? function Mission Editor callback on control focus
+
+---@class AircraftInternalCargo
+---@field nominalCapacity number kg; Mission Editor troop-embarking capacity when unit_point is absent (unit_point * 100 otherwise); does not limit AI or ground-crew loading
+---@field maximalCapacity number kg; does not limit AI or ground-crew loading
+---@field unit_point? integer troop capacity (Unit.getDescentCapacity()): largest infantry group that can embark; also limits AI ParatroopersDrop jumpers
+---@field unit_block? number[] # {length, width}, m, floor space per paratrooper for AI ParatroopersDrop; does not limit embarking
+---@field para_unit_point? integer does not change embarking or AI ParatroopersDrop
+---@field area? number[] # {length, width, height}, m; cargo bay size, from far_wall_pos to the rear; cargo loads in one row regardless of width
+---@field far_wall_pos? AircraftVec3 front-wall floor point of the cargo bay, aircraft frame {forward, up, right}; the first cargo item sits half its length behind x, at height y and lateral offset z
+---@field deck_connector? string EDM connector for the cargo deck
+---@field ramp_connector? string EDM connector for the ramp
+---@field seat_connector? string EDM connector for troop seats
+---@field out_door? table<string, table> exits, e.g. cargo_generic = {large, x, z, heading, door_connector_name, mechanicals}; x/z/heading do not move ground-crew unloaded cargo or AI-disembarked troops
+---@field distrubPilons? table[] # {{id = station, size = {x, y, z}}, ...}: stations that conflict with internal cargo; unknown; Mi-24P only (stations 7, 8)

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "Lua 5.1",
+  "diagnostics.disable": ["lowercase-global", "duplicate-set-field"],
+  "diagnostics.groupFileStatus": { "type-check": "Any" },
+  "workspace.library": [
+    "${env:DCS_GAME_ROOT}/Scripts/Database/wsTypes.lua",
+    "${env:DCS_GAME_ROOT}/Scripts/Aircrafts/_Common/Cockpit/elements_defs.lua",
+    "${env:DCS_GAME_ROOT}/Scripts/Aircrafts/_Common/Cockpit/devices_defs.lua",
+    "${env:DCS_GAME_ROOT}/Scripts/Aircrafts/_Common/Cockpit/clickable_common.lua",
+    "${env:DCS_GAME_ROOT}/Scripts/Aircrafts/_Common/Cockpit/ViewportHandling.lua",
+    "${env:DCS_GAME_ROOT}/Scripts/Aircrafts/_Common/Cockpit/Radio.lua",
+    "${env:DCS_GAME_ROOT}/Sounds/Sounders/GroundUnits/WeaponSystem/Tools",
+    "${env:USERPROFILE}/Saved Games/DCS/Scripts/MissionScriptingTools/mist.lua",
+    "${env:USERPROFILE}/Saved Games/DCS/Scripts/MOOSE/Moose Development/Moose",
+    "${env:USERPROFILE}/Saved Games/DCS/Scripts/LuaImGui/ImGui.lua"
+  ]
+}

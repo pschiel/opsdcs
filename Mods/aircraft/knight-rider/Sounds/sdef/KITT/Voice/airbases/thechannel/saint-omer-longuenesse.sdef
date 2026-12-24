@@ -1,0 +1,3 @@
+-- KITT's voice: airbases/thechannel/saint-omer-longuenesse (written by Sounds/Sources/make_voice_lines.py)
+wave = "Effects/KITT/Voice/airbases/thechannel/saint-omer-longuenesse"
+gain = 2.0
